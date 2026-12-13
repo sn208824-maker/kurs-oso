@@ -1,0 +1,2147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Кабинет директора: Управление, автономия и коллегиальные органы</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Charter) */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      /* Ink */
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      /* Rules */
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      /* Accents */
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --primary-hover: #0e182d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Semantic surfaces & status tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e8f1ed;
+      --warning: #8a6a35;
+      --warning-bg: #f3ecdc;
+      --error-bg: #f7e9e9;
+      --focus: #14213d;
+
+      /* Fonts (Cyrillic-complete editorial serif + sans + mono) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', system-ui, sans-serif;
+      --font-label: 'Inter', system-ui, sans-serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --navy-border: 1px solid var(--primary);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* Type scale (Tool) */
+      --display-size: clamp(1.625rem, 1.35rem + 1.1vw, 2.2rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header {
+      position: static !important;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title band */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .title-band :focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .title-band .lede {
+      margin: 0;
+      max-width: 68ch;
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      line-height: 1.55;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    .header-badge {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--outline) 80%, var(--on-primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 65%, var(--primary));
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: var(--navy-border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+
+    .btn-on-navy {
+      background-color: transparent;
+      color: var(--on-primary);
+      border: 1px solid color-mix(in srgb, var(--on-primary) 45%, var(--primary));
+    }
+
+    .btn-on-navy:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+
+    .btn-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .btn-armed:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--error) 88%, var(--on-surface));
+    }
+
+    /* Main page grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * {
+      min-width: 0;
+    }
+
+    /* Figure KPI row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .figure-top-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.85rem, 1.5rem + 1vw, 2.35rem);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .figure-delta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .figure-delta.is-positive {
+      color: var(--positive);
+    }
+
+    .figure-delta.is-error {
+      color: var(--error);
+    }
+
+    .meter-track {
+      height: 5px;
+      width: 100%;
+      background-color: var(--surface-container-high);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+
+    .meter-fill {
+      height: 100%;
+      background-color: var(--data-1);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .meter-fill.is-positive {
+      background-color: var(--data-3);
+    }
+
+    .meter-fill.is-warning {
+      background-color: var(--data-2);
+    }
+
+    .meter-fill.is-error {
+      background-color: var(--error);
+    }
+
+    /* Timeline / Case Selector Strip */
+    .timeline-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+
+    .step-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .step-tab:hover {
+      background-color: var(--surface-container);
+    }
+
+    .step-tab.is-active {
+      background-color: var(--primary-container);
+      border-top-color: var(--primary);
+      box-shadow: inset 0 -2px 0 var(--outline);
+    }
+
+    .step-tab.is-correct {
+      border-top-color: var(--positive);
+    }
+
+    .step-tab.is-wrong {
+      border-top-color: var(--error);
+    }
+
+    .step-tab-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: var(--space-xs);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .step-tab-title {
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.3;
+      color: var(--on-surface);
+    }
+
+    .status-stamp {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 1px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+    }
+
+    .status-stamp.is-positive {
+      border-color: var(--positive);
+      color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .status-stamp.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .status-stamp.is-active {
+      border-color: var(--primary);
+      color: var(--primary);
+      background-color: var(--surface-container-low);
+    }
+
+    /* Main Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .dossier-panel {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .dossier-header {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .dossier-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .dossier-doc-id {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .stamp-tag {
+      display: inline-block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: transparent;
+    }
+
+    .dossier-header h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .scenario-box {
+      margin-bottom: var(--space-lg);
+    }
+
+    .scenario-text {
+      margin: 0 0 var(--space-md);
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    .incoming-memo {
+      background-color: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .incoming-memo-from {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .incoming-memo-quote {
+      font-family: var(--font-headline);
+      font-style: italic;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Options list */
+    .options-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-sm);
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--surface-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.is-selected-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+
+    .option-btn.is-selected-wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+
+    .option-btn.is-reveal-correct {
+      background-color: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.68;
+    }
+
+    .option-letter {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+    }
+
+    .option-text {
+      font-size: var(--body-size);
+      line-height: 1.5;
+    }
+
+    /* Legal Justification Panel */
+    .verdict-panel {
+      margin-top: var(--space-lg);
+      padding: var(--space-lg);
+      border-radius: var(--rounded);
+      border-top: var(--brass-rule);
+      background-color: var(--background);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+
+    .verdict-panel.is-correct {
+      border-top-color: var(--positive);
+      background-color: var(--positive-bg);
+    }
+
+    .verdict-panel.is-wrong {
+      border-top-color: var(--error);
+      background-color: var(--error-bg);
+    }
+
+    .verdict-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .verdict-title {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+    }
+
+    .verdict-title.is-correct {
+      color: var(--positive);
+    }
+
+    .verdict-title.is-wrong {
+      color: var(--error);
+    }
+
+    .verdict-deltas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .delta-chip {
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      color: var(--on-surface);
+    }
+
+    .delta-chip.is-pos {
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+
+    .delta-chip.is-neg {
+      color: var(--error);
+      border-color: var(--error);
+    }
+
+    .legal-citation-block {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin: var(--space-md) 0;
+      border-radius: var(--rounded);
+    }
+
+    .legal-citation-head {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--primary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .legal-citation-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+
+    .risk-note {
+      margin: var(--space-sm) 0 0;
+      font-size: 0.9rem;
+      color: var(--on-surface-variant);
+    }
+
+    .verdict-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+
+    /* Sidebar Column */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .side-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin: 0 0 var(--space-md);
+    }
+
+    .section-head-plain {
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin: 0 0 var(--space-md);
+    }
+
+    .side-card h3, .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .side-card h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    /* Segmented Organ Reference Tabs */
+    .org-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .org-tab-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .org-tab-btn:hover {
+      background-color: var(--surface-container-high);
+    }
+
+    .org-tab-btn.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .org-detail-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .org-detail-list {
+      margin: 0;
+      padding-left: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    /* Audit Log */
+    .audit-list {
+      display: grid;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .audit-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-sm);
+      align-items: center;
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      font-size: 0.875rem;
+    }
+
+    .audit-item:last-child {
+      border-bottom: none;
+    }
+
+    .audit-case-name {
+      font-weight: 500;
+      color: var(--on-surface);
+    }
+
+    .audit-case-sub {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    .audit-empty {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+      padding: var(--space-sm) 0;
+    }
+
+    /* Final Summary Section */
+    .summary-section {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-thick);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .summary-banner {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: center;
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+      margin-bottom: var(--space-lg);
+    }
+
+    .summary-grade {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      color: var(--primary);
+      margin: var(--space-xs) 0;
+    }
+
+    .summary-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    /* Charter Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table.charter-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+      text-align: left;
+    }
+
+    table.charter-table thead th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--brass-rule);
+    }
+
+    table.charter-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.charter-table tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      background-color: var(--surface-container);
+    }
+
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    /* Reference Matrix Section */
+    .matrix-section {
+      padding-top: var(--space-sm);
+    }
+
+    .matrix-subtitle {
+      margin: var(--space-xs) 0 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+    }
+
+    .sources-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-notice {
+      font-size: 0.8125rem;
+      color: var(--positive);
+      font-weight: 600;
+      min-height: 1.25rem;
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Container Queries & Responsive Rules */
+    .dossier-wrapper {
+      container-type: inline-size;
+    }
+
+    @container (max-width: 480px) {
+      .dossier-panel {
+        padding: var(--space-md);
+      }
+      .option-btn {
+        grid-template-columns: 1fr;
+        gap: var(--space-sm);
+      }
+    }
+
+    @media (max-width: 920px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .timeline-strip {
+        grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .title-band-inner {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .summary-banner {
+        grid-template-columns: 1fr;
+      }
+      .org-tabs {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="kicker">День 6 · Закон РК «Об образовании» · Симулятор первого руководителя</p>
+        <h1>Кабинет директора: Управление, автономия и коллегиальные органы</h1>
+        <p class="lede">
+          Принимайте юридически выверенные решения в течение учебного года, разграничивайте полномочия школы, акимата, Министерства просвещения и коллегиальных советов и защищайте организацию от нарушений и предписаний.
+        </p>
+      </div>
+      <div class="header-actions">
+        <span class="header-badge" id="progress-badge">Кейс 1 из 5</span>
+        <button type="button" class="btn btn-on-navy" id="btn-reset-header" onclick="handleReset(this)">
+          Начать заново
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Live KPI Statement Cards -->
+    <section aria-label="Ключевые показатели управления" class="kpi-grid">
+      <article class="figure-card">
+        <p class="figure-label">Индекс законности управления</p>
+        <div class="figure-top-row">
+          <p class="figure-value" id="kpi-legality">75%</p>
+          <span class="status-stamp" id="kpi-legality-stamp">Базовый</span>
+        </div>
+        <p class="figure-delta" id="kpi-legality-delta">Стартовый аудит · Цель ≥ 90%</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="meter-legality" style="width: 75%;"></div>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <p class="figure-label">Автономия школы</p>
+        <div class="figure-top-row">
+          <p class="figure-value" id="kpi-autonomy">60%</p>
+          <span class="status-stamp" id="kpi-autonomy-stamp">Базовый</span>
+        </div>
+        <p class="figure-delta" id="kpi-autonomy-delta">Баланс ст. 43 и ст. 8-3</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill is-warning" id="meter-autonomy" style="width: 60%;"></div>
+        </div>
+      </article>
+
+      <article class="figure-card">
+        <p class="figure-label">Предотвращённые нарушения и штрафы</p>
+        <div class="figure-top-row">
+          <p class="figure-value" id="kpi-prevented">0 / 5</p>
+          <span class="status-stamp" id="kpi-risk-stamp">Рисков: 0</span>
+        </div>
+        <p class="figure-delta" id="kpi-prevented-delta">В работе: 5 кейсов учебного года</p>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill is-positive" id="meter-prevented" style="width: 0%;"></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 5-Case Timeline Selector -->
+    <nav aria-label="Хронология управленческих ситуаций учебного года" class="timeline-strip" id="timeline-strip">
+      <!-- Populated by JS -->
+    </nav>
+
+    <!-- Primary Asymmetric Workspace -->
+    <div class="workspace-grid">
+      <div class="dossier-wrapper">
+        <section class="dossier-panel" aria-live="polite" id="dossier-panel">
+          <!-- Active Case Content rendered by JS -->
+        </section>
+      </div>
+
+      <aside class="sidebar-stack" aria-label="Справочник компетенций и журнал решений">
+        <!-- Interactive Competency Lookup -->
+        <section class="side-card">
+          <div class="section-head-plain">
+            <p class="figure-label">Правовой ориентир (ст. 5, 6, 8-3, 43, 44, 55-1)</p>
+            <h3>Разграничение компетенций</h3>
+          </div>
+          <div class="org-tabs" role="tablist" aria-label="Субъекты управления образованием">
+            <button type="button" role="tab" class="org-tab-btn is-active" data-org="school" onclick="switchOrgTab('school')" aria-selected="true">Школа и директор</button>
+            <button type="button" role="tab" class="org-tab-btn" data-org="collegial" onclick="switchOrgTab('collegial')" aria-selected="false">Коллегиальные органы</button>
+            <button type="button" role="tab" class="org-tab-btn" data-org="akimat" onclick="switchOrgTab('akimat')" aria-selected="false">Акимат / УО</button>
+            <button type="button" role="tab" class="org-tab-btn" data-org="ministry" onclick="switchOrgTab('ministry')" aria-selected="false">Министерство (МП РК)</button>
+          </div>
+          <div id="org-detail-content">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+
+        <!-- Audit Log -->
+        <section class="side-card">
+          <div class="section-head-plain">
+            <p class="figure-label">Хронология приказов и ответов</p>
+            <h3>Журнал решений директора</h3>
+          </div>
+          <div id="audit-log-container">
+            <!-- Populated by JS -->
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <!-- Year-End Summary Panel (visible once all 5 cases are resolved) -->
+    <section class="summary-section is-hidden" id="summary-section" aria-label="Итоги учебного года">
+      <div class="summary-banner">
+        <div>
+          <p class="figure-label">Итоговый акт управленческой практики · Учебный год завершён</p>
+          <h2 class="summary-grade" id="summary-grade-title">Оценка управления</h2>
+          <p class="scenario-text" id="summary-grade-desc" style="margin-bottom: 0;"></p>
+        </div>
+        <div class="summary-actions">
+          <button type="button" class="btn btn-primary" onclick="exportProtocol()">
+            Скачать протокол (.txt)
+          </button>
+          <button type="button" class="btn btn-secondary" onclick="handleReset(this)">
+            Пройти учебный год заново
+          </button>
+        </div>
+      </div>
+
+      <p class="inline-notice" id="export-status" aria-live="polite"></p>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>Месяц и кейс</th>
+              <th>Решение директора</th>
+              <th>Норма права</th>
+              <th class="num-col">Законность</th>
+              <th class="num-col">Автономия</th>
+              <th>Итог</th>
+            </tr>
+          </thead>
+          <tbody id="summary-table-body">
+            <!-- Populated by JS -->
+          </tbody>
+          <tfoot id="summary-table-foot">
+            <!-- Populated by JS -->
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Static Competency Matrix Reference -->
+    <section class="matrix-section" aria-label="Справочная матрица полномочий">
+      <div class="section-head">
+        <p class="figure-label">Нормативный справочник · День 6</p>
+        <h2>Матрица разграничения полномочий в системе среднего образования РК</h2>
+        <p class="matrix-subtitle">
+          Ключевые статьи Закона РК «Об образовании» и Типовых правил деятельности организаций среднего образования № 385, определяющие границы управленческой автономии.
+        </p>
+      </div>
+
+      <div class="table-wrap">
+        <table class="charter-table">
+          <thead>
+            <tr>
+              <th>Управленческий институт</th>
+              <th>Школа и первый руководитель (ст. 8-3, 43, 44, 45)</th>
+              <th>Коллегиальные органы (ст. 44, Приказ № 385)</th>
+              <th>Акимат и УО (ст. 6)</th>
+              <th>Министерство / ведомство (ст. 5, 55-1)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Приём в 1 класс (ст. 31)</strong></td>
+              <td>Зачисление детей с 6 лет без экзаменов и тестов; отказ в конкурсном отборе.</td>
+              <td>Рассмотрение вопросов адаптации и успеваемости на педсовете.</td>
+              <td>Учёт детей школьного возраста, обеспечение доступности и подвоза.</td>
+              <td>Утверждение Типовых правил приёма (Приказ № 564).</td>
+            </tr>
+            <tr>
+              <td><strong>Штатное расписание (ст. 8-3, 43)</strong></td>
+              <td>Утверждает штатную численность и штатное расписание в рамках лимитов и ФОТ; публикация на сайте.</td>
+              <td>Участие в обсуждении кадровых потребностей и условий для ООП.</td>
+              <td>Финансирование, госзаказ, качественное кадровое обеспечение и ротация директоров.</td>
+              <td>Утверждение Типовых штатов работников государственных школ.</td>
+            </tr>
+            <tr>
+              <td><strong>Рабочий учебный план (ст. 43)</strong></td>
+              <td>Самостоятельно разрабатывает и утверждает РУП и вариативный компонент (п. 28 Правил № 385).</td>
+              <td>Педагогический и методический советы согласуют и принимают РУП.</td>
+              <td>Не вправе отменять РУП, если он соответствует ТУП и ГОСО.</td>
+              <td>Утверждение ГОСО (Приказ № 348) и Типовых учебных планов (ТУП).</td>
+            </tr>
+            <tr>
+              <td><strong>Спонсорство и управление (ст. 43, 44, 45)</strong></td>
+              <td>Единоначалие, гласность, учёт спонсорских средств и финансовая отчётность (ст. 43, п. 238 Правил № 385).</td>
+              <td>Попечительский совет: общественный аудит спонсорской помощи и участие в управлении.</td>
+              <td>Содействие попечительским советам; назначение и аттестация директоров (1 раз в 3 года).</td>
+              <td>Нормативное регулирование деятельности коллегиальных органов и порядка назначения.</td>
+            </tr>
+            <tr>
+              <td><strong>Госаттестация (ст. 55-1)</strong></td>
+              <td>Самооценка, подготовка документов и подтверждение соответствия ГОСО.</td>
+              <td>Анализ качества образования и итогов мониторинга на педсовете.</td>
+              <td>Обеспечение условий и устранение инфраструктурных замечаний.</td>
+              <td>Ведомство МП РК и терр. департаменты: через 4 года для новых школ, далее раз в 5 лет.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="sources-note">
+      <span>Источники: Закон Республики Казахстан «Об образовании» (ст. 5, 6, 8-3, 31, 43, 44, 45, 55-1); ГОСО (Приказ МП РК № 348); Типовые правила деятельности организаций среднего образования (Приказ МП РК № 385); Трудовой кодекс РК.</span>
+      <span>Симулятор управленческих решений · День 6</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CASES = [
+      {
+        id: 'case-1',
+        month: 'Сентябрь',
+        docNumber: 'Вх. № 01-09/ПР',
+        articles: 'ст. 31, ст. 5 (пп. 63)',
+        title: 'Приём в 1 класс и требование тестирования на одарённость',
+        scenario: 'В приёмную директора обратились родители будущего ученика. На 1 сентября ребёнку исполнилось 5 лет и 8 месяцев. Родители убеждены, что он опережает сверстников в развитии, и требуют немедленно зачислить его в 1 класс по результатам индивидуального тестирования на одарённость.',
+        memoFrom: 'Заявление родителей и резолюция заместителя по УВР',
+        memoQuote: '«Просим создать школьную комиссию для проверки техники чтения и логики нашего ребёнка (5 лет 8 мес.) и зачислить его в 1 класс как одарённого ученика».',
+        options: [
+          {
+            letter: 'А',
+            text: 'Провести тестирование комиссией из педагогов начальных классов и зачислить ребёнка при наборе высокого балла.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Нарушение императивного запрета ст. 31 Закона: проведение вступительных испытаний и приём до 6 лет влекут отмену приказа о зачислении и административную ответственность руководителя.',
+            explanation: 'Школа не вправе вводить собственные возрастные исключения или проверочные тесты при приёме в 1 класс. Нарушается принцип равного доступа к образованию.'
+          },
+          {
+            letter: 'Б',
+            text: 'Отказать в проведении тестирования и разъяснить норму: в 1 класс принимаются дети с шести лет без вступительных экзаменов и тестовых процедур.',
+            isCorrect: true,
+            legalityDelta: 5,
+            autonomyDelta: 8,
+            riskNote: 'Предотвращено нарушение правил приёма и жалоба в территориальный департамент по обеспечению качества.',
+            explanation: 'Единственно законное решение: директор соблюдает установленный государством возрастной порог и прямой запрет на конкурсный отбор первоклассников.'
+          },
+          {
+            letter: 'В',
+            text: 'Направить родителей в районный отдел образования за платным или специальным разрешением на тестирование ребёнка.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'У отдела образования (ст. 6) также нет полномочий разрешать тестирование при приёме в 1 класс в обход ст. 31 Закона.',
+            explanation: 'Перекладывание вопроса на отдел образования вводит родителей в заблуждение и демонстрирует незнание границ компетенции.'
+          },
+          {
+            letter: 'Г',
+            text: 'Зачислить ребёнка в 1 класс условно с испытательным сроком на первую учебную четверть.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Незаконное зачисление в контингент с нарушением порядка приёма и требований НОБД.',
+            explanation: 'Законодательство об образовании не предусматривает «условного» приёма или испытательного срока для обучающихся.'
+          }
+        ],
+        lawCitation: 'Согласно пункту 1 статьи 31 Закона РК «Об образовании», на обучение в 1 класс принимаются дети с шести лет без применения тестовых или конкурсных процедур в порядке, определённом уполномоченным органом в области образования (Типовые правила приёма № 564 по пп. 63 ст. 5). Дети 5 лет осваивают обязательную предшкольную подготовку (ст. 30 п. 2).'
+      },
+      {
+        id: 'case-2',
+        month: 'Октябрь',
+        docNumber: 'Сл. зап. № 04-10/КД',
+        articles: 'ст. 8-3, ст. 43 (пп. 13-1)',
+        title: 'Введение ставки педагога-ассистента и утверждение штатного расписания',
+        scenario: 'В октябре по рекомендациям ПМПК в школу прибыли обучающиеся с особыми образовательными потребностями (ООП). Необходимо срочно ввести дополнительную ставку педагога-ассистента в пределах утверждённого фонда оплаты труда и типовых штатов. Бухгалтер спрашивает, в какой орган направлять штатное расписание на утверждение.',
+        memoFrom: 'Служебная записка главного бухгалтера и специалиста по кадрам',
+        memoQuote: '«Просим уточнить, вправе ли Вы сами утвердить обновлённое штатное расписание для введения ставки педагога-ассистента или требуется утверждение акимата либо Министерства просвещения?»',
+        options: [
+          {
+            letter: 'А',
+            text: 'Направить проект штатного расписания на утверждение в Министерство просвещения РК и ждать приказа министра.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Затягивание создания специальных условий для детей с ООП (нарушение прав обучающихся и ст. 43 пп. 13-1).',
+            explanation: 'Министерство просвещения утверждает Типовые штаты (общий норматив), но не штатное расписание каждой конкретной школы.'
+          },
+          {
+            letter: 'Б',
+            text: 'Утвердить штатную численность и штатное расписание самостоятельно приказом директора в пределах лимита, типовых штатов и ФОТ, разместив данные на сайте школы.',
+            isCorrect: true,
+            legalityDelta: 5,
+            autonomyDelta: 8,
+            riskNote: 'Предотвращён срыв инклюзивного сопровождения и соблюдены требования прозрачности штатов.',
+            explanation: 'Директор реализует прямую норму об институциональной автономии школы в кадровых вопросах.'
+          },
+          {
+            letter: 'В',
+            text: 'Оформить педагога-ассистента неофициально за счёт устной договорённости о замещении факультативных часов.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Грубое нарушение трудового законодательства (ТК РК, ст. 21, 28) и финансовой дисциплины.',
+            explanation: 'Допуск к работе без надлежащего оформления должности в штатном расписании и трудового договора влечёт штрафы ГИТ.'
+          },
+          {
+            letter: 'Г',
+            text: 'Передать право утверждения штатного расписания попечительскому совету школы.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Превышение полномочий попечительского совета; акт не будет иметь юридической силы для казначейства.',
+            explanation: 'Попечительский совет — орган общественного содействия и контроля, а не работодатель и не распорядитель бюджетного штата.'
+          }
+        ],
+        lawCitation: 'Статья 8-3 Закона РК «Об образовании» прямо закрепляет: «Первые руководители государственных организаций среднего образования утверждают штатную численность и штатное расписание» в рамках типовых штатов (и могут корректировать управленческий, административный и вспомогательный персонал не чаще раза в финансовый год), размещая штатную численность на интернет-ресурсе школы. Статья 43 подтверждает самостоятельность школы в подборе и расстановке кадров и обязанность создания специальных условий для лиц с ООП (пп. 13-1).'
+      },
+      {
+        id: 'case-3',
+        month: 'Январь',
+        docNumber: 'Вх. № 12-01/РОО',
+        articles: 'ст. 43 (п. 1, п. 3 пп. 2), Правила № 385 п. 28',
+        title: 'Распоряжение районного отдела образования об отмене РУП',
+        scenario: 'Педагогический совет школы утвердил вариативный компонент рабочего учебного плана (РУП) на учебный год в полном соответствии с ГОСО и Типовыми учебными планами (ТУП). В январе из районного отдела образования поступает телефонограмма с требованием отменить решение педсовета и перевести часы вариатива на единый районный шаблон.',
+        memoFrom: 'Письмо районного отдела образования',
+        memoQuote: '«Приказываем в трёхдневный срок отменить решение педсовета по вариативному компоненту РУП и представить новый рабочий учебный план по рекомендованному отделом перечню курсов».',
+        options: [
+          {
+            letter: 'А',
+            text: 'Исполнить требование отдела образования и экстренно переписать РУП в середине учебного года.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Утрата управленческой автономии и нарушение прав обучающихся на выбранные элективные курсы.',
+            explanation: 'Орган управления образованием не вправе подменять исключительную компетенцию организации образования.'
+          },
+          {
+            letter: 'Б',
+            text: 'Направить мотивированный ответ, указав, что разработка и утверждение РУП и вариативного компонента относятся к исключительной компетенции школы при соблюдении ТУП и ГОСО.',
+            isCorrect: true,
+            legalityDelta: 5,
+            autonomyDelta: 8,
+            riskNote: 'Защищена академическая автономия школы и правомерное решение педагогического совета.',
+            explanation: 'Директор грамотно разграничивает компетенции: школа отвечает за соответствие ГОСО и ТУП, но вариативную часть формирует самостоятельно.'
+          },
+          {
+            letter: 'В',
+            text: 'Приостановить уроки вариативного компонента до получения разъяснений из акимата области.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Невыполнение рабочего учебного плана и срыв учебного процесса по вине администрации.',
+            explanation: 'Учебный процесс нельзя останавливать при наличии законно утверждённого школой РУП.'
+          },
+          {
+            letter: 'Г',
+            text: 'Утвердить оба варианта РУП одновременно, чтобы формально отчитаться перед отделом образования.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Подлог управленческой документации и нарушение тарификации педагогов.',
+            explanation: 'В организации образования может действовать только один утверждённый рабочий учебный план.'
+          }
+        ],
+        lawCitation: 'Пункт 1 и подпункт 2) пункта 3 статьи 43 Закона РК «Об образовании» устанавливают самостоятельность организации образования в учебно-воспитательном процессе и прямо относят разработку и утверждение рабочих учебных планов и рабочих учебных программ к компетенции самой школы. Пункт 28 Типовых правил деятельности организаций среднего образования (Приказ МП РК № 385) уточняет: «Разработку рабочего учебного плана и программ по учебным предметам, входящим в состав вариативной части базисного учебного плана и отражающим специфику конкретной организации, организации образования осуществляют самостоятельно».'
+      },
+      {
+        id: 'case-4',
+        month: 'Март',
+        docNumber: 'Протокол № 03/ПС',
+        articles: 'ст. 43 (п. 2, пп. 14–15), ст. 44, Правила № 385 п. 43, 238',
+        title: 'Полномочия Попечительского совета по аудиту и кадровому согласованию',
+        scenario: 'На весеннем заседании Попечительский совет школы потребовал от директора: 1) предоставить развёрнутый финансовый отчёт о поступлении и расходовании спонсорской помощи за учебный год; 2) включить представителей совета в процедуру согласования кандидата на должность руководителя организации в установленном порядке. Как реагировать директору?',
+        memoFrom: 'Обращение председателя Попечительского совета',
+        memoQuote: '«В рамках общественного контроля просим представить постатейный отчёт по спонсорским поступлениям и подтвердить участие Попечительского совета в коллегиальном управлении и согласовании управленческих решений».',
+        options: [
+          {
+            letter: 'А',
+            text: 'Отказать в отчёте и в участии в управлении, сославшись на то, что директор единолично отвечает за школу.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Нарушение принципа коллегиальности (ст. 44) и гласности финансовой деятельности (ст. 43 п. 2).',
+            explanation: 'Единоначалие не исключает коллегиальности: игнорирование попечительского совета создаёт риск конфликта и проверки.'
+          },
+          {
+            letter: 'Б',
+            text: 'Предоставить отчёт по спонсорской помощи (общественный аудит) и подтвердить полномочия Попечительского совета по участию в коллегиальном управлении и согласовании кандидатур в рамках законодательства и устава.',
+            isCorrect: true,
+            legalityDelta: 5,
+            autonomyDelta: 8,
+            riskNote: 'Обеспечена прозрачность внебюджетных средств и легитимный баланс единоначалия и коллегиальности.',
+            explanation: 'Верное решение: открытая отчётность по спонсорству и законное взаимодействие с коллегиальным органом укрепляют доверие к школе.'
+          },
+          {
+            letter: 'В',
+            text: 'Передать Попечительскому совету право единолично подписывать банковские платёжки и увольнять заместителей директора.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Незаконная передача распорядительных функций руководителя (ст. 44 п. 2, ст. 45).',
+            explanation: 'Непосредственное управление, подписание финансовых документов и трудовые договоры — обязанность директора, а не совета.'
+          },
+          {
+            letter: 'Г',
+            text: 'Распустить Попечительский совет приказом директора до конца учебного года.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Превышение должностных полномочий и прямое нарушение ст. 43 (пп. 14) и Типовых правил № 385.',
+            explanation: 'Директор обязан содействовать работе органов общественного самоуправления, а не распускать их за законные запросы.'
+          }
+        ],
+        lawCitation: 'По пункту 1 статьи 44 Закона РК «Об образовании» управление организацией образования строится на принципах единоначалия и коллегиальности (в формах педагогического, попечительского, методического советов по п. 43 Типовых правил № 385). Статья 43 (п. 2 и пп. 14–15 п. 3) обязывает школу вести деятельность гласно, содействовать органам самоуправления и представлять финансовую отчётность, а пункт 238 Правил № 385 требует строгого учёта спонсорских средств. Таким образом, попечительский совет обладает правом на общественный аудит спонсорской помощи и участие в управлении.'
+      },
+      {
+        id: 'case-5',
+        month: 'Май',
+        docNumber: 'Увед. № 05-55/ГА',
+        articles: 'ст. 55-1 (п. 3, 4, 5)',
+        title: 'Законность первой государственной аттестации новой школы через 4 года',
+        scenario: 'Вашей новой общеобразовательной школе исполнилось ровно 4 года со дня открытия. В мае поступает уведомление о включении школы в график государственной аттестации, организуемой территориальным подразделением ведомства уполномоченного органа в области образования (Департаментом по обеспечению качества). Часть коллектива считает проверку преждевременной, утверждая, что госаттестация проводится только раз в 5 лет.',
+        memoFrom: 'Справка заместителя директора по мониторингу качества',
+        memoQuote: '«Школа работает четвёртый год. Коллеги предлагают оспорить аттестацию, ссылаясь на правило "один раз в пять лет". Какое правовое решение Вы примете?»',
+        options: [
+          {
+            letter: 'А',
+            text: 'Направить отказ от прохождения государственной аттестации, сославшись на пятилетний интервал для всех школ.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Нарушение ст. 55-1 п. 4 Закона: воспрепятствование госконтролю и риск внепланового профилактического контроля.',
+            explanation: 'Пятилетний цикл действует для последующих аттестаций, а для вновь созданных школ закон устанавливает специальный первый срок — 4 года.'
+          },
+          {
+            letter: 'Б',
+            text: 'Признать проведение первой государственной аттестации через 4 года законным и организовать подготовку материалов самооценки на соответствие ГОСО (далее аттестация будет раз в 5 лет).',
+            isCorrect: true,
+            legalityDelta: 5,
+            autonomyDelta: 8,
+            riskNote: 'Школа своевременно проходит первую госаттестацию, избегая профилактического контроля с посещением (п. 5 ст. 55-1).',
+            explanation: 'Точное знание ст. 55-1: вновь открытая школа впервые аттестуется по истечении 4 лет, и только затем переходит на 5-летний цикл.'
+          },
+          {
+            letter: 'В',
+            text: 'Провести внутреннюю аттестацию силами попечительского совета и направить акт в акимат вместо госкомиссии.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Подмена государственного контроля общественной оценкой не освобождает школу от госаттестации.',
+            explanation: 'По п. 3 ст. 55-1 госаттестацию проводит исключительно ведомство уполномоченного органа в области образования и его территориальные подразделения.'
+          },
+          {
+            letter: 'Г',
+            text: 'Попросить районный отдел образования отложить государственную аттестацию ещё на один год приказом отдела.',
+            isCorrect: false,
+            legalityDelta: -15,
+            autonomyDelta: -12,
+            riskNote: 'Отдел образования не уполномочен изменять сроки государственной аттестации, установленные Законом.',
+            explanation: 'Сроки госаттестации закреплены на уровне закона (ст. 55-1) и обязательны для всех организаций среднего образования.'
+          }
+        ],
+        lawCitation: 'Статья 55-1 Закона РК «Об образовании» (пункты 3 и 4) чётко разграничивает сроки: государственная аттестация проводится ведомством уполномоченного органа в области образования и его территориальными подразделениями один раз в пять лет, однако «первая государственная аттестация проводится во вновь созданных организациях, реализующих общеобразовательные учебные программы начального, основного среднего и общего среднего образования, — по истечении четырёх лет». При непрохождении назначается профилактический контроль с посещением (п. 5).'
+      }
+    ];
+
+    const ORG_INFO = {
+      school: {
+        title: 'Школа и первый руководитель (ст. 8-3, 43, 44, 45)',
+        points: [
+          'Самостоятельность в учебно-воспитательном процессе, подборе и расстановке кадров, финансово-хозяйственной деятельности (ст. 43 п. 1).',
+          'Утверждение штатной численности и штатного расписания в пределах типовых штатов и лимитов, публикация штатов на сайте (ст. 8-3).',
+          'Разработка и утверждение рабочих учебных планов (РУП) и вариативной части (ст. 43 п. 3 пп. 2, п. 28 Правил № 385).',
+          'Приём в 1 класс с 6 лет без тестов и конкурсов (ст. 31); гласность и финансовая отчётность (ст. 43 п. 2).'
+        ]
+      },
+      collegial: {
+        title: 'Коллегиальные органы (ст. 44, Приказ № 385 п. 43)',
+        points: [
+          'Формы коллегиального управления: педагогический совет, попечительский совет, методический совет, совет по педагогической этике.',
+          'Педагогический совет рассматривает учебно-методические вопросы, РУП, перевод и аттестацию обучающихся.',
+          'Попечительский совет имеет право на общественный аудит учёта и расходования спонсорской помощи (п. 238 Правил № 385).',
+          'Участие попечительского совета в управлении и согласовании кандидатур в порядке, установленном уставом и законодательством (ст. 44).'
+        ]
+      },
+      akimat: {
+        title: 'Акимат и управление образования (ст. 6)',
+        points: [
+          'Обеспечение качественного кадрового состава, назначение и ротация первых руководителей государственных школ (ст. 6 пп. 24-2, 24-13).',
+          'Обучение детей с ООП, создание безбарьерной среды, организация бесплатного подвоза и питания отдельных категорий.',
+          'Содействие попечительским советам, проведение образовательного мониторинга и размещение госзаказа.',
+          'Не вправе отменять РУП школы или разрешать тестирование в 1 класс в обход закона.'
+        ]
+      },
+      ministry: {
+        title: 'Министерство просвещения и ведомство (ст. 5, 55-1)',
+        points: [
+          'Утверждение ГОСО всех уровней, типовых учебных планов (ТУП) и типовых учебных программ (ст. 5 пп. 14, 39).',
+          'Определение сроков учебного года, типовых правил приёма (№ 564) и типовых правил деятельности школ (№ 385).',
+          'Государственный контроль и государственная аттестация (ведомство и территориальные департаменты): через 4 года для новых школ, далее 1 раз в 5 лет (ст. 55-1).'
+        ]
+      }
+    };
+
+    const INITIAL_STATE = {
+      currentCaseIndex: 0,
+      legality: 75,
+      autonomy: 60,
+      prevented: 0,
+      errors: 0,
+      activeOrgTab: 'school',
+      decisions: {}
+    };
+
+    let appState = cloneInitialState();
+
+    function cloneInitialState() {
+      return {
+        currentCaseIndex: INITIAL_STATE.currentCaseIndex,
+        legality: INITIAL_STATE.legality,
+        autonomy: INITIAL_STATE.autonomy,
+        prevented: INITIAL_STATE.prevented,
+        errors: INITIAL_STATE.errors,
+        activeOrgTab: INITIAL_STATE.activeOrgTab,
+        decisions: {}
+      };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback if host rejects transient write
+        }
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderTimeline();
+      renderDossier();
+      renderOrgInfo();
+      renderAuditLog();
+      renderSummaryIfComplete();
+    }
+
+    function renderKpis() {
+      const legalityEl = document.getElementById('kpi-legality');
+      const legalityStamp = document.getElementById('kpi-legality-stamp');
+      const legalityDelta = document.getElementById('kpi-legality-delta');
+      const meterLegality = document.getElementById('meter-legality');
+
+      const autonomyEl = document.getElementById('kpi-autonomy');
+      const autonomyStamp = document.getElementById('kpi-autonomy-stamp');
+      const autonomyDelta = document.getElementById('kpi-autonomy-delta');
+      const meterAutonomy = document.getElementById('meter-autonomy');
+
+      const preventedEl = document.getElementById('kpi-prevented');
+      const riskStamp = document.getElementById('kpi-risk-stamp');
+      const preventedDelta = document.getElementById('kpi-prevented-delta');
+      const meterPrevented = document.getElementById('meter-prevented');
+      const progressBadge = document.getElementById('progress-badge');
+
+      const answeredCount = Object.keys(appState.decisions).length;
+
+      if (progressBadge) {
+        progressBadge.textContent = `Кейс ${appState.currentCaseIndex + 1} из ${CASES.length}`;
+      }
+
+      if (legalityEl) legalityEl.textContent = `${appState.legality}%`;
+      if (meterLegality) {
+        meterLegality.style.width = `${appState.legality}%`;
+        meterLegality.className = 'meter-fill';
+        if (appState.legality >= 85) meterLegality.classList.add('is-positive');
+        else if (appState.legality < 60) meterLegality.classList.add('is-error');
+      }
+      if (legalityStamp) {
+        legalityStamp.className = 'status-stamp';
+        if (appState.legality >= 90) {
+          legalityStamp.textContent = 'Высокая';
+          legalityStamp.classList.add('is-positive');
+        } else if (appState.legality < 65) {
+          legalityStamp.textContent = 'Риск';
+          legalityStamp.classList.add('is-error');
+        } else {
+          legalityStamp.textContent = 'Норма';
+        }
+      }
+      if (legalityDelta) {
+        const diff = appState.legality - INITIAL_STATE.legality;
+        const sign = diff > 0 ? '+' : '';
+        legalityDelta.className = 'figure-delta';
+        if (diff > 0) legalityDelta.classList.add('is-positive');
+        if (diff < 0) legalityDelta.classList.add('is-error');
+        legalityDelta.textContent = answeredCount === 0
+          ? 'Стартовый аудит · Цель ≥ 90%'
+          : `Динамика: ${sign}${diff}% от старта`;
+      }
+
+      if (autonomyEl) autonomyEl.textContent = `${appState.autonomy}%`;
+      if (meterAutonomy) {
+        meterAutonomy.style.width = `${appState.autonomy}%`;
+        meterAutonomy.className = 'meter-fill';
+        if (appState.autonomy >= 80) meterAutonomy.classList.add('is-positive');
+        else if (appState.autonomy < 50) meterAutonomy.classList.add('is-error');
+        else meterAutonomy.classList.add('is-warning');
+      }
+      if (autonomyStamp) {
+        autonomyStamp.className = 'status-stamp';
+        if (appState.autonomy >= 80) {
+          autonomyStamp.textContent = 'Устойчива';
+          autonomyStamp.classList.add('is-positive');
+        } else if (appState.autonomy < 50) {
+          autonomyStamp.textContent = 'Уступка';
+          autonomyStamp.classList.add('is-error');
+        } else {
+          autonomyStamp.textContent = 'Баланс';
+        }
+      }
+      if (autonomyDelta) {
+        const diffA = appState.autonomy - INITIAL_STATE.autonomy;
+        const signA = diffA > 0 ? '+' : '';
+        autonomyDelta.className = 'figure-delta';
+        if (diffA > 0) autonomyDelta.classList.add('is-positive');
+        if (diffA < 0) autonomyDelta.classList.add('is-error');
+        autonomyDelta.textContent = answeredCount === 0
+          ? 'Баланс ст. 43 и ст. 8-3'
+          : `Динамика: ${signA}${diffA}% от старта`;
+      }
+
+      if (preventedEl) preventedEl.textContent = `${appState.prevented} / ${CASES.length}`;
+      if (meterPrevented) {
+        const pct = Math.round((appState.prevented / CASES.length) * 100);
+        meterPrevented.style.width = `${pct}%`;
+      }
+      if (riskStamp) {
+        riskStamp.className = 'status-stamp';
+        if (appState.errors > 0) {
+          riskStamp.textContent = `Ошибок: ${appState.errors}`;
+          riskStamp.classList.add('is-error');
+        } else if (answeredCount > 0) {
+          riskStamp.textContent = 'Без штрафов';
+          riskStamp.classList.add('is-positive');
+        } else {
+          riskStamp.textContent = 'Рисков: 0';
+        }
+      }
+      if (preventedDelta) {
+        preventedDelta.className = 'figure-delta';
+        if (appState.errors > 0) preventedDelta.classList.add('is-error');
+        else if (appState.prevented > 0) preventedDelta.classList.add('is-positive');
+        preventedDelta.textContent = `Рассмотрено кейсов: ${answeredCount} из ${CASES.length}`;
+      }
+    }
+
+    function renderTimeline() {
+      const strip = document.getElementById('timeline-strip');
+      if (!strip) return;
+
+      const html = CASES.map((c, idx) => {
+        const dec = appState.decisions[c.id];
+        const isActive = idx === appState.currentCaseIndex;
+        let classes = 'step-tab';
+        if (isActive) classes += ' is-active';
+        if (dec) {
+          classes += dec.isCorrect ? ' is-correct' : ' is-wrong';
+        }
+
+        let badgeHtml = `<span class="status-stamp${isActive ? ' is-active' : ''}">${isActive ? 'В работе' : 'Ожидает'}</span>`;
+        if (dec) {
+          badgeHtml = dec.isCorrect
+            ? `<span class="status-stamp is-positive">Верно</span>`
+            : `<span class="status-stamp is-error">Ошибка</span>`;
+        }
+
+        return `
+          <button type="button" class="${classes}" onclick="selectCase(${idx})" aria-current="${isActive ? 'step' : 'false'}">
+            <span class="step-tab-meta">
+              <span>0${idx + 1} · ${escapeHtml(c.month)}</span>
+              ${badgeHtml}
+            </span>
+            <span class="step-tab-title">${escapeHtml(c.title)}</span>
+          </button>
+        `;
+      }).join('');
+
+      strip.innerHTML = html;
+    }
+
+    function renderDossier() {
+      const panel = document.getElementById('dossier-panel');
+      if (!panel) return;
+
+      const c = CASES[appState.currentCaseIndex];
+      if (!c) return;
+
+      const dec = appState.decisions[c.id];
+      const isAnswered = Boolean(dec);
+
+      const optionsHtml = c.options.map((opt, idx) => {
+        let btnClass = 'option-btn';
+        if (isAnswered) {
+          if (idx === dec.optionIndex) {
+            btnClass += dec.isCorrect ? ' is-selected-correct' : ' is-selected-wrong';
+          } else if (opt.isCorrect) {
+            btnClass += ' is-reveal-correct';
+          } else {
+            btnClass += ' is-dimmed';
+          }
+        }
+        return `
+          <button type="button" class="${btnClass}" ${isAnswered ? 'disabled' : ''} onclick="submitDecision(${idx})">
+            <span class="option-letter">${escapeHtml(opt.letter)}</span>
+            <span class="option-text">${escapeHtml(opt.text)}</span>
+          </button>
+        `;
+      }).join('');
+
+      let verdictHtml = '';
+      if (isAnswered) {
+        const chosenOpt = c.options[dec.optionIndex];
+        const lSign = chosenOpt.legalityDelta > 0 ? '+' : '';
+        const aSign = chosenOpt.autonomyDelta > 0 ? '+' : '';
+        const isLastCase = appState.currentCaseIndex === CASES.length - 1;
+        const allDone = Object.keys(appState.decisions).length === CASES.length;
+
+        let nextButtonHtml = '';
+        if (!allDone && !isLastCase) {
+          nextButtonHtml = `<button type="button" class="btn btn-primary" onclick="nextCase()">Перейти к следующему кейсу →</button>`;
+        } else if (!allDone && isLastCase) {
+          nextButtonHtml = `<button type="button" class="btn btn-primary" onclick="jumpToNextUnanswered()">Перейти к нерешённому кейсу →</button>`;
+        } else {
+          nextButtonHtml = `<button type="button" class="btn btn-primary" onclick="scrollToSummary()">К итоговому акту года ↓</button>`;
+        }
+
+        verdictHtml = `
+          <div class="verdict-panel ${dec.isCorrect ? 'is-correct' : 'is-wrong'}">
+            <div class="verdict-top">
+              <p class="verdict-title ${dec.isCorrect ? 'is-correct' : 'is-wrong'}">
+                ${dec.isCorrect ? '✓ Верное управленческое решение' : '✕ Управленческая ошибка — правовой риск'}
+              </p>
+              <div class="verdict-deltas">
+                <span class="delta-chip ${chosenOpt.legalityDelta >= 0 ? 'is-pos' : 'is-neg'}">
+                  Законность: ${lSign}${chosenOpt.legalityDelta}%
+                </span>
+                <span class="delta-chip ${chosenOpt.autonomyDelta >= 0 ? 'is-pos' : 'is-neg'}">
+                  Автономия: ${aSign}${chosenOpt.autonomyDelta}%
+                </span>
+              </div>
+            </div>
+            <p class="scenario-text" style="margin-bottom: var(--space-sm);">${escapeHtml(chosenOpt.explanation)}</p>
+            <div class="legal-citation-block">
+              <p class="legal-citation-head">Нормативное обоснование · ${escapeHtml(c.articles)}</p>
+              <p class="legal-citation-body">${escapeHtml(c.lawCitation)}</p>
+            </div>
+            <p class="risk-note"><strong>Правовые последствия:</strong> ${escapeHtml(chosenOpt.riskNote)}</p>
+            <div class="verdict-footer">
+              <span class="dossier-doc-id">Запись внесена в журнал решений директора</span>
+              ${nextButtonHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      panel.innerHTML = `
+        <div class="dossier-header">
+          <div class="dossier-meta-row">
+            <span class="dossier-doc-id">${escapeHtml(c.docNumber)} · ${escapeHtml(c.month)}</span>
+            <span class="stamp-tag">${escapeHtml(c.articles)}</span>
+          </div>
+          <h2>${escapeHtml(c.title)}</h2>
+        </div>
+
+        <div class="scenario-box">
+          <p class="scenario-text">${escapeHtml(c.scenario)}</p>
+          <div class="incoming-memo">
+            <p class="incoming-memo-from">${escapeHtml(c.memoFrom)}</p>
+            <blockquote class="incoming-memo-quote">${escapeHtml(c.memoQuote)}</blockquote>
+          </div>
+        </div>
+
+        <p class="options-heading">${isAnswered ? 'Выбранное и эталонное решения:' : 'Выберите правовое действие директора:'}</p>
+        <div class="options-list">
+          ${optionsHtml}
+        </div>
+        ${verdictHtml}
+      `;
+    }
+
+    function renderOrgInfo() {
+      const container = document.getElementById('org-detail-content');
+      if (!container) return;
+
+      const tabs = document.querySelectorAll('.org-tab-btn');
+      tabs.forEach((btn) => {
+        const isActive = btn.dataset.org === appState.activeOrgTab;
+        btn.classList.toggle('is-active', isActive);
+        btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      });
+
+      const info = ORG_INFO[appState.activeOrgTab] || ORG_INFO.school;
+      const listHtml = info.points.map((pt) => `<li>${escapeHtml(pt)}</li>`).join('');
+
+      container.innerHTML = `
+        <p class="org-detail-title">${escapeHtml(info.title)}</p>
+        <ul class="org-detail-list">${listHtml}</ul>
+      `;
+    }
+
+    function renderAuditLog() {
+      const container = document.getElementById('audit-log-container');
+      if (!container) return;
+
+      const entries = CASES.filter((c) => Boolean(appState.decisions[c.id]));
+      if (entries.length === 0) {
+        container.innerHTML = `<p class="audit-empty">Решения по учебному году ещё не приняты. Выберите действие по первому кейсу в основном окне.</p>`;
+        return;
+      }
+
+      const itemsHtml = entries.map((c) => {
+        const dec = appState.decisions[c.id];
+        const opt = c.options[dec.optionIndex];
+        return `
+          <li class="audit-item">
+            <div>
+              <div class="audit-case-name">${escapeHtml(c.month)}: ${escapeHtml(c.title)}</div>
+              <div class="audit-case-sub">Вариант ${escapeHtml(opt.letter)} · ${escapeHtml(c.articles)}</div>
+            </div>
+            <span class="status-stamp ${dec.isCorrect ? 'is-positive' : 'is-error'}">
+              ${dec.isCorrect ? 'Верно' : 'Ошибка'}
+            </span>
+          </li>
+        `;
+      }).join('');
+
+      container.innerHTML = `<ul class="audit-list">${itemsHtml}</ul>`;
+    }
+
+    function renderSummaryIfComplete() {
+      const section = document.getElementById('summary-section');
+      const gradeTitle = document.getElementById('summary-grade-title');
+      const gradeDesc = document.getElementById('summary-grade-desc');
+      const tbody = document.getElementById('summary-table-body');
+      const tfoot = document.getElementById('summary-table-foot');
+
+      if (!section) return;
+
+      const answeredCount = Object.keys(appState.decisions).length;
+      if (answeredCount < CASES.length) {
+        section.classList.add('is-hidden');
+        return;
+      }
+
+      section.classList.remove('is-hidden');
+
+      let gradeText = 'Образцовое правовое управление и защита автономии';
+      let descText = 'Все 5 управленческих ситуаций разрешены в строгом соответствии с Законом РК «Об образовании». Предотвращены предписания, кадровые споры и нарушения прав участников образовательного процесса.';
+
+      if (appState.errors === 1) {
+        gradeText = 'Устойчивое управление с единичным правовым риском';
+        descText = 'Большинство решений верны, однако допущена одна управленческая ошибка. Рекомендуется пересмотреть нормативное обоснование по спорному кейсу для исключения предписаний при госконтроле.';
+      } else if (appState.errors >= 2) {
+        gradeText = 'Требуется углублённый правовой аудит решений';
+        descText = `Допущено ошибок: ${appState.errors}. Смешение компетенций школы, отдела образования и коллегиальных органов снижает индекс законности и создаёт риск административной ответственности по ст. 45 Закона.`;
+      }
+
+      if (gradeTitle) gradeTitle.textContent = gradeText;
+      if (gradeDesc) gradeDesc.textContent = descText;
+
+      if (tbody) {
+        tbody.innerHTML = CASES.map((c) => {
+          const dec = appState.decisions[c.id];
+          const opt = c.options[dec.optionIndex];
+          const lSign = opt.legalityDelta > 0 ? '+' : '';
+          const aSign = opt.autonomyDelta > 0 ? '+' : '';
+          return `
+            <tr>
+              <td><strong>${escapeHtml(c.month)}</strong><br>${escapeHtml(c.title)}</td>
+              <td>Вариант ${escapeHtml(opt.letter)}: ${escapeHtml(opt.text)}</td>
+              <td>${escapeHtml(c.articles)}</td>
+              <td class="num-col">${lSign}${opt.legalityDelta}%</td>
+              <td class="num-col">${aSign}${opt.autonomyDelta}%</td>
+              <td>
+                <span class="status-stamp ${dec.isCorrect ? 'is-positive' : 'is-error'}">
+                  ${dec.isCorrect ? 'Предотвращено' : 'Риск штрафа'}
+                </span>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      if (tfoot) {
+        tfoot.innerHTML = `
+          <tr>
+            <td colspan="3">Итоговый баланс учебного года (старт: Законность 75%, Автономия 60%)</td>
+            <td class="num-col">${appState.legality}%</td>
+            <td class="num-col">${appState.autonomy}%</td>
+            <td>${appState.prevented} / ${CASES.length} верных</td>
+          </tr>
+        `;
+      }
+    }
+
+    // Hoisted handler functions for inline onclick attributes
+    function selectCase(idx) {
+      if (idx < 0 || idx >= CASES.length) return;
+      appState.currentCaseIndex = idx;
+      renderAll();
+      persistState();
+    }
+
+    function submitDecision(optionIndex) {
+      const c = CASES[appState.currentCaseIndex];
+      if (!c || appState.decisions[c.id]) return;
+
+      const opt = c.options[optionIndex];
+      if (!opt) return;
+
+      appState.decisions[c.id] = {
+        optionIndex: optionIndex,
+        isCorrect: opt.isCorrect
+      };
+
+      appState.legality = Math.max(0, Math.min(100, appState.legality + opt.legalityDelta));
+      appState.autonomy = Math.max(0, Math.min(100, appState.autonomy + opt.autonomyDelta));
+
+      if (opt.isCorrect) {
+        appState.prevented += 1;
+      } else {
+        appState.errors += 1;
+      }
+
+      renderAll();
+      persistState();
+    }
+
+    function nextCase() {
+      if (appState.currentCaseIndex < CASES.length - 1) {
+        appState.currentCaseIndex += 1;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function jumpToNextUnanswered() {
+      const nextIdx = CASES.findIndex((c) => !appState.decisions[c.id]);
+      if (nextIdx !== -1) {
+        appState.currentCaseIndex = nextIdx;
+        renderAll();
+        persistState();
+      }
+    }
+
+    function scrollToSummary() {
+      const el = document.getElementById('summary-section');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function switchOrgTab(orgId) {
+      if (!ORG_INFO[orgId]) return;
+      appState.activeOrgTab = orgId;
+      renderOrgInfo();
+      persistState();
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        const originalLabel = btn.textContent.trim();
+        btn.dataset.originalLabel = originalLabel;
+        btn.dataset.armed = 'true';
+        btn.classList.add('btn-armed');
+        btn.textContent = 'Подтвердить сброс';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.classList.remove('btn-armed');
+            btn.textContent = btn.dataset.originalLabel || 'Начать заново';
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.classList.remove('btn-armed');
+      btn.textContent = btn.dataset.originalLabel || 'Начать заново';
+
+      appState = cloneInitialState();
+      const statusEl = document.getElementById('export-status');
+      if (statusEl) statusEl.textContent = '';
+
+      renderAll();
+      persistState();
+    }
+
+    function exportProtocol() {
+      const lines = [
+        'ПРОТОКОЛ УПРАВЛЕНЧЕСКИХ РЕШЕНИЙ ДИРЕКТОРА ШКОЛЫ (ДЕНЬ 6)',
+        'Основание: Закон Республики Казахстан «Об образовании»',
+        '============================================================',
+        `Итоговый индекс законности управления: ${appState.legality}%`,
+        `Итоговый индекс автономии школы: ${appState.autonomy}%`,
+        `Предотвращено нарушений и штрафов: ${appState.prevented} из ${CASES.length}`,
+        `Допущено ошибок: ${appState.errors}`,
+        '============================================================',
+        ''
+      ];
+
+      CASES.forEach((c, idx) => {
+        const dec = appState.decisions[c.id];
+        lines.push(`${idx + 1}. [${c.month}] ${c.title} (${c.articles})`);
+        if (dec) {
+          const opt = c.options[dec.optionIndex];
+          lines.push(`   Выбор: Вариант ${opt.letter} — ${opt.text}`);
+          lines.push(`   Статус: ${dec.isCorrect ? 'ВЕРНО' : 'ОШИБКА'}`);
+          lines.push(`   Обоснование: ${c.lawCitation}`);
+        } else {
+          lines.push('   Статус: Решение не принято');
+        }
+        lines.push('');
+      });
+
+      const content = lines.join('\n');
+      const statusEl = document.getElementById('export-status');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: 'text/plain',
+          encoding: 'UTF-8',
+          filename: 'protokol-direktora-den6.txt'
+        });
+        if (statusEl) statusEl.textContent = 'Протокол сформирован и отправлен на скачивание (protokol-direktora-den6.txt).';
+      } else {
+        const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'protokol-direktora-den6.txt';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        if (statusEl) statusEl.textContent = 'Протокол сформирован и скачан.';
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            appState = {
+              currentCaseIndex: typeof saved.currentCaseIndex === 'number' ? saved.currentCaseIndex : 0,
+              legality: typeof saved.legality === 'number' ? saved.legality : INITIAL_STATE.legality,
+              autonomy: typeof saved.autonomy === 'number' ? saved.autonomy : INITIAL_STATE.autonomy,
+              prevented: typeof saved.prevented === 'number' ? saved.prevented : 0,
+              errors: typeof saved.errors === 'number' ? saved.errors : 0,
+              activeOrgTab: typeof saved.activeOrgTab === 'string' && ORG_INFO[saved.activeOrgTab] ? saved.activeOrgTab : 'school',
+              decisions: saved.decisions && typeof saved.decisions === 'object' ? saved.decisions : {}
+            };
+          }
+        } catch (err) {
+          appState = cloneInitialState();
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

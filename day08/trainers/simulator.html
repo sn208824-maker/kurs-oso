@@ -1,0 +1,2307 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Кабинет завуча: Экспертиза учебного плана, нагрузок и деления классов по ГОСО (Приказ № 348)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --secondary-container: #e4ede9;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --error-container: #f9e6e6;
+      --on-error: #f7f4ec;
+
+      /* Data series */
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Cyrillic-capable serif + Caslon + Inter + IBM Plex Mono) */
+      --font-headline: 'PT Serif', 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Inter', monospace;
+
+      /* Shape (squared 2px corners per Charter) */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared tokens */
+      --positive: #2d5a4a;
+      --warning: #8a6a35;
+      --focus: #14213d;
+
+      /* Type scale for Focused Tool */
+      --display-size: clamp(1.65rem, 1.35rem + 1.15vw, 2.2rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Navy Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+      border-bottom: 3px solid var(--outline);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: end;
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0 0 var(--space-sm) 0;
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 60%, transparent);
+    }
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      margin: 0;
+      max-width: 65ch;
+    }
+    .title-controls {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      align-items: flex-end;
+    }
+    .rate-control-box {
+      background: color-mix(in srgb, var(--on-primary) 8%, var(--primary));
+      border: 1px solid color-mix(in srgb, var(--outline) 55%, transparent);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      width: 100%;
+      max-width: 340px;
+    }
+    .rate-control-box label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: color-mix(in srgb, var(--outline) 78%, var(--on-primary));
+      margin-bottom: var(--space-xs);
+    }
+    .rate-input-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .rate-input-row input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+    }
+    .rate-unit {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      white-space: nowrap;
+    }
+    .title-actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      justify-content: flex-end;
+      width: 100%;
+    }
+
+    /* Main Container */
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Statement Row (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .figure-delta.is-positive { color: var(--secondary); }
+    .figure-delta.is-error { color: var(--error); }
+
+    .compliance-bar-track {
+      height: 6px;
+      background: var(--surface-container-high);
+      border-radius: var(--rounded);
+      margin-top: var(--space-sm);
+      overflow: hidden;
+    }
+    .compliance-bar-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: transform var(--dur-short) var(--ease-out);
+      transform-origin: left center;
+      width: 100%;
+    }
+
+    /* Section Head (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+
+    /* Asymmetric Simulator Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Left Queue Panel */
+    .case-queue {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .queue-item {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .queue-item:hover {
+      background: var(--surface-container);
+    }
+    .queue-item.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+    }
+    .queue-item.is-passed {
+      border-left-color: var(--secondary);
+    }
+    .queue-item.is-failed {
+      border-left-color: var(--error);
+    }
+    .queue-item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .queue-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .queue-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+    .queue-subtitle {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Tags (Charter squared stamp) */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-label);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      color: var(--tertiary);
+      background: transparent;
+      white-space: nowrap;
+    }
+    .stamp-tag.is-ok {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-container);
+    }
+    .stamp-tag.is-bad {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-container);
+    }
+
+    /* Right Active Workbench */
+    .workbench-wrap {
+      container-type: inline-size;
+    }
+    .workbench-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-md);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-md);
+    }
+    .case-header-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--tertiary);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .case-header h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.55rem);
+      line-height: 1.22;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .dossier-brief {
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .dossier-brief-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .dossier-brief p {
+      margin: 0;
+      max-width: 65ch;
+      color: var(--on-surface);
+    }
+
+    /* Interactive Controls Grid inside Workbench */
+    .controls-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .controls-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .control-panel {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      padding: var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+    }
+    .field-group label, .field-group .field-title {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+    .field-hint {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 96px;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-top: var(--space-xs);
+    }
+    input[type="range"] {
+      width: 100%;
+      min-height: 44px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      margin: 0;
+    }
+    input[type="number"], select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+    }
+    select {
+      padding-right: var(--space-lg);
+      cursor: pointer;
+    }
+    input[type="number"]:focus, select:focus {
+      border-color: var(--primary);
+    }
+
+    .radio-stack, .check-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin-top: var(--space-xs);
+    }
+    .choice-option {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-size: 0.875rem;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-option:hover {
+      background: var(--surface-container);
+    }
+    .choice-option input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Live Preview Column */
+    .live-preview-box {
+      background: var(--surface-container);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .preview-heading {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .preview-metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-xs);
+      border-bottom: var(--hairline);
+    }
+    .preview-metric-row strong {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .formula-box {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .meter-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8125rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .meter-track {
+      height: 10px;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: transform var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+      transform-origin: left center;
+    }
+    .meter-fill.is-over { background: var(--error); }
+    .meter-fill.is-safe { background: var(--secondary); }
+
+    /* Buttons (Charter) */
+    .actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--hairline);
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: 0 var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+    .btn-on-navy {
+      background: transparent;
+      color: var(--on-primary);
+      border: 1px solid color-mix(in srgb, var(--outline) 70%, var(--on-primary));
+    }
+    .btn-on-navy:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+    .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Normative Verdict Banner */
+    .verdict-box {
+      margin-top: var(--space-md);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      border-left: 4px solid var(--secondary);
+      background: var(--secondary-container);
+    }
+    .verdict-box.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+    }
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .verdict-box p {
+      margin: 0 0 var(--space-sm) 0;
+      max-width: 68ch;
+      font-size: 0.9375rem;
+    }
+    .verdict-norm {
+      font-family: var(--font-label);
+      font-size: 0.8125rem;
+      color: var(--on-surface);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    /* Analytics & Decision Log Section */
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .chart-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .chart-container {
+      position: relative;
+      min-height: 290px;
+      width: 100%;
+    }
+    .chart-caption {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0 0;
+    }
+
+    /* Tables (Charter) */
+    .table-wrap {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    tfoot td {
+      padding: var(--space-sm) var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      background: var(--background);
+    }
+    .num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums lining-nums;
+      white-space: nowrap;
+    }
+    .empty-state-row td {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      color: var(--on-surface-variant);
+    }
+
+    /* Reference Matrix */
+    .ref-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: end;
+      margin-bottom: var(--space-md);
+    }
+    .ref-filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+    }
+    .ref-filter-group label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .source-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .inline-status-msg {
+      font-size: 0.8125rem;
+      color: color-mix(in srgb, var(--outline) 82%, var(--on-primary));
+      min-height: 1.2em;
+    }
+
+    @media (max-width: 960px) {
+      .title-band-inner,
+      .workspace-grid,
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+      .title-controls {
+        align-items: flex-start;
+      }
+      .title-actions-row {
+        justify-content: flex-start;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .slider-number-row {
+        grid-template-columns: 1fr;
+      }
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">Августовская тарификация · Интерактивный практикум руководителя</p>
+        <h1>Кабинет завуча: Экспертиза учебного плана, нагрузок и деления классов по ГОСО</h1>
+        <p class="lede">
+          Вы — первый руководитель общеобразовательной школы. Перед утверждением расписания и тарификации на новый учебный год рассмотрите 5 спорных представлений, устраните нарушения Приказа МП РК № 348 и Типовых правил № 385 и сбалансируйте фонд оплаты труда.
+        </p>
+      </div>
+      <div class="title-controls">
+        <div class="rate-control-box">
+          <label for="hourly-rate-input">Расчетная стоимость 1 педчаса (модель ФОТ)</label>
+          <div class="rate-input-row">
+            <input type="number" id="hourly-rate-input" min="1000" max="15000" step="100" value="3500" oninput="updateHourlyRate(this.value)">
+            <span class="rate-unit">₸ / урок</span>
+          </div>
+        </div>
+        <div class="title-actions-row">
+          <button type="button" class="btn btn-on-navy" onclick="exportDecisionsCsv()">
+            <i data-lucide="download" aria-hidden="true" width="16" height="16"></i>
+            Экспорт журнала (.CSV)
+          </button>
+          <button type="button" class="btn btn-on-navy" id="reset-sim-btn" onclick="resetSimulation(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i>
+            Сбросить дела
+          </button>
+        </div>
+        <div class="inline-status-msg" id="header-status-msg" aria-live="polite"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- KPI Statement Row -->
+    <section aria-label="Сводные показатели экспертизы">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <p class="figure-label">Индекс соблюдения ГОСО</p>
+          <p class="figure-value" id="kpi-compliance-pct">0%</p>
+          <p class="figure-delta" id="kpi-compliance-note">0 из 5 дел согласованы без нарушений</p>
+          <div class="compliance-bar-track" aria-hidden="true">
+            <div class="compliance-bar-fill" id="kpi-compliance-bar" style="transform: scaleX(0);"></div>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <p class="figure-label">Экономия ФОТ (устранение лишних часов)</p>
+          <p class="figure-value" id="kpi-saved-money">0 ₸</p>
+          <p class="figure-delta is-positive" id="kpi-saved-hours">0 ч/год снято с перегрузки и дублирования</p>
+        </div>
+
+        <div class="figure-card">
+          <p class="figure-label">Законно профинансировано (инклюзия)</p>
+          <p class="figure-value" id="kpi-allocated-money">0 ₸</p>
+          <p class="figure-delta" id="kpi-allocated-hours">0 ч/год на законное деление классов</p>
+        </div>
+
+        <div class="figure-card">
+          <p class="figure-label">Активные нарушения и риски</p>
+          <p class="figure-value" id="kpi-risks-count">5</p>
+          <p class="figure-delta is-error" id="kpi-risks-note">Критический риск при госаттестации (ст. 55-1)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Simulator Workspace -->
+    <section aria-label="Рабочий стол экспертизы">
+      <div class="section-head">
+        <h2>Повестка на утверждение: 5 проблемных ситуаций</h2>
+        <span class="section-meta">Учебный год: 1 сентября – 25 мая (34 учебные недели)</span>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Queue -->
+        <aside aria-label="Очередь дел на согласование">
+          <div class="case-queue" id="case-queue-list"></div>
+        </aside>
+
+        <!-- Right Workbench -->
+        <div class="workbench-wrap">
+          <div class="workbench-card" id="workbench-card">
+            <!-- Rendered dynamically by renderWorkbench() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Analytics + Decision Journal -->
+    <section aria-label="Аналитика нагрузок и журнал правовых решений">
+      <div class="section-head">
+        <h2>Журнал правовых решений и баланс учебной нагрузки</h2>
+        <span class="section-meta">Контроль предельных норм по классам и распределение часов</span>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="chart-panel">
+          <p class="figure-label">Сравнение предельной недельной нагрузки (ГОСО № 348)</p>
+          <div class="chart-container">
+            <canvas id="workloadChart"></canvas>
+          </div>
+          <p class="chart-caption">
+            Сопоставление предельно допустимых недельных норм по классам и фактического проекта расписания 8 класса по делу № 04.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Дело</th>
+                <th>Вынесенное решение руководителя</th>
+                <th>Правовое основание</th>
+                <th class="num-col">Эффект (ч/год)</th>
+                <th>Статус</th>
+              </tr>
+            </thead>
+            <tbody id="decision-log-body"></tbody>
+            <tfoot>
+              <tr>
+                <td colspan="3">Итоговый баланс учебного плана за учебный год (34 недели)</td>
+                <td class="num-col" id="log-total-hours">0 ч</td>
+                <td id="log-total-money">0 ₸</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Normative Cheat Sheet -->
+    <section aria-label="Справочник нормативов ГОСО № 348 и Типовых правил № 385">
+      <div class="section-head">
+        <h2>Нормативный справочник руководителя школы</h2>
+        <span class="section-meta">Приказ МП РК № 348 · Приказ МП РК № 385 · Закон «Об образовании»</span>
+      </div>
+
+      <div class="ref-toolbar">
+        <div class="ref-filter-group">
+          <label for="norm-category-filter">Фильтр по институту регулирования</label>
+          <select id="norm-category-filter" onchange="renderNormReference()">
+            <option value="all">Все ключевые нормативы</option>
+            <option value="load">Недельная нагрузка и домашние задания</option>
+            <option value="split">Деление классов и инклюзивный порог</option>
+            <option value="schedule">Режим уроков, перемен и учебного года</option>
+            <option value="staff">Нагрузка педагогов и госаттестация</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Нормативный институт</th>
+              <th>Установленный показатель / срок</th>
+              <th>Правовое основание (НПА)</th>
+              <th>Управленческое значение для руководителя</th>
+            </tr>
+          </thead>
+          <tbody id="norm-ref-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="source-footer">
+      <span>Источники нормативов: Приказ Министра просвещения РК от 03.08.2022 № 348 (ГОСО); Типовые правила деятельности организаций образования № 385; Закон РК «Об образовании» № 319-III; Закон РК «О статусе педагога» № 293-VI.</span>
+      <span>Все расчеты в тенге приведены по заданной руководителем модельной ставке 1 учебного часа (34 недели / 33 недели для 1 кл.).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CASES_DATA = [
+      {
+        id: `case1`,
+        num: `01`,
+        shortTitle: `Домашние задания`,
+        subtitle: `1 класс (20 мин со 2 чтв.) и 2 класс (1,5 часа)`,
+        applicant: `Учителя начальных классов (1 «Б» и 2 «А»)`,
+        normRef: `ГОСО начального образования (Прил. 2 к Приказу № 348), п. 39`,
+        brief: `В поурочных планах на новый учебный год учитель 1 класса заложил ежедневные домашние задания по чтению на 20 минут начиная со второй четверти, а учитель 2 класса — объем домашних заданий на 1,5 астрономических часа (90 минут) в день.`
+      },
+      {
+        id: `case2`,
+        num: `02`,
+        shortTitle: `Деление классов и ООП`,
+        subtitle: `Городская школа, 6 «А»: 22 ученика, 1 с ООП`,
+        applicant: `Главный бухгалтер и зав. кафедрой языков`,
+        normRef: `ГОСО основного среднего образования (Прил. 3 к Приказу № 348), п. 44–45`,
+        brief: `В 6 «А» классе городской школы обучаются 22 ученика, среди них один ребенок с особыми образовательными потребностями (заключение ПМПК). Бухгалтерия отказывает в делении класса на 2 группы по иностранному языку и информатике, ссылаясь на городской порог в 24 ученика.`
+      },
+      {
+        id: `case3`,
+        num: `03`,
+        shortTitle: `Интеграция ОБЖ (7 класс)`,
+        subtitle: `Запрос отдельного факультатива по ОБЖ`,
+        applicant: `Учитель биологии (заявка на вариативный час)`,
+        normRef: `ГОСО основного среднего образования (Прил. 3 к Приказу № 348), п. 56`,
+        brief: `При формировании тарификации учитель биологии обратился с просьбой выделить ему отдельный факультативный час (1 ч/нед) в вариативном компоненте учебного плана для преподавания курса «Основы безопасности жизнедеятельности» (ОБЖ) в 7 классе.`
+      },
+      {
+        id: `case4`,
+        num: `04`,
+        shortTitle: `Предельная нагрузка 8 кл.`,
+        subtitle: `Проект расписания — 36 ч/нед с элективами`,
+        applicant: `Заместитель директора по учебной работе`,
+        normRef: `ГОСО основного среднего образования (Приказ № 348), макс. недельная нагрузка`,
+        brief: `Завуч представил проект учебного плана для 8 класса с суммарной нагрузкой 36 часов в неделю (30,5 ч инвариантного компонента + 5,5 ч вариативного компонента за счет добавления 2 элективных курсов), обосновывая это нормой 36 часов для старшего звена.`
+      },
+      {
+        id: `case5`,
+        num: `05`,
+        shortTitle: `Режим 1 класса в сентябре`,
+        subtitle: `4 урока по 45 мин + сдвоенный труд`,
+        applicant: `Молодой специалист (классный руководитель 1 «В»)`,
+        normRef: `Типовые правила деятельности № 385, п. 36; ГОСО № 348`,
+        brief: `Молодой учитель 1 класса подал проект расписания на первую четверть (сентябрь): ежедневно 4 урока по 45 минут, включая сдвоенный урок «Художественный труд» по пятницам, чтобы «быстрее адаптировать детей к школьному ритму».`
+      }
+    ];
+
+    const NORM_REFERENCE_ROWS = [
+      {
+        cat: `load`,
+        institute: `Домашние задания (начальная школа)`,
+        indicator: `1 кл. — 0 мин; 2 кл. — не более 50 мин; 3–4 кл. — не более 1 ч 10 мин (70 мин)`,
+        legal: `ГОСО НО (Приказ № 348, Прил. 2), п. 39`,
+        meaning: `Запрет перегрузки младших школьников; проверка поурочных планов`
+      },
+      {
+        cat: `load`,
+        institute: `Предельная недельная нагрузка учащихся`,
+        indicator: `1–4 кл. — до 27 ч; 5–6 кл. — 30,5 ч; 7 кл. — 33,5 ч; 8 кл. — 34,5 ч; 9–11 кл. — 36 ч`,
+        legal: `ГОСО № 348 (Прил. 2, 3, 4, п. 30)`,
+        meaning: `Жесткий потолок суммарной нагрузки (инвариант + вариатив)`
+      },
+      {
+        cat: `load`,
+        institute: `Обязательный курс ОБЖ по ступеням`,
+        indicator: `1–3 кл.: 6 ч («Познание мира»); 4 кл.: 10 ч; 5–9 кл.: 15 ч («Физкультура»); 10–11 кл.: 12 ч («НВП»)`,
+        legal: `ГОСО № 348 (Прил. 2 п. 25; Прил. 3 п. 56; Прил. 4 п. 50)`,
+        meaning: `Интегрируется в базовые предметы без выделения отдельных часов ФОТ`
+      },
+      {
+        cat: `split`,
+        institute: `Деление классов на 2 группы (базовый порог)`,
+        indicator: `Город — от 24 уч.; село — от 20 уч.; МКШ — от 16 уч. (языки, информатика и ИИ)`,
+        legal: `ГОСО № 348, Типовые правила № 385, п. 94`,
+        meaning: `Казахский/русский (в классах с иным языком), иностранный язык, информатика и ИИ`
+      },
+      {
+        cat: `split`,
+        institute: `Инклюзивное снижение порога деления`,
+        indicator: `Уменьшение наполняемости на 3 ученика за каждого ребенка с ООП (ПМПК)`,
+        legal: `ГОСО № 348 (Прил. 2 п. 31; Прил. 3 п. 45)`,
+        meaning: `Пример для города: при 1 ребенке с ООП порог снижается с 24 до 21 ученика`
+      },
+      {
+        cat: `split`,
+        institute: `Особые условия деления при ЧС / карантине`,
+        indicator: `По всем предметам с наполнением в одном классе до 15 обучающихся`,
+        legal: `ГОСО № 348 (Прил. 2 п. 30; Прил. 3 п. 44)`,
+        meaning: `Ограничительные меры и санитарно-эпидемиологические режимы`
+      },
+      {
+        cat: `schedule`,
+        institute: `Длительность урока и ступенчатый режим 1 кл.`,
+        indicator: `Не более 45 мин; 1 кл. в сентябре — 3 урока по 35 мин, с октября — 45 мин`,
+        legal: `Типовые правила № 385, п. 36`,
+        meaning: `Запрещены сдвоенные уроки в начальной школе; обязательна доп. неделя каникул в 1 кл.`
+      },
+      {
+        cat: `schedule`,
+        institute: `Продолжительность перемен`,
+        indicator: `Обычные — не менее 5 мин; большая — 30 мин (либо две по 15 мин)`,
+        legal: `Типовые правила № 385, п. 35`,
+        meaning: `Обеспечение горячего питания и активного отдыха`
+      },
+      {
+        cat: `schedule`,
+        institute: `Учебный год и каникулярное время`,
+        indicator: `1 сентября – 25 мая (33 нед. в 1 кл., 34 нед. во 2–11 кл.); каникулы ≥ 115 дн./год (≥ 25 дн. в уч. году)`,
+        legal: `ГОСО № 348 (п. 63–64); Типовые правила № 385 (п. 17)`,
+        meaning: `Единые календарные рамки расписания`
+      },
+      {
+        cat: `staff`,
+        institute: `Нормативная нагрузка педагога (ставка)`,
+        indicator: `16 ч/нед — школы; 18 ч — спец./доп./ТиПО; 24 ч — ДО/предшкола; 30 ч — интернаты`,
+        legal: `Закон «О статусе педагога», ст. 8`,
+        meaning: `База для тарификации и расчета ставок ФОТ`
+      },
+      {
+        cat: `staff`,
+        institute: `Государственная аттестация школ`,
+        indicator: `1 раз в 5 лет (вновь открытые школы — через 4 года от начала деятельности)`,
+        legal: `Закон «Об образовании», ст. 55-1`,
+        meaning: `Проверка соблюдения ГОСО, нагрузок и деления классов`
+      }
+    ];
+
+    function getDefaultState() {
+      return {
+        activeCaseId: `case1`,
+        hourlyRate: 3500,
+        inputs: {
+          case1: { grade1Min: 20, grade2Min: 90, grade1Quarter: `q2` },
+          case2: { schoolType: `city`, classSize: 22, oopCount: 1, splitDecision: `approve` },
+          case3: { allowSeparateHour: `approve`, carrierSubject: `biology`, teacherRole: `biology`, annualHours: 34 },
+          case4: { invariantHours: 30.5, variativeHours: 5.5 },
+          case5: { septLessons: 4, septDuration: 45, octDuration: 45, allowDouble: `yes`, extraHoliday: `yes` }
+        },
+        decisions: {}
+      };
+    }
+
+    let appState = getDefaultState();
+    let workloadChartInstance = null;
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function formatMoney(val) {
+      const sign = val < 0 ? `-` : ``;
+      const abs = Math.round(Math.abs(val));
+      return sign + abs.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ` `) + ` ₸`;
+    }
+
+    function formatNum(val) {
+      return Number.isInteger(val) ? String(val) : String(val).replace(`.`, `,`);
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors outside host
+      }
+    }
+
+    function evaluateCase(caseId, data) {
+      if (caseId === `case1`) {
+        const g1Ok = Number(data.grade1Min) === 0 && data.grade1Quarter === `none`;
+        const g2Ok = Number(data.grade2Min) <= 50;
+        const ok = g1Ok && g2Ok;
+        const removedMin = Math.max(0, 20 - Number(data.grade1Min)) + Math.max(0, 90 - Number(data.grade2Min));
+        const issues = [];
+        if (Number(data.grade1Min) > 0 || data.grade1Quarter !== `none`) {
+          issues.push(`в 1 классе домашние задания не задаются (установлено ${data.grade1Min} мин)`);
+        }
+        if (Number(data.grade2Min) > 50) {
+          issues.push(`во 2 классе превышен суточный лимит 50 минут (установлено ${data.grade2Min} мин)`);
+        }
+        return {
+          ok: ok,
+          savedHoursYear: 0,
+          allocatedHoursYear: 0,
+          summary: ok
+            ? `1 кл.: 0 мин (запрещены); 2 кл.: ${data.grade2Min} мин/день (≤ 50 мин)`
+            : `Нарушение: ${issues.join(`; `)}`,
+          verdictTitle: ok
+            ? `Нормативы домашних заданий приведены в соответствие с ГОСО`
+            : `Выявлено нарушение пределов домашних заданий`,
+          verdictText: ok
+            ? `Поурочные планы скорректированы верно: в 1 классе домашние задания исключены (0 мин), во 2 классе дневная нагрузка ограничена ${data.grade2Min} минутами. Высвобождено ${removedMin} минут/день личного времени учеников без дополнительных затрат ФОТ.`
+            : `Проект не может быть утвержден: ${issues.join(` и `)}. Необходимо исключить домашние задания в 1 классе и ограничить их во 2 классе до 50 минут в астрономических часах.`,
+          normCitation: `Основание: ГОСО начального образования (Приложение 2 к Приказу МП РК № 348), пункт 39 — 2 класс не более 50 минут, 3–4 классы не более 1 часа 10 минут; для 1 класса домашние задания не предусмотрены.`
+        };
+      }
+
+      if (caseId === `case2`) {
+        const baseMap = { city: 24, village: 20, mks: 16 };
+        const base = baseMap[data.schoolType] || 24;
+        const oop = Math.max(0, Number(data.oopCount));
+        const threshold = Math.max(1, base - 3 * oop);
+        const classSize = Number(data.classSize);
+        const eligible = classSize >= threshold;
+        const decisionMatchesLaw = (eligible && data.splitDecision === `approve`) || (!eligible && data.splitDecision === `reject`);
+
+        // 2 subjects in 6th grade: English (approx 3h/wk) + Informatics (1h/wk) = 4h/wk * 34 weeks = 136h/yr
+        const subGroupHoursYear = (data.splitDecision === `approve` && eligible) ? 136 : 0;
+
+        return {
+          ok: decisionMatchesLaw,
+          savedHoursYear: 0,
+          allocatedHoursYear: subGroupHoursYear,
+          threshold: threshold,
+          base: base,
+          eligible: eligible,
+          summary: decisionMatchesLaw
+            ? `Порог ${threshold} уч. (${base} - 3×${oop}); класс ${classSize} уч. — деление на 2 группы утверждено`
+            : `Неверное решение по инклюзивному порогу (порог ${threshold} уч., в классе ${classSize} уч.)`,
+          verdictTitle: decisionMatchesLaw
+            ? `Правомерное инклюзивное деление класса утверждено`
+            : `Отказ или утверждение противоречит инклюзивному нормативу ГОСО`,
+          verdictText: decisionMatchesLaw
+            ? `Расчет подтвержден: для городской школы базовый порог ${base} учеников уменьшается на 3 за каждого ребенка с ООП (${base} - 3 × ${oop} = ${threshold}). При фактической наполняемости ${classSize} чел. класс законно делится на 2 подгруппы по английскому языку и информатике (выделяется 136 ч/год в тарификацию).`
+            : `При базовом пороге ${base} и ${oop} ребенке с ООП пороговая наполняемость составляет ${threshold} учеников. Поскольку в классе ${classSize} учеников, отказ бухгалтерии неправомерен — необходимо утвердить деление на 2 группы.`,
+          normCitation: `Основание: ГОСО основного среднего образования (Приложение 3 к Приказу № 348), п. 44–45 (аналогично п. 30–31 Прил. 2): при обучении детей с ООП наполняемость для деления уменьшается на 3 за каждого такого ребенка.`
+        };
+      }
+
+      if (caseId === `case3`) {
+        const ok = data.allowSeparateHour === `reject` &&
+          data.carrierSubject === `pe` &&
+          data.teacherRole === `pe` &&
+          Number(data.annualHours) === 15;
+
+        const savedHours = (data.allowSeparateHour === `reject`) ? 34 : 0; // 1 hr/wk * 34 weeks saved from variative component
+        const issues = [];
+        if (data.allowSeparateHour !== `reject`) issues.push(`допущено незаконное выделение отдельного факультативного часа`);
+        if (data.carrierSubject !== `pe`) issues.push(`выбран неверный предмет интеграции (должна быть «Физическая культура»)`);
+        if (data.teacherRole !== `pe`) issues.push(`указан неверный педагог (должен вести учитель физической культуры)`);
+        if (Number(data.annualHours) !== 15) issues.push(`объем для 5–9 классов составляет строго 15 часов в год`);
+
+        return {
+          ok: ok,
+          savedHoursYear: savedHours,
+          allocatedHoursYear: 0,
+          summary: ok
+            ? `Отдельный факультатив отклонен; 15 ч ОБЖ встроены в «Физкультуру»`
+            : `Нарушение интеграции ОБЖ: ${issues.join(`; `)}`,
+          verdictTitle: ok
+            ? `Курс ОБЖ законно интегрирован в «Физическую культуру»`
+            : `Ошибка в порядке реализации курса ОБЖ в 7 классе`,
+          verdictText: ok
+            ? `Заявка учителя биологии на отдельный факультативный час отклонена: сэкономлено 34 учебных часа в год (1 ч/нед) вариативного компонента. Обязательные 15 часов ОБЖ включены в предмет «Физическая культура» и распределены учителю физкультуры.`
+            : `Нарушен п. 56 ГОСО: ${issues.join(`; `)}. В 5–9 классах ОБЖ не выносится в отдельный факультатив и не передается учителю биологии.`,
+          normCitation: `Основание: ГОСО основного среднего образования (Приложение 3 к Приказу МП РК № 348), пункт 56: в 5–9 классах ОБЖ реализуется в рамках учебного предмета «Физическая культура» в объеме 15 часов в год учителями физкультуры в учебное время.`
+        };
+      }
+
+      if (caseId === `case4`) {
+        const inv = Number(data.invariantHours);
+        const vari = Number(data.variativeHours);
+        const total = Math.round((inv + vari) * 10) / 10;
+        const ok = total <= 34.5 && total >= inv;
+        const reducedWeekly = Math.max(0, Math.round((36 - total) * 10) / 10);
+        const savedYear = Math.round(reducedWeekly * 34);
+
+        return {
+          ok: ok,
+          savedHoursYear: ok ? savedYear : 0,
+          allocatedHoursYear: 0,
+          totalWeekly: total,
+          summary: ok
+            ? `Нагрузка 8 кл. снижена с 36,0 до ${formatNum(total)} ч/нед (≤ 34,5 ч)`
+            : `Превышение в 8 кл.: ${formatNum(total)} ч/нед при максимуме 34,5 ч/нед`,
+          verdictTitle: ok
+            ? `Недельная нагрузка 8 класса приведена в норму (≤ 34,5 ч)`
+            : `Сохраняется превышение предельной нагрузки в 8 классе`,
+          verdictText: ok
+            ? `Проект расписания скорректирован: за счет сокращения избыточных элективных курсов нагрузка доведена до ${formatNum(total)} ч/нед (при пределе 34,5 ч для 8 класса). За 34 учебные недели предотвращена перегрузка и сэкономлено ${savedYear} ч/год ФОТ.`
+            : `Нагрузка ${formatNum(total)} ч/нед превышает установленный предел для 8 класса (34,5 ч/нед) на ${formatNum(Math.round((total - 34.5) * 10) / 10)} ч/нед. Планка 36 часов допустима только в 9–11 классах.`,
+          normCitation: `Основание: ГОСО № 348 — максимальная недельная учебная нагрузка составляет: 1–4 кл. до 27 ч; 5–6 кл. до 30,5 ч; 7 кл. до 33,5 ч; 8 кл. не более 34,5 ч; 9–11 кл. до 36 ч.`
+        };
+      }
+
+      if (caseId === `case5`) {
+        const ok = Number(data.septLessons) === 3 &&
+          Number(data.septDuration) === 35 &&
+          Number(data.octDuration) === 45 &&
+          data.allowDouble === `no` &&
+          data.extraHoliday === `yes`;
+
+        const issues = [];
+        if (Number(data.septLessons) !== 3) issues.push(`в сентябре должно быть строго 3 урока в день (указано ${data.septLessons})`);
+        if (Number(data.septDuration) !== 35) issues.push(`длительность урока в сентябре — 35 мин (указано ${data.septDuration} мин)`);
+        if (Number(data.octDuration) !== 45) issues.push(`с октября длительность урока — 45 мин (указано ${data.octDuration} мин)`);
+        if (data.allowDouble !== `no`) issues.push(`сдвоенные уроки в начальной школе запрещены`);
+        if (data.extraHoliday !== `yes`) issues.push(`не учтена дополнительная неделя каникул для 1 класса`);
+
+        return {
+          ok: ok,
+          savedHoursYear: 0,
+          allocatedHoursYear: 0,
+          summary: ok
+            ? `Сентябрь: 3 урока по 35 мин; с окт. — 45 мин; сдвоенные уроки запрещены`
+            : `Нарушен режим 1 кл.: ${issues.join(`; `)}`,
+          verdictTitle: ok
+            ? `Ступенчатый режим адаптации первоклассников соблюден`
+            : `Нарушение ступенчатого режима в 1 классе`,
+          verdictText: ok
+            ? `Расписание 1 «В» класса приведено к норме: в сентябре установлены 3 урока по 35 минут (с физкультминутками и гимнастикой для глаз), с октября — переход на 45 минут, сдвоенные уроки исключены, дополнительная неделя каникул запланирована.`
+            : `Проект расписания нарушает санитарно-педагогические требования: ${issues.join(`; `)}.`,
+          normCitation: `Основание: Типовые правила деятельности организаций среднего образования (Приказ № 385), пункт 36: в 1 классах в сентябре планируются 3 урока по 35 минут, с октября — по 45 минут; сдвоенные уроки в начальной школе не предусматриваются; предусмотрена дополнительная неделя каникул.`
+        };
+      }
+
+      return { ok: false, savedHoursYear: 0, allocatedHoursYear: 0, summary: ``, verdictTitle: ``, verdictText: ``, normCitation: `` };
+    }
+
+    function computeTotals() {
+      let compliantCount = 0;
+      let savedHours = 0;
+      let allocatedHours = 0;
+      let activeRisks = 5;
+
+      CASES_DATA.forEach(function (c) {
+        const dec = appState.decisions[c.id];
+        if (dec && dec.ok) {
+          compliantCount += 1;
+          savedHours += dec.savedHoursYear || 0;
+          allocatedHours += dec.allocatedHoursYear || 0;
+        }
+      });
+
+      activeRisks = 5 - compliantCount;
+      const pct = Math.round((compliantCount / CASES_DATA.length) * 100);
+      const rate = Number(appState.hourlyRate) || 3500;
+
+      return {
+        compliantCount: compliantCount,
+        pct: pct,
+        savedHours: savedHours,
+        savedMoney: savedHours * rate,
+        allocatedHours: allocatedHours,
+        allocatedMoney: allocatedHours * rate,
+        activeRisks: activeRisks
+      };
+    }
+
+    function updateKpis() {
+      const t = computeTotals();
+      const elPct = document.getElementById(`kpi-compliance-pct`);
+      const elNote = document.getElementById(`kpi-compliance-note`);
+      const elBar = document.getElementById(`kpi-compliance-bar`);
+      const elSavedM = document.getElementById(`kpi-saved-money`);
+      const elSavedH = document.getElementById(`kpi-saved-hours`);
+      const elAllocM = document.getElementById(`kpi-allocated-money`);
+      const elAllocH = document.getElementById(`kpi-allocated-hours`);
+      const elRisks = document.getElementById(`kpi-risks-count`);
+      const elRisksNote = document.getElementById(`kpi-risks-note`);
+
+      if (elPct) elPct.textContent = `${t.pct}%`;
+      if (elNote) {
+        elNote.textContent = `${t.compliantCount} из 5 дел согласованы без нарушений`;
+        elNote.className = `figure-delta ` + (t.compliantCount === 5 ? `is-positive` : ``);
+      }
+      if (elBar) elBar.style.transform = `scaleX(${t.pct / 100})`;
+      if (elSavedM) elSavedM.textContent = formatMoney(t.savedMoney);
+      if (elSavedH) elSavedH.textContent = `${t.savedHours} ч/год снято с перегрузки и дублирования`;
+      if (elAllocM) elAllocM.textContent = formatMoney(t.allocatedMoney);
+      if (elAllocH) elAllocH.textContent = `${t.allocatedHours} ч/год на законное деление классов`;
+      if (elRisks) elRisks.textContent = String(t.activeRisks);
+      if (elRisksNote) {
+        if (t.activeRisks === 0) {
+          elRisksNote.textContent = `Все 5 нарушений устранены — школа готова к проверке`;
+          elRisksNote.className = `figure-delta is-positive`;
+        } else {
+          elRisksNote.textContent = `Активные нарушения: ${t.activeRisks} (риск при госаттестации, ст. 55-1)`;
+          elRisksNote.className = `figure-delta is-error`;
+        }
+      }
+    }
+
+    function renderQueue() {
+      const list = document.getElementById(`case-queue-list`);
+      if (!list) return;
+      list.innerHTML = CASES_DATA.map(function (c) {
+        const isActive = appState.activeCaseId === c.id;
+        const dec = appState.decisions[c.id];
+        let statusClass = ``;
+        let badgeHtml = `<span class="stamp-tag">На рассмотрении</span>`;
+        if (dec) {
+          if (dec.ok) {
+            statusClass = `is-passed`;
+            badgeHtml = `<span class="stamp-tag is-ok">ГОСО соблюден</span>`;
+          } else {
+            statusClass = `is-failed`;
+            badgeHtml = `<span class="stamp-tag is-bad">Есть нарушение</span>`;
+          }
+        }
+        return `
+          <button type="button" class="queue-item ${isActive ? `is-active` : ``} ${statusClass}" onclick="selectCase('${c.id}')">
+            <div class="queue-item-top">
+              <span class="queue-num">Дело № ${c.num}</span>
+              ${badgeHtml}
+            </div>
+            <div class="queue-title">${c.shortTitle}</div>
+            <div class="queue-subtitle">${c.subtitle}</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderCaseControlsHtml(caseId) {
+      const d = appState.inputs[caseId];
+      if (caseId === `case1`) {
+        return `
+          <div class="control-panel">
+            <div class="field-group">
+              <label for="c1-qtr">Режим домашних заданий в 1 классе</label>
+              <p class="field-hint">Проект учителя: ежедневные задания по чтению со 2 четверти.</p>
+              <select id="c1-qtr" onchange="updateCase1Quarter(this.value)">
+                <option value="q2" ${d.grade1Quarter === `q2` ? `selected` : ``}>Разрешить со 2 четверти (как в заявке)</option>
+                <option value="q1" ${d.grade1Quarter === `q1` ? `selected` : ``}>Разрешить с 1 четверти</option>
+                <option value="none" ${d.grade1Quarter === `none` ? `selected` : ``}>Исключить домашние задания в 1 классе</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c1-g1-num">1 класс — максимальное время на ДЗ (мин/день)</label>
+              <p class="field-hint">Укажите допустимую норму в астрономических минутах (проект: 20 мин).</p>
+              <div class="slider-number-row">
+                <input type="range" id="c1-g1-slider" min="0" max="60" step="5" value="${d.grade1Min}" oninput="syncCase1G1Slider(this.value)">
+                <input type="number" id="c1-g1-num" min="0" max="60" step="5" value="${d.grade1Min}" oninput="syncCase1G1Number(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="c1-g2-num">2 класс — максимальное время на ДЗ (мин/день)</label>
+              <p class="field-hint">Проект учителя: 90 минут (1,5 часа) в день. Скорректируйте норматив.</p>
+              <div class="slider-number-row">
+                <input type="range" id="c1-g2-slider" min="0" max="120" step="5" value="${d.grade2Min}" oninput="syncCase1G2Slider(this.value)">
+                <input type="number" id="c1-g2-num" min="0" max="120" step="5" value="${d.grade2Min}" oninput="syncCase1G2Number(this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case2`) {
+        return `
+          <div class="control-panel">
+            <div class="field-group">
+              <label for="c2-type">Тип организации образования (по наполняемости)</label>
+              <select id="c2-type" onchange="updateCase2Field('schoolType', this.value)">
+                <option value="city" ${d.schoolType === `city` ? `selected` : ``}>Городская школа (базовый порог — 24 уч.)</option>
+                <option value="village" ${d.schoolType === `village` ? `selected` : ``}>Сельская школа (базовый порог — 20 уч.)</option>
+                <option value="mks" ${d.schoolType === `mks` ? `selected` : ``}>Малокомплектная школа / МКШ (порог — 16 уч.)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c2-size-num">Фактическое число учеников в 6 «А» классе</label>
+              <div class="slider-number-row">
+                <input type="range" id="c2-size-slider" min="10" max="30" step="1" value="${d.classSize}" oninput="syncCase2SizeSlider(this.value)">
+                <input type="number" id="c2-size-num" min="10" max="30" step="1" value="${d.classSize}" oninput="syncCase2SizeNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="c2-oop-num">Дети с ООП (заключение ПМПК) в этом классе</label>
+              <p class="field-hint">Каждый ребенок с ООП снижает порог деления на 3 ученика.</p>
+              <div class="slider-number-row">
+                <input type="range" id="c2-oop-slider" min="0" max="3" step="1" value="${d.oopCount}" oninput="syncCase2OopSlider(this.value)">
+                <input type="number" id="c2-oop-num" min="0" max="3" step="1" value="${d.oopCount}" oninput="syncCase2OopNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <span class="field-title">Резолюция руководителя бухгалтерии</span>
+              <div class="radio-stack">
+                <label class="choice-option">
+                  <input type="radio" name="c2-decision" value="approve" ${d.splitDecision === `approve` ? `checked` : ``} onchange="updateCase2Field('splitDecision', 'approve')">
+                  <span>Утвердить деление на 2 группы (английский и информатика) и выделить часы ФОТ</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="c2-decision" value="reject" ${d.splitDecision === `reject` ? `checked` : ``} onchange="updateCase2Field('splitDecision', 'reject')">
+                  <span>Поддержать отказ бухгалтерии (оставить класс неделимым)</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case3`) {
+        return `
+          <div class="control-panel">
+            <div class="field-group">
+              <span class="field-title">1. Заявка учителя биологии на отдельный факультативный час</span>
+              <div class="radio-stack">
+                <label class="choice-option">
+                  <input type="radio" name="c3-sep" value="approve" ${d.allowSeparateHour === `approve` ? `checked` : ``} onchange="updateCase3Field('allowSeparateHour', 'approve')">
+                  <span>Утвердить 1 час/нед факультатива в вариативном компоненте</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="c3-sep" value="reject" ${d.allowSeparateHour === `reject` ? `checked` : ``} onchange="updateCase3Field('allowSeparateHour', 'reject')">
+                  <span>Отклонить отдельный факультативный час (экономия 34 ч/год)</span>
+                </label>
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="c3-subject">2. В рамках какого учебного предмета реализуется ОБЖ (5–9 кл.)?</label>
+              <select id="c3-subject" onchange="updateCase3Field('carrierSubject', this.value)">
+                <option value="biology" ${d.carrierSubject === `biology` ? `selected` : ``}>В рамках предмета «Биология»</option>
+                <option value="pe" ${d.carrierSubject === `pe` ? `selected` : ``}>В рамках предмета «Физическая культура»</option>
+                <option value="world" ${d.carrierSubject === `world` ? `selected` : ``}>В рамках предмета «Познание мира»</option>
+                <option value="separate" ${d.carrierSubject === `separate` ? `selected` : ``}>Отдельным обязательным курсом</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c3-teacher">3. Какому педагогу тарифицируются занятия ОБЖ?</label>
+              <select id="c3-teacher" onchange="updateCase3Field('teacherRole', this.value)">
+                <option value="biology" ${d.teacherRole === `biology` ? `selected` : ``}>Учитель биологии</option>
+                <option value="pe" ${d.teacherRole === `pe` ? `selected` : ``}>Учитель физической культуры</option>
+                <option value="homeroom" ${d.teacherRole === `homeroom` ? `selected` : ``}>Классный руководитель</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c3-hours-num">4. Годовая учебная нагрузка курса ОБЖ в 7 классе (часов/год)</label>
+              <div class="slider-number-row">
+                <input type="range" id="c3-hours-slider" min="6" max="34" step="1" value="${d.annualHours}" oninput="syncCase3HoursSlider(this.value)">
+                <input type="number" id="c3-hours-num" min="6" max="34" step="1" value="${d.annualHours}" oninput="syncCase3HoursNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case4`) {
+        return `
+          <div class="control-panel">
+            <div class="field-group">
+              <span class="field-title">Инвариантный компонент 8 класса (фиксированный)</span>
+              <p class="field-hint">Обязательные предметы по Типовому учебному плану — <strong>30,5 ч/нед</strong>.</p>
+            </div>
+            <div class="field-group">
+              <label for="c4-var-num">Вариативный / элективный компонент 8 класса (ч/нед)</label>
+              <p class="field-hint">В проекте завуча заложено 5,5 ч (итого 36,0 ч). Отрегулируйте объем элективов.</p>
+              <div class="slider-number-row">
+                <input type="range" id="c4-var-slider" min="0" max="6" step="0.5" value="${d.variativeHours}" oninput="syncCase4VarSlider(this.value)">
+                <input type="number" id="c4-var-num" min="0" max="6" step="0.5" value="${d.variativeHours}" oninput="syncCase4VarNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case5`) {
+        return `
+          <div class="control-panel">
+            <div class="field-group">
+              <label for="c5-lessons-num">Количество уроков в день в 1 классе (в сентябре)</label>
+              <div class="slider-number-row">
+                <input type="range" id="c5-lessons-slider" min="1" max="5" step="1" value="${d.septLessons}" oninput="syncCase5LessonsSlider(this.value)">
+                <input type="number" id="c5-lessons-num" min="1" max="5" step="1" value="${d.septLessons}" oninput="syncCase5LessonsNumber(this.value)">
+              </div>
+            </div>
+            <div class="field-group">
+              <label for="c5-sept-dur">Длительность одного урока в сентябре (минут)</label>
+              <select id="c5-sept-dur" onchange="updateCase5Field('septDuration', Number(this.value))">
+                <option value="45" ${Number(d.septDuration) === 45 ? `selected` : ``}>45 минут (как в проекте)</option>
+                <option value="40" ${Number(d.septDuration) === 40 ? `selected` : ``}>40 минут</option>
+                <option value="35" ${Number(d.septDuration) === 35 ? `selected` : ``}>35 минут (ступенчатый режим)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="c5-oct-dur">Длительность урока с октября (минут)</label>
+              <select id="c5-oct-dur" onchange="updateCase5Field('octDuration', Number(this.value))">
+                <option value="45" ${Number(d.octDuration) === 45 ? `selected` : ``}>45 минут</option>
+                <option value="35" ${Number(d.octDuration) === 35 ? `selected` : ``}>35 минут</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <span class="field-title">Сдвоенный урок «Художественный труд» в начальной школе</span>
+              <div class="radio-stack">
+                <label class="choice-option">
+                  <input type="radio" name="c5-double" value="yes" ${d.allowDouble === `yes` ? `checked` : ``} onchange="updateCase5Field('allowDouble', 'yes')">
+                  <span>Разрешить сдвоенные уроки по пятницам</span>
+                </label>
+                <label class="choice-option">
+                  <input type="radio" name="c5-double" value="no" ${d.allowDouble === `no` ? `checked` : ``} onchange="updateCase5Field('allowDouble', 'no')">
+                  <span>Запретить сдвоенные уроки в 1–4 классах</span>
+                </label>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function renderLivePreviewHtml(caseId) {
+      const d = appState.inputs[caseId];
+      const rate = Number(appState.hourlyRate) || 3500;
+
+      if (caseId === `case1`) {
+        const g1Pct = Math.min(100, (Number(d.grade1Min) / 60) * 100);
+        const g2Pct = Math.min(100, (Number(d.grade2Min) / 120) * 100);
+        const g1Over = Number(d.grade1Min) > 0 || d.grade1Quarter !== `none`;
+        const g2Over = Number(d.grade2Min) > 50;
+        return `
+          <div class="live-preview-box">
+            <p class="preview-heading">Монитор нормативов ДЗ (астроном. минуты)</p>
+            <div class="meter-group">
+              <div class="meter-labels">
+                <span>1 класс: <strong>${d.grade1Min} мин</strong></span>
+                <span>Порог ГОСО: 0 мин</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill ${g1Over ? `is-over` : `is-safe`}" style="transform: scaleX(${Math.max(0.03, g1Pct / 100)});"></div>
+              </div>
+            </div>
+            <div class="meter-group">
+              <div class="meter-labels">
+                <span>2 класс: <strong>${d.grade2Min} мин</strong></span>
+                <span>Порог ГОСО: ≤ 50 мин</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill ${g2Over ? `is-over` : `is-safe`}" style="transform: scaleX(${Math.max(0.03, g2Pct / 100)});"></div>
+              </div>
+            </div>
+            <div class="formula-box">
+              Справка п. 39 ГОСО НО:<br>
+              1 кл. — домашние задания не задаются;<br>
+              2 кл. — до 50 мин; 3–4 кл. — до 1 ч 10 мин.
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case2`) {
+        const baseMap = { city: 24, village: 20, mks: 16 };
+        const base = baseMap[d.schoolType] || 24;
+        const oop = Number(d.oopCount);
+        const threshold = Math.max(1, base - 3 * oop);
+        const eligible = Number(d.classSize) >= threshold;
+        const hrs = (d.splitDecision === `approve` && eligible) ? 136 : 0;
+        return `
+          <div class="live-preview-box">
+            <p class="preview-heading">Инклюзивный расчет порога деления</p>
+            <div class="preview-metric-row">
+              <span>Скорректированный порог</span>
+              <strong>${threshold} уч.</strong>
+            </div>
+            <div class="preview-metric-row">
+              <span>Фактически в 6 «А»</span>
+              <strong>${d.classSize} уч.</strong>
+            </div>
+            <div class="formula-box">
+              Порог = ${base} − (3 × ${oop}) = ${threshold} учеников.<br>
+              Условие: ${d.classSize} ≥ ${threshold} → ${eligible ? `ДЕЛЕНИЕ ЗАКОННО` : `ДЕЛЕНИЕ НЕДОСТУПНО`}
+            </div>
+            <div class="preview-metric-row">
+              <span>Тарификация 2-й группы</span>
+              <strong>${hrs} ч/год (${formatMoney(hrs * rate)})</strong>
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case3`) {
+        const savedHrs = d.allowSeparateHour === `reject` ? 34 : 0;
+        return `
+          <div class="live-preview-box">
+            <p class="preview-heading">Схема интеграции курса ОБЖ</p>
+            <div class="preview-metric-row">
+              <span>Вариатив 7 класса</span>
+              <strong>${savedHrs > 0 ? `−34 ч/год (сэкономлено)` : `+34 ч/год (лишний расход)`}</strong>
+            </div>
+            <div class="preview-metric-row">
+              <span>Эффект ФОТ в год</span>
+              <strong>${formatMoney(savedHrs * rate)}</strong>
+            </div>
+            <div class="formula-box">
+              Шкала интеграции ОБЖ по ГОСО № 348:<br>
+              1–3 кл.: 6 ч/год («Познание мира»)<br>
+              4 кл.: 10 ч/год («Познание мира»)<br>
+              5–9 кл.: 15 ч/год («Физическая культура»)<br>
+              10–11 кл.: 12 ч/год («НВП»)
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case4`) {
+        const total = Math.round((Number(d.invariantHours) + Number(d.variativeHours)) * 10) / 10;
+        const pct = Math.min(100, (total / 38) * 100);
+        const isOver = total > 34.5;
+        const savedWeekly = Math.max(0, Math.round((36 - total) * 10) / 10);
+        const savedYr = Math.round(savedWeekly * 34);
+        return `
+          <div class="live-preview-box">
+            <p class="preview-heading">Контроль предельной нагрузки 8 класса</p>
+            <div class="preview-metric-row">
+              <span>Итого часов в неделю</span>
+              <strong>${formatNum(total)} ч / нед</strong>
+            </div>
+            <div class="meter-group">
+              <div class="meter-labels">
+                <span>Лимит 8 кл.: 34,5 ч</span>
+                <span>${isOver ? `Превышение +${formatNum(Math.round((total - 34.5) * 10) / 10)} ч` : `В пределах нормы`}</span>
+              </div>
+              <div class="meter-track">
+                <div class="meter-fill ${isOver ? `is-over` : `is-safe`}" style="transform: scaleX(${pct / 100});"></div>
+              </div>
+            </div>
+            <div class="formula-box">
+              Сокращено к проекту (36,0 ч): ${formatNum(savedWeekly)} ч/нед<br>
+              Годовая экономия (× 34 нед.): ${savedYr} ч (${formatMoney(savedYr * rate)})
+            </div>
+          </div>
+        `;
+      }
+
+      if (caseId === `case5`) {
+        const totalMin = Number(d.septLessons) * Number(d.septDuration);
+        return `
+          <div class="live-preview-box">
+            <p class="preview-heading">Параметры ступенчатого режима 1 класса</p>
+            <div class="preview-metric-row">
+              <span>Сетка сентября</span>
+              <strong>${d.septLessons} урока × ${d.septDuration} мин</strong>
+            </div>
+            <div class="preview-metric-row">
+              <span>Учебное время в день</span>
+              <strong>${totalMin} мин (норма: 105 мин)</strong>
+            </div>
+            <div class="formula-box">
+              Эталон по п. 36 Типовых правил № 385:<br>
+              • Сентябрь: 3 урока по 35 мин (105 мин/день)<br>
+              • С октября: уроки по 45 мин<br>
+              • Сдвоенные уроки в 1–4 кл.: запрещены<br>
+              • Доп. неделя каникул в 1 кл.: обязательна
+            </div>
+          </div>
+        `;
+      }
+      return ``;
+    }
+
+    function renderWorkbench() {
+      const container = document.getElementById(`workbench-card`);
+      if (!container) return;
+      const caseObj = CASES_DATA.find(function (c) { return c.id === appState.activeCaseId; }) || CASES_DATA[0];
+      const dec = appState.decisions[caseObj.id];
+
+      let verdictHtml = ``;
+      if (dec) {
+        verdictHtml = `
+          <div class="verdict-box ${dec.ok ? `` : `is-error`}" role="status" aria-live="polite">
+            <div class="verdict-title">
+              <i data-lucide="${dec.ok ? `check-circle-2` : `alert-triangle`}" aria-hidden="true" width="18" height="18"></i>
+              <span>${dec.verdictTitle}</span>
+            </div>
+            <p>${dec.verdictText}</p>
+            <div class="verdict-norm">${dec.normCitation}</div>
+          </div>
+        `;
+      }
+
+      const idx = CASES_DATA.findIndex(function (c) { return c.id === caseObj.id; });
+      const nextCase = CASES_DATA[(idx + 1) % CASES_DATA.length];
+
+      container.innerHTML = `
+        <div class="case-header">
+          <div>
+            <p class="case-header-kicker">Дело № ${caseObj.num} · Инициатор: ${caseObj.applicant}</p>
+            <h3>${caseObj.shortTitle}: ${caseObj.subtitle}</h3>
+          </div>
+          <span class="stamp-tag">${caseObj.normRef}</span>
+        </div>
+
+        <div class="dossier-brief">
+          <p class="dossier-brief-label">Суть поступившего вопроса на согласование</p>
+          <p>${caseObj.brief}</p>
+        </div>
+
+        <div class="controls-layout">
+          ${renderCaseControlsHtml(caseObj.id)}
+          <div id="live-preview-slot">
+            ${renderLivePreviewHtml(caseObj.id)}
+          </div>
+        </div>
+
+        ${verdictHtml}
+
+        <div class="actions-bar">
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="submitCaseDecision('${caseObj.id}')">
+              <i data-lucide="stamp" aria-hidden="true" width="16" height="16"></i>
+              ${dec ? `Обновить правовое решение` : `Подписать правовое решение`}
+            </button>
+            <button type="button" class="btn btn-secondary" onclick="selectCase('${nextCase.id}')">
+              Следующее дело (№ ${nextCase.num})
+            </button>
+          </div>
+          <span class="section-meta">${dec ? `Решение зафиксировано в журнале` : `Настройте параметры и подпишите решение`}</span>
+        </div>
+      `;
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function refreshLivePreviewOnly(caseId) {
+      const slot = document.getElementById(`live-preview-slot`);
+      if (slot) {
+        slot.innerHTML = renderLivePreviewHtml(caseId);
+      }
+      if (caseId === `case4`) {
+        updateWorkloadChart();
+      }
+    }
+
+    function renderDecisionLog() {
+      const tbody = document.getElementById(`decision-log-body`);
+      const elTotalHrs = document.getElementById(`log-total-hours`);
+      const elTotalMoney = document.getElementById(`log-total-money`);
+      if (!tbody) return;
+
+      const entries = CASES_DATA.filter(function (c) { return Boolean(appState.decisions[c.id]); });
+      if (entries.length === 0) {
+        tbody.innerHTML = `
+          <tr class="empty-state-row">
+            <td colspan="5">
+              Журнал пока пуст: рассмотрите первое дело в панели экспертизы и нажмите «Подписать правовое решение».
+            </td>
+          </tr>
+        `;
+        if (elTotalHrs) elTotalHrs.textContent = `0 ч`;
+        if (elTotalMoney) elTotalMoney.textContent = `0 ₸`;
+        return;
+      }
+
+      const rate = Number(appState.hourlyRate) || 3500;
+      let netSaved = 0;
+      let netAlloc = 0;
+
+      tbody.innerHTML = entries.map(function (c) {
+        const dec = appState.decisions[c.id];
+        const saved = dec.savedHoursYear || 0;
+        const alloc = dec.allocatedHoursYear || 0;
+        if (dec.ok) {
+          netSaved += saved;
+          netAlloc += alloc;
+        }
+        let impactLabel = `0 ч (режимная мера)`;
+        if (saved > 0) impactLabel = `−${saved} ч эконом.`;
+        if (alloc > 0) impactLabel = `+${alloc} ч инкл.`;
+
+        return `
+          <tr>
+            <td><strong>№ ${c.num}</strong><br><span style="color: var(--on-surface-variant);">${c.shortTitle}</span></td>
+            <td>${dec.summary}</td>
+            <td>${c.normRef}</td>
+            <td class="num-col">${impactLabel}</td>
+            <td>
+              <span class="stamp-tag ${dec.ok ? `is-ok` : `is-bad`}">${dec.ok ? `Соответствует` : `Нарушение`}</span>
+            </td>
+          </tr>
+        `;
+      }).join(``);
+
+      if (elTotalHrs) elTotalHrs.textContent = `−${netSaved} ч эконом. / +${netAlloc} ч инкл.`;
+      if (elTotalMoney) elTotalMoney.textContent = `Экономия: ${formatMoney(netSaved * rate)}`;
+    }
+
+    function renderNormReference() {
+      const tbody = document.getElementById(`norm-ref-body`);
+      const select = document.getElementById(`norm-category-filter`);
+      if (!tbody) return;
+      const filterVal = select ? select.value : `all`;
+      const filtered = NORM_REFERENCE_ROWS.filter(function (row) {
+        return filterVal === `all` || row.cat === filterVal;
+      });
+
+      tbody.innerHTML = filtered.map(function (r) {
+        return `
+          <tr>
+            <td><strong>${r.institute}</strong></td>
+            <td style="font-variant-numeric: tabular-nums;">${r.indicator}</td>
+            <td>${r.legal}</td>
+            <td>${r.meaning}</td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function updateWorkloadChart() {
+      const canvas = document.getElementById(`workloadChart`);
+      if (!canvas || typeof Chart === `undefined`) return;
+
+      const styles = getComputedStyle(document.documentElement);
+      const colNavy = styles.getPropertyValue(`--data-1`).trim();
+      const colBrass = styles.getPropertyValue(`--data-2`).trim();
+      const colGreen = styles.getPropertyValue(`--data-3`).trim();
+      const colErr = styles.getPropertyValue(`--error`).trim();
+      const colGrid = styles.getPropertyValue(`--outline-variant`).trim();
+      const colText = styles.getPropertyValue(`--on-surface`).trim();
+
+      const c4 = appState.inputs.case4;
+      const grade8Draft = Math.round((Number(c4.invariantHours) + Number(c4.variativeHours)) * 10) / 10;
+      const grade8Color = grade8Draft > 34.5 ? colErr : colGreen;
+
+      const labels = [`1–4 кл.`, `5–6 кл.`, `7 кл.`, `8 кл. (Лимит)`, `8 кл. (Проект)`, `9–11 кл.`];
+      const values = [27, 30.5, 33.5, 34.5, grade8Draft, 36];
+      const colors = [colNavy, colNavy, colNavy, colBrass, grade8Color, colNavy];
+
+      if (workloadChartInstance) {
+        workloadChartInstance.data.datasets[0].data = values;
+        workloadChartInstance.data.datasets[0].backgroundColor = colors;
+        workloadChartInstance.update();
+        return;
+      }
+
+      workloadChartInstance = new Chart(canvas.getContext(`2d`), {
+        type: `bar`,
+        data: {
+          labels: labels,
+          datasets: [{
+            label: `Часов в неделю`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 2,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: `y`,
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: function (ctx) {
+                  return ` ${ctx.parsed.x} ч/нед`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              min: 0,
+              max: 40,
+              grid: { color: colGrid },
+              ticks: { color: colText }
+            },
+            y: {
+              grid: { display: false },
+              ticks: { color: colText }
+            }
+          }
+        }
+      });
+    }
+
+    /* Hoisted event handlers */
+    function selectCase(caseId) {
+      appState.activeCaseId = caseId;
+      renderQueue();
+      renderWorkbench();
+      persistState();
+    }
+
+    function submitCaseDecision(caseId) {
+      const evaluation = evaluateCase(caseId, appState.inputs[caseId]);
+      appState.decisions[caseId] = evaluation;
+      updateKpis();
+      renderQueue();
+      renderWorkbench();
+      renderDecisionLog();
+      updateWorkloadChart();
+      persistState();
+    }
+
+    function updateHourlyRate(val) {
+      const parsed = Math.max(1000, Math.min(15000, Number(val) || 3500));
+      appState.hourlyRate = parsed;
+      updateKpis();
+      refreshLivePreviewOnly(appState.activeCaseId);
+      renderDecisionLog();
+      persistState();
+    }
+
+    /* Case 1 dedicated handlers */
+    function updateCase1Quarter(val) {
+      appState.inputs.case1.grade1Quarter = val;
+      if (val === `none`) {
+        appState.inputs.case1.grade1Min = 0;
+        const sl = document.getElementById(`c1-g1-slider`);
+        const nm = document.getElementById(`c1-g1-num`);
+        if (sl) sl.value = `0`;
+        if (nm) nm.value = `0`;
+      }
+      refreshLivePreviewOnly(`case1`);
+      persistState();
+    }
+    function syncCase1G1Slider(val) {
+      const num = document.getElementById(`c1-g1-num`);
+      if (num) num.value = val;
+      appState.inputs.case1.grade1Min = Number(val);
+      if (Number(val) === 0) {
+        appState.inputs.case1.grade1Quarter = `none`;
+        const sel = document.getElementById(`c1-qtr`);
+        if (sel) sel.value = `none`;
+      }
+      refreshLivePreviewOnly(`case1`);
+      persistState();
+    }
+    function syncCase1G1Number(val) {
+      const sl = document.getElementById(`c1-g1-slider`);
+      const clamped = Math.max(0, Math.min(60, Number(val) || 0));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case1.grade1Min = clamped;
+      if (clamped === 0) {
+        appState.inputs.case1.grade1Quarter = `none`;
+        const sel = document.getElementById(`c1-qtr`);
+        if (sel) sel.value = `none`;
+      }
+      refreshLivePreviewOnly(`case1`);
+      persistState();
+    }
+    function syncCase1G2Slider(val) {
+      const num = document.getElementById(`c1-g2-num`);
+      if (num) num.value = val;
+      appState.inputs.case1.grade2Min = Number(val);
+      refreshLivePreviewOnly(`case1`);
+      persistState();
+    }
+    function syncCase1G2Number(val) {
+      const sl = document.getElementById(`c1-g2-slider`);
+      const clamped = Math.max(0, Math.min(120, Number(val) || 0));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case1.grade2Min = clamped;
+      refreshLivePreviewOnly(`case1`);
+      persistState();
+    }
+
+    /* Case 2 dedicated handlers */
+    function updateCase2Field(field, val) {
+      appState.inputs.case2[field] = val;
+      refreshLivePreviewOnly(`case2`);
+      persistState();
+    }
+    function syncCase2SizeSlider(val) {
+      const num = document.getElementById(`c2-size-num`);
+      if (num) num.value = val;
+      appState.inputs.case2.classSize = Number(val);
+      refreshLivePreviewOnly(`case2`);
+      persistState();
+    }
+    function syncCase2SizeNumber(val) {
+      const sl = document.getElementById(`c2-size-slider`);
+      const clamped = Math.max(10, Math.min(30, Number(val) || 10));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case2.classSize = clamped;
+      refreshLivePreviewOnly(`case2`);
+      persistState();
+    }
+    function syncCase2OopSlider(val) {
+      const num = document.getElementById(`c2-oop-num`);
+      if (num) num.value = val;
+      appState.inputs.case2.oopCount = Number(val);
+      refreshLivePreviewOnly(`case2`);
+      persistState();
+    }
+    function syncCase2OopNumber(val) {
+      const sl = document.getElementById(`c2-oop-slider`);
+      const clamped = Math.max(0, Math.min(3, Number(val) || 0));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case2.oopCount = clamped;
+      refreshLivePreviewOnly(`case2`);
+      persistState();
+    }
+
+    /* Case 3 dedicated handlers */
+    function updateCase3Field(field, val) {
+      appState.inputs.case3[field] = val;
+      refreshLivePreviewOnly(`case3`);
+      persistState();
+    }
+    function syncCase3HoursSlider(val) {
+      const num = document.getElementById(`c3-hours-num`);
+      if (num) num.value = val;
+      appState.inputs.case3.annualHours = Number(val);
+      refreshLivePreviewOnly(`case3`);
+      persistState();
+    }
+    function syncCase3HoursNumber(val) {
+      const sl = document.getElementById(`c3-hours-slider`);
+      const clamped = Math.max(6, Math.min(34, Number(val) || 6));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case3.annualHours = clamped;
+      refreshLivePreviewOnly(`case3`);
+      persistState();
+    }
+
+    /* Case 4 dedicated handlers */
+    function syncCase4VarSlider(val) {
+      const num = document.getElementById(`c4-var-num`);
+      if (num) num.value = val;
+      appState.inputs.case4.variativeHours = Number(val);
+      refreshLivePreviewOnly(`case4`);
+      persistState();
+    }
+    function syncCase4VarNumber(val) {
+      const sl = document.getElementById(`c4-var-slider`);
+      const clamped = Math.max(0, Math.min(6, Number(val) || 0));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case4.variativeHours = clamped;
+      refreshLivePreviewOnly(`case4`);
+      persistState();
+    }
+
+    /* Case 5 dedicated handlers */
+    function updateCase5Field(field, val) {
+      appState.inputs.case5[field] = val;
+      refreshLivePreviewOnly(`case5`);
+      persistState();
+    }
+    function syncCase5LessonsSlider(val) {
+      const num = document.getElementById(`c5-lessons-num`);
+      if (num) num.value = val;
+      appState.inputs.case5.septLessons = Number(val);
+      refreshLivePreviewOnly(`case5`);
+      persistState();
+    }
+    function syncCase5LessonsNumber(val) {
+      const sl = document.getElementById(`c5-lessons-slider`);
+      const clamped = Math.max(1, Math.min(5, Number(val) || 1));
+      if (sl) sl.value = String(clamped);
+      appState.inputs.case5.septLessons = clamped;
+      refreshLivePreviewOnly(`case5`);
+      persistState();
+    }
+
+    /* Two-step inline reset (no confirm()) */
+    function resetSimulation(btn) {
+      const msg = document.getElementById(`header-status-msg`);
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Подтвердить сброс?`;
+        if (msg) msg.textContent = `Нажмите повторно для сброса всех решений.`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true" width="16" height="16"></i> Сбросить дела`;
+      appState = getDefaultState();
+      const rateEl = document.getElementById(`hourly-rate-input`);
+      if (rateEl) rateEl.value = String(appState.hourlyRate);
+      if (msg) msg.textContent = `Симулятор возвращен в исходное состояние.`;
+      updateKpis();
+      renderQueue();
+      renderWorkbench();
+      renderDecisionLog();
+      updateWorkloadChart();
+      persistState();
+    }
+
+    function exportDecisionsCsv() {
+      const msg = document.getElementById(`header-status-msg`);
+      const rows = [[`Дело`, `Ситуация`, `Решение руководителя`, `Правовое основание`, `Сэкономлено ч/год`, `Выделено инкл. ч/год`, `Статус ГОСО`]];
+      CASES_DATA.forEach(function (c) {
+        const dec = appState.decisions[c.id];
+        if (dec) {
+          rows.push([
+            `Дело № ${c.num}`,
+            c.shortTitle,
+            dec.summary.replace(/"/g, `""`),
+            c.normRef.replace(/"/g, `""`),
+            String(dec.ok ? (dec.savedHoursYear || 0) : 0),
+            String(dec.ok ? (dec.allocatedHoursYear || 0) : 0),
+            dec.ok ? `Соответствует ГОСО` : `Нарушение`
+          ]);
+        } else {
+          rows.push([`Дело № ${c.num}`, c.shortTitle, `Не рассмотрено`, c.normRef, `0`, `0`, `В очереди`]);
+        }
+      });
+
+      const csvContent = `\uFEFF` + rows.map(function (r) {
+        return r.map(function (cell) { return `"${cell}"`; }).join(`;`);
+      }).join(`\r\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: `text/csv`,
+          encoding: `UTF-8`,
+          filename: `zhurnal_reshenij_goso_348.csv`
+        });
+        if (msg) msg.textContent = `Журнал решений выгружен в CSV.`;
+      } else {
+        if (msg) msg.textContent = `Экспорт доступен в среде NotebookLM.`;
+      }
+    }
+
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeCaseId) appState.activeCaseId = saved.activeCaseId;
+            if (saved.hourlyRate) appState.hourlyRate = saved.hourlyRate;
+            if (saved.inputs) appState.inputs = Object.assign(cloneObj(getDefaultState().inputs), saved.inputs);
+            if (saved.decisions) appState.decisions = saved.decisions;
+          }
+        }
+      } catch (e) {
+        // Fallback to default state
+      }
+
+      const rateEl = document.getElementById(`hourly-rate-input`);
+      if (rateEl) rateEl.value = String(appState.hourlyRate);
+
+      updateKpis();
+      renderQueue();
+      renderWorkbench();
+      renderDecisionLog();
+      renderNormReference();
+      updateWorkloadChart();
+
+      if (window.lucide && typeof window.lucide.createIcons === `function`) {
+        window.lucide.createIcons();
+      }
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

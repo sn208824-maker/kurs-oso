@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Кабинет директора: Прием, дисциплина, смартфоны и безопасность школы (День 7)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Cyrillic-safe Charter pairing) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', 'Inter', monospace;
+
+      /* Shape: squared 2px corners */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-band-border: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared semantic, focus, type scale, spacing, motion tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e6efe9;
+      --warning: #8a6a35;
+      --warning-bg: #f4ebd9;
+      --error-bg: #f6e7e7;
+      --title-brass: #d5bc8d;
+      --title-lede: #d8d4c8;
+      --focus: #14213d;
+
+      /* Dashboard / Focused Tool type scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.15vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .title-band :focus-visible {
+      outline: 2px solid var(--title-brass);
+      outline-offset: 2px;
+    }
+
+    /* 1. Navy Title Band */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-band-border);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: end;
+    }
+
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--title-brass);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      color: var(--on-primary);
+      margin: 0;
+    }
+
+    .title-band .lede {
+      margin: var(--space-sm) 0 0;
+      color: var(--title-lede);
+      font-size: var(--body-size);
+      max-width: 68ch;
+      line-height: 1.5;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: var(--body-size);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover {
+      background-color: var(--on-surface);
+    }
+    .btn-primary:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover {
+      background-color: var(--primary-container);
+    }
+
+    .btn-on-navy {
+      background-color: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--title-brass);
+    }
+    .btn-on-navy:hover {
+      background-color: var(--on-surface);
+    }
+
+    .btn-on-navy-active {
+      background-color: var(--surface-container-low);
+      color: var(--primary);
+      border: 1px solid var(--surface-container-low);
+    }
+
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border: 1px solid var(--error);
+    }
+
+    /* Main container */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* KPI Figure Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.95rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-value-sm {
+      font-size: clamp(1.125rem, 1rem + 0.4vw, 1.35rem);
+    }
+
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+      margin-top: var(--space-xs);
+    }
+
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Main Two-Column Asymmetric Layout */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Section Head */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+    }
+
+    /* Case Stepper Bar */
+    .case-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .case-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .case-tab:hover {
+      background: var(--surface-container-high);
+    }
+
+    .case-tab.is-active {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      border-left: 1px solid var(--primary);
+      border-right: 1px solid var(--primary);
+      border-bottom: 1px solid var(--primary);
+    }
+
+    .case-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .case-tab-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.25;
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded);
+      background-color: var(--outline-variant);
+    }
+    .status-dot.is-lawful { background-color: var(--positive); }
+    .status-dot.is-risk { background-color: var(--warning); }
+    .status-dot.is-unlawful { background-color: var(--error); }
+
+    /* Case Dossier Panel */
+    .dossier-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+      margin-bottom: var(--space-md);
+    }
+
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--tertiary);
+      background: transparent;
+    }
+
+    .stamp-tag.is-navy {
+      border-color: var(--primary);
+      color: var(--primary);
+      background: var(--primary-container);
+    }
+
+    .case-heading {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0 0 var(--space-sm);
+      color: var(--on-surface);
+    }
+
+    .applicant-line {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .situation-box {
+      background: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      margin-bottom: var(--space-md);
+      max-width: 68ch;
+    }
+
+    .situation-box p {
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Inline Statutory Hint Toggle */
+    .law-hint-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 44px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--primary);
+      cursor: pointer;
+      margin-bottom: var(--space-md);
+    }
+    .law-hint-toggle:hover {
+      background: var(--surface-container-high);
+    }
+
+    .law-hint-drawer {
+      background: var(--surface-container);
+      border-top: var(--hairline);
+      border-bottom: var(--hairline);
+      padding: var(--space-md);
+      margin-bottom: var(--space-lg);
+      font-size: 0.875rem;
+    }
+
+    .law-hint-item {
+      margin-bottom: var(--space-sm);
+    }
+    .law-hint-item:last-child {
+      margin-bottom: 0;
+    }
+    .law-hint-cite {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Decision Options */
+    .options-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+      display: block;
+    }
+
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-btn {
+      width: 100%;
+      min-height: 44px;
+      text-align: left;
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: start;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: var(--primary-container);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      width: 26px;
+      height: 26px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .option-text {
+      font-size: var(--body-size);
+      line-height: 1.5;
+      color: var(--on-surface);
+    }
+
+    .option-btn.is-selected-lawful {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      box-shadow: inset 4px 0 0 var(--positive);
+    }
+    .option-btn.is-selected-lawful .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+      border-color: var(--positive);
+    }
+
+    .option-btn.is-selected-risk {
+      background: var(--warning-bg);
+      border-color: var(--warning);
+      box-shadow: inset 4px 0 0 var(--warning);
+    }
+    .option-btn.is-selected-risk .option-letter {
+      background: var(--warning);
+      color: var(--on-primary);
+      border-color: var(--warning);
+    }
+
+    .option-btn.is-selected-unlawful {
+      background: var(--error-bg);
+      border-color: var(--error);
+      box-shadow: inset 4px 0 0 var(--error);
+    }
+    .option-btn.is-selected-unlawful .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+
+    .option-btn.is-lawful-reveal {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+    }
+
+    .option-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 2px var(--space-xs);
+      border-radius: var(--rounded);
+      white-space: nowrap;
+    }
+    .badge-lawful { color: var(--positive); border: 1px solid var(--positive); }
+    .badge-risk { color: var(--warning); border: 1px solid var(--warning); }
+    .badge-unlawful { color: var(--error); border: 1px solid var(--error); }
+
+    /* Legal Verdict Panel */
+    .verdict-panel {
+      margin-top: var(--space-lg);
+      padding-top: var(--space-md);
+      border-top: var(--brass-rule);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verdict-banner {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .verdict-banner.is-lawful {
+      background: var(--positive-bg);
+      border-left: 4px solid var(--positive);
+    }
+    .verdict-banner.is-risk {
+      background: var(--warning-bg);
+      border-left: 4px solid var(--warning);
+    }
+    .verdict-banner.is-unlawful {
+      background: var(--error-bg);
+      border-left: 4px solid var(--error);
+    }
+
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 2px;
+    }
+
+    .verdict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .verdict-block {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .verdict-block h4 {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .verdict-block p, .verdict-block ul {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .verdict-block ul {
+      padding-left: 1.15rem;
+    }
+
+    .verdict-block li + li {
+      margin-top: var(--space-xs);
+    }
+
+    .verdict-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding-top: var(--space-sm);
+    }
+
+    /* Sidebar Column */
+    .sidebar-stack {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .sidebar-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .sidebar-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0 0 var(--space-xs);
+      color: var(--on-surface);
+    }
+
+    .sidebar-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Risk SVG Bars */
+    .chart-box {
+      min-height: 170px;
+      width: 100%;
+    }
+
+    /* Reference Filter & List */
+    .ref-filter-group {
+      margin-bottom: var(--space-sm);
+    }
+
+    .ref-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+
+    .ref-select {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-sm);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .ref-select:focus {
+      border-color: var(--primary);
+    }
+
+    .ref-card {
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      line-height: 1.5;
+    }
+
+    .ref-card-head {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: var(--space-xs);
+    }
+
+    /* Mini Audit Log */
+    .audit-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .audit-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-sm) 0;
+      border-bottom: var(--hairline);
+      font-size: 0.875rem;
+    }
+    .audit-item:last-child { border-bottom: none; }
+
+    .audit-name {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .audit-score {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8125rem;
+      white-space: nowrap;
+    }
+
+    /* Finale Protocol View */
+    .finale-panel {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl);
+    }
+
+    .rank-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      padding-bottom: var(--space-lg);
+      border-bottom: var(--hairline);
+      margin-bottom: var(--space-lg);
+      align-items: center;
+    }
+
+    .rank-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+      margin: var(--space-xs) 0 var(--space-sm);
+      color: var(--primary);
+    }
+
+    .rank-tiers {
+      display: grid;
+      gap: var(--space-xs);
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+    }
+
+    .rank-tier-row {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+    }
+
+    .rank-tier-row.is-current {
+      background: var(--primary-container);
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Charter Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: var(--space-lg);
+    }
+
+    table.protocol-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    table.protocol-table thead th {
+      background: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      border-bottom: var(--brass-rule);
+    }
+
+    table.protocol-table thead th.num-col,
+    table.protocol-table tbody td.num-col,
+    table.protocol-table tfoot td.num-col {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+
+    table.protocol-table tbody td {
+      padding: var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+    }
+
+    table.protocol-table tfoot td {
+      padding: var(--space-md);
+      border-top: var(--brass-rule);
+      font-weight: 600;
+      background: var(--background);
+    }
+
+    .footer-note {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      margin-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .rank-hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-md);
+      }
+      .title-band-inner {
+        grid-template-columns: 1fr;
+      }
+      .header-actions {
+        justify-content: flex-start;
+      }
+      .page-grid {
+        padding: var(--space-md);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .case-tabs {
+        grid-template-columns: 1fr;
+      }
+      .dossier-panel,
+      .finale-panel {
+        padding: var(--space-md);
+      }
+      .option-btn {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .option-badge {
+        grid-column: 2;
+        justify-self: start;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div>
+        <p class="title-kicker">Симулятор руководителя организации образования · День 7 · Закон РК «Об образовании» (Часть 2)</p>
+        <h1>Кабинет директора: Прием, дисциплина учащихся, запрет смартфонов и безопасность школы</h1>
+        <p class="lede">Примите законные управленческие решения по 5 спорным ситуациям, оцените риски судебного обжалования и предписаний прокуратуры, и сформируйте сводный протокол руководителя.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="btn-view-sim" class="btn btn-on-navy-active" onclick="switchView('simulator')">
+          <i data-lucide="briefcase" aria-hidden="true"></i>
+          <span>Разбор кейсов</span>
+        </button>
+        <button type="button" id="btn-view-protocol" class="btn btn-on-navy" onclick="switchView('protocol')">
+          <i data-lucide="file-check-2" aria-hidden="true"></i>
+          <span>Итоговый протокол</span>
+        </button>
+        <button type="button" id="btn-reset-sim" class="btn btn-on-navy" onclick="handleResetClick(this)">
+          <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+          <span>Сбросить</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- Top KPI Row -->
+    <section aria-label="Ключевые показатели кабинета директора" class="kpi-grid">
+      <div class="figure-card">
+        <div class="figure-label">Рассмотрено кейсов</div>
+        <div class="figure-value" id="kpi-completed">0 / 5</div>
+        <div class="figure-delta" id="kpi-completed-note">Начните с кейса № 1</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Индекс правовой точности</div>
+        <div class="figure-value" id="kpi-score">0 / 100</div>
+        <div class="figure-delta" id="kpi-score-note">Максимум 20 баллов за кейс</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Риск предписаний и исков</div>
+        <div class="figure-value figure-value-sm" id="kpi-risk">Оценка не проведена</div>
+        <div class="figure-delta" id="kpi-risk-note">Зависит от процедур Закона</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">Рейтинг руководителя</div>
+        <div class="figure-value figure-value-sm" id="kpi-rank">Формируется</div>
+        <div class="figure-delta" id="kpi-rank-note">Откроется по итогам 5 кейсов</div>
+      </div>
+    </section>
+
+    <!-- Simulator Workspace -->
+    <section id="view-simulator" class="workspace-grid" aria-label="Рабочее пространство директора">
+
+      <!-- Left Column: Case Navigation & Active Case Dossier -->
+      <div>
+        <nav class="case-tabs" aria-label="Навигация по кейсам" id="case-tabs"></nav>
+
+        <article class="dossier-panel" id="active-case-panel" aria-live="polite"></article>
+      </div>
+
+      <!-- Right Column: Risk Profile Chart, Legal Reference Lookup, Audit Log -->
+      <aside class="sidebar-stack" aria-label="Аналитика и нормативная база">
+
+        <section class="sidebar-panel">
+          <h3 class="sidebar-title">Профиль правовой защищенности</h3>
+          <p class="sidebar-sub">Уровень соответствия нормам Закона РК «Об образовании» по сферам управления (%)</p>
+          <div id="risk-chart-container" class="chart-box"></div>
+        </section>
+
+        <section class="sidebar-panel">
+          <h3 class="sidebar-title">Экспресс-справочник НПА</h3>
+          <p class="sidebar-sub">Быстрая проверка норм перед подписанием приказа</p>
+          <div class="ref-filter-group">
+            <label for="law-ref-select" class="ref-label">Выберите статью Закона РК</label>
+            <select id="law-ref-select" class="ref-select" onchange="renderLawReference(this.value)"></select>
+          </div>
+          <div id="law-ref-content" class="ref-card"></div>
+        </section>
+
+        <section class="sidebar-panel">
+          <h3 class="sidebar-title">Журнал принятых решений</h3>
+          <p class="sidebar-sub">Текущий статус дел в производстве директора</p>
+          <ul class="audit-list" id="sidebar-audit-list"></ul>
+        </section>
+
+      </aside>
+    </section>
+
+    <!-- Finale Summary Protocol View -->
+    <section id="view-protocol" class="finale-panel hidden" aria-label="Сводный протокол и рейтинг руководителя">
+      <div id="finale-content"></div>
+    </section>
+
+    <footer class="footer-note">
+      <span>Источники: Закон РК «Об образовании» от 27.07.2007 № 319-III (ст. 2, 26, 28, 31, 45, 47, 48, 48-1, 49), Типовые правила деятельности организаций среднего образования (Приказ МП РК № 385), Закон РК «О статусе педагога» № 293-VI (ст. 7, 19).</span>
+      <span>Симулятор управленческих решений · День 7</span>
+    </footer>
+
+  </main>
+
+  <api-shim></api-shim>
+
+  <script>
+    const CASES_DATA = [
+      {
+        id: `case_1`,
+        num: `01`,
+        shortTitle: `Прием в 1 класс`,
+        domain: `Прием и контингент`,
+        categoryTag: `Прием обучающихся`,
+        articleTag: `ст. 31 п. 1 · ст. 26 п. 2`,
+        applicant: `Заместитель директора по учебной работе (на августовском совещании)`,
+        title: `Отбор первоклассников в «сильный» и «слабый» классы`,
+        situation: `Завуч школы докладывает, что по территории обслуживания подано 140 заявлений в 1 класс. Она предлагает провести на следующей неделе предварительное тестирование по математике и технике чтения, чтобы распределить детей по «сильным» и «слабым» классам и сформировать отдельный профильный поток.`,
+        hints: [
+          {
+            cite: `Закон РК «Об образовании», ст. 31, п. 1`,
+            text: `На обучение в 1 класс принимаются дети с шести лет без применения тестовых или конкурсных процедур в порядке, определенном уполномоченным органом в области образования.`
+          },
+          {
+            cite: `Закон РК «Об образовании», ст. 26, п. 2 и ст. 45, п. 3`,
+            text: `Порядок приема обеспечивает зачисление всех детей, в том числе с особыми образовательными потребностями, проживающих на территории обслуживания. Руководитель несет ответственность за нарушение прав и свобод обучающихся.`
+          }
+        ],
+        options: [
+          {
+            id: `c1_o1`,
+            letter: `А`,
+            text: `Запретить предварительное тестирование. Зачислить всех детей с 6 лет без конкурсных процедур, а педагогическую диагностику провести уже в сентябре исключительно для индивидуализации обучения внутри разнородных классов.`,
+            status: `lawful`,
+            points: 20,
+            verdictTitle: `Законное управленческое решение`,
+            legalComment: `Вы строго соблюли императивный запрет п. 1 ст. 31 Закона РК «Об образовании»: прием в 1 класс общеобразовательной школы осуществляется с шести лет без применения тестовых или конкурсных процедур. Формирование классов по уровню подготовки до зачисления и сортировка на «сильные» и «слабые» противоречат принципу равного доступа к начальному образованию.`,
+            riskAnalysis: `Риск предписаний прокуратуры и ДКСО равен нулю. Права детей на образование (ст. 31, ст. 47) и требования инклюзии (ст. 26 п. 2) полностью защищены.`,
+            steps: [
+              `Издать приказ о зачислении в 1 класс без конкурсных процедур.`,
+              `Сформировать классы-комплекты равномерно без сегрегации по уровню знаний.`,
+              `Провести мягкую адаптационную диагностику в учебном процессе (для 1 класса в сентябре по Типовым правилам № 385 предусмотрены 3 урока по 35 минут).`
+            ]
+          },
+          {
+            id: `c1_o2`,
+            letter: `Б`,
+            text: `Разрешить тестирование только при наличии письменного согласия родителей, оформив процедуру как «добровольное психолого-педагогическое собеседование перед распределением».`,
+            status: `risk`,
+            points: 5,
+            verdictTitle: `Нарушение закона (скрытый отбор)`,
+            legalComment: `Согласие родителей не отменяет прямой нормы п. 1 ст. 31 Закона РК «Об образовании». Переименование тестирования в «собеседование» с целью селекции детей на «сильные» и «слабые» классы квалифицируется контролирующими органами как незаконное применение тестовых и конкурсных процедур.`,
+            riskAnalysis: `Высокий риск коллективной жалобы родителей в Департамент по обеспечению качества в сфере образования (ДКСО) и прокуратуру. Возможны предписание об отмене распределения классов и дисциплинарное взыскание директору по ст. 45 п. 3.`,
+            steps: [
+              `Немедленно отменить анкеты и графики входного тестирования.`,
+              `Переформировать списки 1-х классов без учета уровня предварительной подготовки.`
+            ]
+          },
+          {
+            id: `c1_o3`,
+            letter: `В`,
+            text: `Детей по микроучастку принять без экзаменов, а для желающих поступить из других районов ввести обязательное тестирование по чтению и счету для отсева слабых.`,
+            status: `unlawful`,
+            points: 0,
+            verdictTitle: `Незаконное решение`,
+            legalComment: `Запрет на тестовые и конкурсные процедуры при приеме в 1 класс (п. 1 ст. 31 Закона) распространяется на всех поступающих в общеобразовательную школу, независимо от места регистрации. При отсутствии мест детям не с территории обслуживания отказывают на основании заполненности проектной мощности, а не по результатам экзамена.`,
+            riskAnalysis: `Критический риск судебного обжалования отказа в приеме и прокурорского протеста по факту дискриминационного отбора. Персональная ответственность руководителя по ст. 45 п. 3 Закона «Об образовании».`,
+            steps: [
+              `Отменить критерии отбора по уровню знаний для всех заявителей.`,
+              `Прием вести строго в рамках типовых правил через автоматизированную очередность и территориальный охват.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_2`,
+        num: `02`,
+        shortTitle: `Исключение подростка`,
+        domain: `Прием и контингент`,
+        categoryTag: `Защита прав сирот`,
+        articleTag: `ст. 31 п. 3 · Приказ № 385 п. 16`,
+        applicant: `Педагогический совет школы (единогласное решение)`,
+        title: `Исключение 14-летнего подростка-сироты за драки и прогулы`,
+        situation: `Ученик 8 класса (14 лет), оставшийся без попечения родителей (воспитывается под опекой), за учебную четверть допустил 22 дня прогулов, спровоцировал три драки и срывает уроки. Педсовет единогласно проголосовал за его исключение из школы. Делопроизводитель принес вам готовый проект приказа об отчислении.`,
+        hints: [
+          {
+            cite: `Закон РК «Об образовании», ст. 31, п. 3`,
+            text: `Исключение из государственных организаций среднего образования детей до 16 лет допускается в исключительных случаях по решению органа государственного управления организацией образования за совершение противоправных действий, грубое и неоднократное нарушение устава. Решение об исключении детей-сирот и детей, оставшихся без попечения родителей, принимается с согласия органов опеки и попечительства.`
+          },
+          {
+            cite: `Типовые правила № 385, п. 16`,
+            text: `Получение общего среднего образования исключенных из организаций образования несовершеннолетних детей продолжается по решению местного исполнительного органа.`
+          }
+        ],
+        options: [
+          {
+            id: `c2_o1`,
+            letter: `А`,
+            text: `Подписать приказ об исключении на основании единогласного решения педсовета, а копию приказа направить в отдел образования и орган опеки в течение 3 рабочих дней.`,
+            status: `unlawful`,
+            points: 0,
+            verdictTitle: `Грубое нарушение процедуры (превышение полномочий)`,
+            legalComment: `Ни директор, ни педсовет не имеют права издавать приказ об исключении ученика до 16 лет. По п. 3 ст. 31 Закона решение об исключении принимает исключительно орган государственного управления организацией образования, и при наличии статуса ребенка-сироты (без попечения родителей) требуется предварительное согласие органов опеки и попечительства.`,
+            riskAnalysis: `Неминуемый протест прокуратуры, немедленная отмена приказа судом или управлением образования, привлечение директора к ответственности за нарушение прав ребенка-сироты (вплоть до расторжения трудового договора по отрицательным мотивам).`,
+            steps: [
+              `Отозвать проект приказа, не подписывать его.`,
+              `Передать материалы в Комиссию по делам несовершеннолетних (КДН) и органы опеки.`
+            ]
+          },
+          {
+            id: `c2_o2`,
+            letter: `Б`,
+            text: `Отказаться от подписания приказа. Провести Совет профилактики с участием опекуна и инспектора по делам несовершеннолетних; при необходимости крайней меры — направить мотивированное ходатайство в орган государственного управления образованием и запросить согласие органа опеки и попечительства.`,
+            status: `lawful`,
+            points: 20,
+            verdictTitle: `Законное и процедурно выверенное решение`,
+            legalComment: `В полном соответствии со ст. 31 п. 3 Закона РК «Об образовании» директор соблюдает три обязательных барьера: (1) исключительность случая (документированные противоправные действия и грубые нарушения устава), (2) решение принимает орган управления образованием, а не школа, (3) обязательное согласие органа опеки и попечительства для сироты/ребенка без попечения родителей. При этом по п. 16 Типовых правил № 385 акимат обязан обеспечить продолжение обучения ребенка.`,
+            riskAnalysis: `Риск отмены решений и предписаний прокуратуры отсутствует. Школа документально подтверждает системную профилактическую работу и защиту конституционного права на среднее образование.`,
+            steps: [
+              `Зафиксировать все нарушения устава актами и уведомлениями опекуна.`,
+              `Привлечь школьного психолога, службу медиации, Ювенальную полицию и КДН.`,
+              `Только при исчерпании мер воспитания — направить пакет документов в орган управления образованием и орган опеки и попечительства.`
+            ]
+          },
+          {
+            id: `c2_o3`,
+            letter: `В`,
+            text: `Договориться с тетей-опекуном и перевести 14-летнего подростка в вечернюю школу по заявлению опекуна, чтобы не портить показатели отчислений.`,
+            status: `risk`,
+            points: 6,
+            verdictTitle: `Процедурное нарушение правил приема`,
+            legalComment: `Согласно п. 137 Типовых правил деятельности организаций среднего образования (Приказ № 385), в вечернюю школу принимаются обучающиеся не моложе 15-летнего возраста, находящиеся в трудной жизненной ситуации, и исключительно по решению комиссии по защите прав несовершеннолетних при акимате. В 14 лет такой перевод незаконен.`,
+            riskAnalysis: `Органы опеки и прокуратура расценят понуждение опекуна к переводу в вечернюю школу как попытку скрыть отчисление и незаконно ограничить доступ 14-летнего подростка к очному среднему образованию.`,
+            steps: [
+              `Не оформлять выбытие до официального подтверждения места дальнейшего обучения в соответствии с возрастом.`,
+              `Соблюсти процедуру ст. 31 п. 3 Закона.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_3`,
+        num: `03`,
+        shortTitle: `Смартфон на уроке`,
+        domain: `Дисциплина и права семьи`,
+        categoryTag: `Гаджеты и дисциплина`,
+        articleTag: `ст. 47 п. 10-1, 14 · ст. 49 п. 2`,
+        applicant: `Учитель физики и классный руководитель 9 «А» класса`,
+        title: `Прямой эфир с урока физики и требование изъять телефон до конца четверти`,
+        situation: `На уроке физики девятиклассник включил прямую трансляцию в соцсети, снимал учителя и одноклассников и игнорировал замечания. Учитель забрал смартфон и принес в ваш кабинет: «Заприте его в сейф до конца четверти и объявите выговор в приказе! Иначе порядка на уроках не будет».`,
+        hints: [
+          {
+            cite: `Закон РК «Об образовании», ст. 47, п. 10-1 и п. 14`,
+            text: `Не допускается использование обучающимися и воспитанниками во время учебного процесса абонентского устройства сотовой связи в организациях среднего образования, за исключением случаев, предусмотренных правилами использования абонентского устройства сотовой связи. Обучающиеся обязаны соблюдать правила внутреннего распорядка и устав.`
+          },
+          {
+            cite: `Закон РК «Об образовании», ст. 49, п. 2, пп. 1-1) и 3)`,
+            text: `Родители и иные законные представители обязаны осуществлять контроль за использованием детьми абонентского устройства сотовой связи, а также посещением детьми интернет-ресурсов, размещающих информацию, причиняющую вред их здоровью и развитию, и выполнять правила устава.`
+          }
+        ],
+        options: [
+          {
+            id: `c3_o1`,
+            letter: `А`,
+            text: `Оставить смартфон в сейфе директора до конца четверти, издать приказ о строгом выговоре и отстранить ученика от уроков физики на 3 дня.`,
+            status: `unlawful`,
+            points: 0,
+            verdictTitle: `Незаконное удержание имущества и ограничение права на обучение`,
+            legalComment: `Длительное удержание телефона (до конца четверти) является неправомерным лишением собственности, не предусмотренным Законом «Об образовании». Кроме того, отстранение от уроков прямо нарушает право на образование и возлагает на директора ответственность за жизнь и здоровье ребенка в учебное время (ст. 45 п. 3).`,
+            riskAnalysis: `Заявление родителей в полицию по факту незаконного удержания имущества, предписание прокуратуры за отстранение от занятий, иск о возмещении вреда.`,
+            steps: [
+              `Вернуть устройство законным представителям под расписку.`,
+              `Исключить практику отстранения учащихся от учебного процесса.`
+            ]
+          },
+          {
+            id: `c3_o2`,
+            letter: `Б`,
+            text: `Составить акт о нарушении п. 10-1 ст. 47 Закона и Правил внутреннего распорядка, обеспечить сохранность телефона до прихода законных представителей, незамедлительно уведомить родителей и выдать смартфон лично им под роспись с разъяснением их обязанностей по пп. 1-1) п. 2 ст. 49 Закона.`,
+            status: `lawful`,
+            points: 20,
+            verdictTitle: `Законное и сбалансированное решение`,
+            legalComment: `Ученик нарушил прямой запрет п. 10-1 ст. 47 Закона РК «Об образовании» и Устав школы (п. 14 ст. 47). Одновременно родители несут обязанность контролировать использование сотовой связи ребенком (пп. 1-1 п. 2 ст. 49). Временная передача устройства на хранение администрации с незамедлительным вызовом родителей и передачей смартфона законным представителям под роспись исключает конфликт с правом собственности и обеспечивает дисциплину.`,
+            riskAnalysis: `Минимальный риск жалоб. Действия директора полностью опираются на ст. 47 (п. 10-1, 14) и ст. 49 (п. 2) Закона, а также уважают права семьи и педагога (ст. 49 п. 2 пп. 8).`,
+            steps: [
+              `Оформить докладную записку учителя и акт о временном хранении устройства.`,
+              `Пригласить родителей в школу, ознакомить с актом и передать смартфон под роспись в тот же день.`,
+              `Применить к ученику меры воспитательного/дисциплинарного воздействия, предусмотренные Уставом школы (без лишения доступа к урокам).`
+            ]
+          },
+          {
+            id: `c3_o3`,
+            letter: `В`,
+            text: `Отдать телефон обратно ученику сразу после перемены, но заставить его при всем классе удалить аккаунт в соцсети и написать расписку.`,
+            status: `risk`,
+            points: 6,
+            verdictTitle: `Превышение полномочий и риск нарушения частной жизни`,
+            legalComment: `Школа не вправе принуждать несовершеннолетнего удалять личные аккаунты в сети без участия законных представителей. Кроме того, отсутствие уведомления родителей означает, что школа не задействовала механизм ответственности семьи по пп. 1-1) п. 2 ст. 49 Закона.`,
+            riskAnalysis: `Жалобы родителей на психологическое давление на несовершеннолетнего и вмешательство в личное пространство; отсутствие правовой фиксации повторных нарушений.`,
+            steps: [
+              `Взаимодействовать по вопросам контента и соцсетей исключительно через законных представителей (ст. 49 п. 2 пп. 1-1).`,
+              `Фиксировать факт нарушения правил использования сотовой связи официально.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_4`,
+        num: `04`,
+        shortTitle: `Доступ к оценкам`,
+        domain: `Цифровизация и кадры`,
+        categoryTag: `Права родителей и статус педагога`,
+        articleTag: `ст. 49 п. 1 · ст. 28 п. 11 · Статус педагога ст. 7`,
+        applicant: `Инициативная группа родителей 6 «Б» класса (коллективное заявление)`,
+        title: `Требование еженедельных бумажных табелей вместо электронного журнала`,
+        situation: `Группа родителей отказывается пользоваться системой «Күнделік» и подала заявление: «Согласно статье 49 Закона „Об образовании“ школа обязана сообщать нам об успеваемости. Требуем каждую пятницу выдавать нам распечатанные и заверенные бумажные табели с текущими оценками и домашними заданиями, иначе подадим жалобу за нарушение прав родителей!».`,
+        hints: [
+          {
+            cite: `Закон РК «Об образовании», ст. 49, п. 1, пп. 3) и 6) и ст. 28, п. 11`,
+            text: `Родители имеют право получать информацию от организаций образования относительно успеваемости, поведения и условий учебы своих детей, а также на получение бесплатного электронного доступа к текущим оценкам учебных достижений и домашним заданиям ребенка.`
+          },
+          {
+            cite: `Закон РК «О статусе педагога», ст. 7, п. 2, пп. 2)`,
+            text: `При осуществлении педагогом профессиональной деятельности не допускается истребование от него отчетности либо информации, не предусмотренной законодательством РК в области образования, а также возложение обязанности по ведению документов одновременно на бумажном носителе и в электронной форме.`
+          }
+        ],
+        options: [
+          {
+            id: `c4_o1`,
+            letter: `А`,
+            text: `Чтобы не конфликтовать с родителями, издать приказ и обязать классного руководителя каждую пятницу выписывать и заверять бумажные табели успеваемости и ДЗ для заявителей.`,
+            status: `unlawful`,
+            points: 0,
+            verdictTitle: `Прямое нарушение Закона «О статусе педагога»`,
+            legalComment: `Возложение на учителей обязанности дублировать сведения электронного журнала в еженедельных бумажных табелях прямо запрещено пп. 2) п. 2 ст. 7 Закона РК «О статусе педагога» (запрет ведения документов одновременно на бумажном носителе и в электронной форме и истребования непредусмотренной отчетности).`,
+            riskAnalysis: `Высокий риск обращения педагогов или профсоюза в ДКСО и инспекцию труда. Государственный контроль в области образования проверяет соблюдение законодательства о статусе педагога (ст. 59-1 Закона «Об образовании»), что грозит директору административным штрафом и предписанием.`,
+            steps: [
+              `Не возлагать на педагогов дублирующую бумажную отчетность.`,
+              `Использовать электронную систему как основной бесплатный канал доступа.`
+            ]
+          },
+          {
+            id: `c4_o2`,
+            letter: `Б`,
+            text: `Направить письменный мотивированный ответ: разъяснить, что пп. 6) п. 1 ст. 49 Закона обеспечивает бесплатный электронный доступ к текущим оценкам и ДЗ, а дублирование бумажного учета для педагогов запрещено ст. 7 Закона «О статусе педагога». Предложить техническую помощь (гостевой терминал в школе или очное ознакомление на встречах с классным руководителем).`,
+            status: `lawful`,
+            points: 20,
+            verdictTitle: `Законное решение на стыке двух законов`,
+            legalComment: `Вы точно применили норму пп. 6) п. 1 ст. 49 Закона РК «Об образовании» (электронный доступ к текущим оценкам и ДЗ) и защитили учителей по пп. 2) п. 2 ст. 7 Закона «О статусе педагога». В то же время, предлагая родителям без домашнего интернета очное ознакомление в школе или консультации (ст. 28 п. 11, пп. 3 п. 1 ст. 49), вы полностью исключаете обвинения в сокрытии успеваемости.`,
+            riskAnalysis: `Риск удовлетворения жалобы родителей в ДКСО или суде отсутствует. Школа демонстрирует прозрачность, бесплатность доступа и соблюдение прав учителей.`,
+            steps: [
+              `Оформить письменный ответ родителям со ссылками на ст. 49 п. 1 пп. 6) Закона «Об образовании» и ст. 7 п. 2 пп. 2) Закона «О статусе педагога».`,
+              `Обеспечить в школе дежурный компьютер/терминал или распечатанный лист консультационных часов для родителей без доступа к сети.`,
+              `Итоговую ведомость/табель выдавать в установленном Приказом № 125 порядке по завершении учебного периода.`
+            ]
+          },
+          {
+            id: `c4_o3`,
+            letter: `В`,
+            text: `Устно отказать родителям, заявив, что раз они не регистрируются в «Күнделік», школа вообще снимает с себя обязанность информировать их об оценках до конца учебного года.`,
+            status: `risk`,
+            points: 6,
+            verdictTitle: `Процедурный риск нарушения права на информацию`,
+            legalComment: `Отказ без письменного разъяснения и без предоставления альтернативного способа очного ознакомления нарушает общую норму пп. 3) п. 1 ст. 49 и п. 11 ст. 28 Закона РК «Об образовании», особенно если у семьи объективно отсутствует интернет или смартфон.`,
+            riskAnalysis: `Обоснованная жалоба в управление образования на формализм и необеспечение ознакомления законных представителей с ходом учебного процесса.`,
+            steps: [
+              `Обязательно давать письменный ответ на коллективное обращение.`,
+              `Предоставить возможность очного ознакомления с успеваемостью в стенах школы.`
+            ]
+          }
+        ]
+      },
+      {
+        id: `case_5`,
+        num: `05`,
+        shortTitle: `Столовая и закупки`,
+        domain: `Безопасность и питание`,
+        categoryTag: `Школьное питание и контракты`,
+        articleTag: `ст. 2 п. 3 · ст. 48 п. 6 · ст. 48-1`,
+        applicant: `Бракеражная комиссия школы и юрист поставщика питания`,
+        title: `Недовложение продуктов и спор о применении Закона «О госзакупках»`,
+        situation: `Бракеражная комиссия выявила в школьной столовой систематический недовес порций на 25% и отсутствие действующего санитарно-эпидемиологического заключения после ремонта пищеблока. Поставщик утверждает: «Договор заключен по общему Закону „О государственных закупках“, вы не имеете права отстранять нас от работы или подавать иск о признании нас недобросовестными по правилам образования!».`,
+        hints: [
+          {
+            cite: `Закон РК «Об образовании», ст. 2, п. 3, пп. 2)`,
+            text: `На правоотношения, урегулированные законодательством РК в области образования, не распространяется действие законодательства РК о государственных закупках в части приобретения услуг, товаров по организации питания обучающихся в государственных организациях среднего образования.`
+          },
+          {
+            cite: `Закон РК «Об образовании», ст. 48-1, п. 2 (пп. 2, 6) и п. 3`,
+            text: `Заказчик обязан не допускать поставщика к оказанию услуг без санитарно-эпидемиологического заключения и обратиться в суд с иском о признании поставщика недобросовестным не позднее 30 календарных дней со дня, когда стало известно о ненадлежащем исполнении обязательств. Недобросовестный поставщик не допускается к конкурсам в течение 24 месяцев со дня вступления решения суда в силу.`
+          }
+        ],
+        options: [
+          {
+            id: `c5_o1`,
+            letter: `А`,
+            text: `Принять доводы поставщика, ограничиться письменным предупреждением и разрешить работу столовой без санэпидзаключения до устранения недочетов, чтобы дети не остались без обедов.`,
+            status: `unlawful`,
+            points: 0,
+            verdictTitle: `Критическое нарушение безопасности и ст. 48-1 Закона`,
+            legalComment: `Подпункт 6) п. 2 ст. 48-1 Закона РК «Об образовании» содержит прямой запрет: заказчик обязан НЕ допускать поставщика к оказанию услуг без санитарно-эпидемиологического заключения. Неподача иска в суд в 30-дневный срок при установленном ненадлежащем исполнении также прямо нарушает пп. 2) п. 2 ст. 48-1.`,
+            riskAnalysis: `Максимальный риск: угроза массового пищевого отравления детей, персональная ответственность директора по п. 6 ст. 48 и п. 3 ст. 45 Закона, предписание СЭС и прокуратуры, административное или уголовное преследование при причинении вреда здоровью.`,
+            steps: [
+              `Немедленно приостановить оказание услуг данным поставщиком.`,
+              `Исполнить обязательную судебную процедуру по ст. 48-1.`
+            ]
+          },
+          {
+            id: `c5_o2`,
+            letter: `Б`,
+            text: `Отклонить доводы о Законе «О госзакупках» со ссылкой на пп. 2) п. 3 ст. 2 Закона «Об образовании». Немедленно не допускать поставщика к услугам без СЭЗ (пп. 6 п. 2 ст. 48-1), заактировать недовложение и не позднее 30 календарных дней подать иск в суд о признании поставщика недобросовестным (исключение из конкурсов на 24 месяца по п. 3 ст. 48-1).`,
+            status: `lawful`,
+            points: 20,
+            verdictTitle: `Безупречное защитное решение руководителя`,
+            legalComment: `Вы точно применили специальную норму пп. 2) п. 3 ст. 2 Закона РК «Об образовании»: законодательство о госзакупках на организацию школьного питания не распространяется — действуют специальные Правила организации питания и ст. 48-1. Недопуск без СЭЗ и обязательный 30-дневный срок подачи иска в суд защищают жизнь и здоровье детей (ст. 48 п. 6) и блокируют недобросовестного поставщика на 24 месяца (п. 3 ст. 48-1).`,
+            riskAnalysis: `Риски для директора полностью устранены. Школа выполняет все императивные обязанности заказчика по ст. 48-1 и защищена от претензий финконтроля и прокуратуры.`,
+            steps: [
+              `Вынести акт о недопуске к оказанию услуг до получения санитарно-эпидемиологического заключения (пп. 6 п. 2 ст. 48-1).`,
+              `Зафиксировать недовложение порций актами бракеражной комиссии и фотофиксацией.`,
+              `Подать иск в суд о признании поставщика недобросовестным строго в течение 30 календарных дней (пп. 2 п. 2 ст. 48-1) с последующим включением в перечень на 24 месяца (п. 3 ст. 48-1).`
+            ]
+          },
+          {
+            id: `c5_o3`,
+            letter: `В`,
+            text: `Расторгнуть договор устным приказом на месте, не подавая иск в суд, и самостоятельно без конкурса нанять другого предпринимателя на условиях договора госзакупок из одного источника.`,
+            status: `risk`,
+            points: 5,
+            verdictTitle: `Процедурный риск и нарушение порядка выбора поставщика`,
+            legalComment: `Неподача иска в 30-дневный срок нарушает императивную обязанность заказчика по пп. 2) п. 2 ст. 48-1 Закона РК «Об образовании» (поставщик избежит 24-месячного запрета). Заключение нового договора по общим нормам Закона «О госзакупках» противоречит пп. 2) п. 3 ст. 2 Закона «Об образовании».`,
+            riskAnalysis: `Встречный иск бывшего поставщика о признании одностороннего расторжения незаконным, а также предписание органа государственного аудита и ДКСО за обход спецправил организации питания.`,
+            steps: [
+              `Соблюсти письменный претензионно-исковой порядок и 30-дневный срок обращения в суд по ст. 48-1.`,
+              `Провести определение временного/нового поставщика строго по Правилам организации питания (ст. 5 пп. 90).`
+            ]
+          }
+        ]
+      }
+    ];
+
+    const LAW_REFERENCE = [
+      {
+        id: `art_2_3`,
+        label: `Ст. 2 п. 3 — Закупки и школьное питание`,
+        title: `Закон РК «Об образовании», статья 2, пункт 3`,
+        body: `На правоотношения, урегулированные законодательством РК в области образования, не распространяется действие Закона о государственных закупках в части приобретения услуг и товаров по организации питания обучающихся в государственных организациях среднего образования.`
+      },
+      {
+        id: `art_28_11`,
+        label: `Ст. 28 п. 11 — Ознакомление родителей с успеваемостью`,
+        title: `Закон РК «Об образовании», статья 28, пункт 11`,
+        body: `Организации образования обеспечивают родителям и иным законным представителям несовершеннолетних обучающихся, воспитанников возможность ознакомления с ходом и содержанием учебно-воспитательного процесса, а также успеваемостью обучающихся.`
+      },
+      {
+        id: `art_31_1`,
+        label: `Ст. 31 п. 1 — Прием в 1 класс без тестов`,
+        title: `Закон РК «Об образовании», статья 31, пункт 1`,
+        body: `На обучение в 1 класс принимаются дети с шести лет без применения тестовых или конкурсных процедур в порядке, определенном уполномоченным органом в области образования. Дети с ограниченными возможностями могут приниматься с 6–10 лет с учетом оценки особых образовательных потребностей.`
+      },
+      {
+        id: `art_31_3`,
+        label: `Ст. 31 п. 3 — Исключение детей до 16 лет и сирот`,
+        title: `Закон РК «Об образовании», статья 31, пункт 3`,
+        body: `Исключение из государственных организаций среднего образования детей до шестнадцатилетнего возраста допускается в исключительных случаях по решению органа государственного управления организацией образования за совершение противоправных действий, грубое и неоднократное нарушение устава. Решение об исключении детей-сирот и детей, оставшихся без попечения родителей, принимается с согласия органов опеки и попечительства.`
+      },
+      {
+        id: `art_45_3`,
+        label: `Ст. 45 п. 3 — Ответственность руководителя`,
+        title: `Закон РК «Об образовании», статья 45, пункт 3`,
+        body: `Руководитель организации образования несет ответственность за: 1) нарушение прав и свобод обучающихся, воспитанников, работников; 2) невыполнение функций своей компетенции; 3) нарушение требований ГОСО; 4) жизнь и здоровье обучающихся, воспитанников и работников во время учебно-воспитательного процесса.`
+      },
+      {
+        id: `art_47_10_1`,
+        label: `Ст. 47 п. 10-1 — Запрет смартфонов на уроках`,
+        title: `Закон РК «Об образовании», статья 47, пункт 10-1`,
+        body: `Не допускается использование обучающимися и воспитанниками во время учебного процесса абонентского устройства сотовой связи в организациях среднего образования, за исключением случаев, предусмотренных утвержденными правилами использования сотовой связи.`
+      },
+      {
+        id: `art_48_6`,
+        label: `Ст. 48 п. 5–6 — Охрана здоровья и питание`,
+        title: `Закон РК «Об образовании», статья 48, пункты 5–6`,
+        body: `Расписание должно предусматривать перерыв достаточной продолжительности для питания и активного отдыха. Ответственность за создание здоровых и безопасных условий обучения, воспитания, труда и отдыха возлагается на руководителей организаций образования.`
+      },
+      {
+        id: `art_48_1`,
+        label: `Ст. 48-1 — Контроль питания, суд (30 дн.) и 24 мес.`,
+        title: `Закон РК «Об образовании», статья 48-1`,
+        body: `Заказчик обязан не допускать поставщика без санэпидзаключения и обратиться в суд с иском о признании поставщика недобросовестным не позднее 30 календарных дней со дня выявления ненадлежащего исполнения обязательств. Недобросовестный поставщик не допускается к конкурсам в течение 24 месяцев со дня вступления решения суда в силу.`
+      },
+      {
+        id: `art_49`,
+        label: `Ст. 49 п. 1–2 — Права и обязанности родителей`,
+        title: `Закон РК «Об образовании», статья 49, пункты 1–2`,
+        body: `Родители имеют право на информацию об успеваемости и бесплатный электронный доступ к текущим оценкам и домашним заданиям (пп. 6 п. 1). Родители обязаны контролировать использование детьми сотовой связи и посещение интернет-ресурсов (пп. 1-1 п. 2), выполнять правила устава и уважать права и интересы педагога.`
+      },
+      {
+        id: `pedagog_7`,
+        label: `Закон о статусе педагога, ст. 7 п. 2 — Запрет дублирования`,
+        title: `Закон РК «О статусе педагога», статья 7, пункт 2`,
+        body: `Не допускается истребование от педагога отчетности либо информации, не предусмотренной законодательством, а также возложение обязанности по ведению документов одновременно на бумажном носителе и в электронной форме.`
+      }
+    ];
+
+    const appState = {
+      currentCase: 0,
+      viewMode: `simulator`,
+      decisions: {},
+      hintsOpen: {}
+    };
+
+    function getCompletedCount() {
+      return Object.keys(appState.decisions).length;
+    }
+
+    function getTotalScore() {
+      let sum = 0;
+      for (const key of Object.keys(appState.decisions)) {
+        const d = appState.decisions[key];
+        if (d && typeof d.points === 'number') {
+          sum += d.points;
+        }
+      }
+      return sum;
+    }
+
+    function getRankInfo(score, completed) {
+      if (completed === 0) {
+        return {
+          title: `Формируется`,
+          note: `Откроется по итогам 5 кейсов`,
+          tierId: ``
+        };
+      }
+      if (completed < CASES_DATA.length) {
+        return {
+          title: `Оценка в процессе`,
+          note: `Осталось кейсов: ${CASES_DATA.length - completed}`,
+          tierId: ``
+        };
+      }
+      if (score >= 90) {
+        return {
+          title: `Правовой щит школы`,
+          note: `Безупречное знание Закона РК «Об образовании»`,
+          tierId: `tier_shield`,
+          summary: `Вы принимаете решения строго в правовом поле, не допускаете подмены процедур и надежно защищаете школу от предписаний прокуратуры, ДКСО и судебных исков.`
+        };
+      }
+      if (score >= 65) {
+        return {
+          title: `Опытный школьный менеджер`,
+          note: `Уверенное управление, но есть процедурные зоны риска`,
+          tierId: `tier_manager`,
+          summary: `Вы владеете базовыми нормами Закона, однако в отдельных ситуациях допустили процедурные неточности, способные повлечь замечания надзорных органов.`
+        };
+      }
+      return {
+        title: `Риск-менеджер`,
+        note: `Высокий риск предписаний прокуратуры и судебных исков`,
+        tierId: `tier_risk`,
+        summary: `Принятые решения содержат критические нарушения Закона РК «Об образовании» или Закона «О статусе педагога». Рекомендуется детально проработать алгоритм по каждому нарушению в протоколе ниже.`
+      };
+    }
+
+    function getRiskEvaluation(score, completed) {
+      if (completed === 0) {
+        return { label: `Оценка не проведена`, note: `Зависит от процедур Закона`, tone: `` };
+      }
+      const maxPossible = completed * 20;
+      const ratio = maxPossible > 0 ? score / maxPossible : 0;
+      if (ratio >= 0.85) {
+        return { label: `Низкий`, note: `Приказы устойчивы к обжалованию`, tone: `is-positive` };
+      }
+      if (ratio >= 0.5) {
+        return { label: `Повышенный`, note: `Возможны предписания ДКСО`, tone: `` };
+      }
+      return { label: `Критический`, note: `Высокая угроза протеста прокуратуры`, tone: `is-error` };
+    }
+
+    function getStatusText(status) {
+      if (status === `lawful`) return `Законно`;
+      if (status === `risk`) return `Процедурный риск`;
+      return `Незаконно`;
+    }
+
+    function getStatusBadgeClass(status) {
+      if (status === `lawful`) return `badge-lawful`;
+      if (status === `risk`) return `badge-risk`;
+      return `badge-unlawful`;
+    }
+
+    function updateKPIs() {
+      const completed = getCompletedCount();
+      const score = getTotalScore();
+      const rank = getRankInfo(score, completed);
+      const risk = getRiskEvaluation(score, completed);
+
+      const elComp = document.getElementById(`kpi-completed`);
+      const elCompNote = document.getElementById(`kpi-completed-note`);
+      const elScore = document.getElementById(`kpi-score`);
+      const elScoreNote = document.getElementById(`kpi-score-note`);
+      const elRisk = document.getElementById(`kpi-risk`);
+      const elRiskNote = document.getElementById(`kpi-risk-note`);
+      const elRank = document.getElementById(`kpi-rank`);
+      const elRankNote = document.getElementById(`kpi-rank-note`);
+
+      if (elComp) elComp.textContent = `${completed} / ${CASES_DATA.length}`;
+      if (elCompNote) {
+        elCompNote.textContent = completed === CASES_DATA.length
+          ? `Все 5 ситуаций рассмотрены`
+          : `Текущий кейс № ${appState.currentCase + 1}`;
+        elCompNote.className = `figure-delta ${completed === CASES_DATA.length ? 'is-positive' : ''}`;
+      }
+
+      if (elScore) elScore.textContent = `${score} / 100`;
+      if (elScoreNote) {
+        elScoreNote.textContent = completed === 0
+          ? `Максимум 20 баллов за кейс`
+          : `Средний балл: ${Math.round(score / completed)} из 20`;
+      }
+
+      if (elRisk) elRisk.textContent = risk.label;
+      if (elRiskNote) {
+        elRiskNote.textContent = risk.note;
+        elRiskNote.className = `figure-delta ${risk.tone}`;
+      }
+
+      if (elRank) elRank.textContent = rank.title;
+      if (elRankNote) {
+        elRankNote.textContent = rank.note;
+        elRankNote.className = `figure-delta ${score >= 90 && completed === 5 ? 'is-positive' : ''}`;
+      }
+    }
+
+    function renderCaseTabs() {
+      const container = document.getElementById(`case-tabs`);
+      if (!container) return;
+      let html = ``;
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const c = CASES_DATA[i];
+        const decision = appState.decisions[c.id];
+        const isActive = i === appState.currentCase;
+        let dotClass = ``;
+        if (decision) {
+          dotClass = decision.status === `lawful` ? `is-lawful` : (decision.status === `risk` ? `is-risk` : `is-unlawful`);
+        }
+        html += `<button type="button" class="case-tab ${isActive ? 'is-active' : ''}" onclick="selectCase(${i})" aria-current="${isActive ? 'step' : 'false'}">
+          <span class="case-tab-num">
+            <span>Кейс ${c.num}</span>
+            <span class="status-dot ${dotClass}" aria-hidden="true"></span>
+          </span>
+          <span class="case-tab-title">${c.shortTitle}</span>
+        </button>`;
+      }
+      container.innerHTML = html;
+    }
+
+    function renderActiveCase() {
+      const container = document.getElementById(`active-case-panel`);
+      if (!container) return;
+
+      const c = CASES_DATA[appState.currentCase];
+      if (!c) return;
+
+      const decision = appState.decisions[c.id];
+      const hintVisible = Boolean(appState.hintsOpen[c.id]);
+
+      let hintsHtml = ``;
+      for (let i = 0; i < c.hints.length; i++) {
+        const h = c.hints[i];
+        hintsHtml += `<div class="law-hint-item">
+          <span class="law-hint-cite">${h.cite}</span>
+          <span>${h.text}</span>
+        </div>`;
+      }
+
+      let optionsHtml = ``;
+      for (let i = 0; i < c.options.length; i++) {
+        const opt = c.options[i];
+        let btnClass = `option-btn`;
+        let badgeHtml = ``;
+
+        if (decision) {
+          const isChosen = decision.optionId === opt.id;
+          if (isChosen) {
+            btnClass += opt.status === `lawful` ? ` is-selected-lawful` : (opt.status === `risk` ? ` is-selected-risk` : ` is-selected-unlawful`);
+            badgeHtml = `<span class="option-badge ${getStatusBadgeClass(opt.status)}">${getStatusText(opt.status)}</span>`;
+          } else if (opt.status === `lawful`) {
+            btnClass += ` is-lawful-reveal`;
+            badgeHtml = `<span class="option-badge badge-lawful">Верный ориентир</span>`;
+          } else {
+            badgeHtml = `<span class="option-badge ${getStatusBadgeClass(opt.status)}">${getStatusText(opt.status)}</span>`;
+          }
+        }
+
+        optionsHtml += `<button type="button" class="${btnClass}" ${decision ? 'disabled' : ''} onclick="chooseOption('${c.id}', '${opt.id}')">
+          <span class="option-letter">${opt.letter}</span>
+          <span class="option-text">${opt.text}</span>
+          ${badgeHtml}
+        </button>`;
+      }
+
+      let verdictHtml = ``;
+      if (decision) {
+        let chosenOpt = null;
+        for (let i = 0; i < c.options.length; i++) {
+          if (c.options[i].id === decision.optionId) {
+            chosenOpt = c.options[i];
+            break;
+          }
+        }
+        if (chosenOpt) {
+          const bannerClass = chosenOpt.status === `lawful` ? `is-lawful` : (chosenOpt.status === `risk` ? `is-risk` : `is-unlawful`);
+          let stepsHtml = ``;
+          for (let s = 0; s < chosenOpt.steps.length; s++) {
+            stepsHtml += `<li>${chosenOpt.steps[s]}</li>`;
+          }
+
+          const hasNext = appState.currentCase < CASES_DATA.length - 1;
+          const allDone = getCompletedCount() === CASES_DATA.length;
+
+          verdictHtml = `<div class="verdict-panel">
+            <div class="verdict-banner ${bannerClass}">
+              <div>
+                <h3 class="verdict-title">${chosenOpt.verdictTitle}</h3>
+                <span class="section-meta">Вариант ${chosenOpt.letter} · Начислено ${chosenOpt.points} из 20 баллов</span>
+              </div>
+              <span class="option-badge ${getStatusBadgeClass(chosenOpt.status)}">${getStatusText(chosenOpt.status)}</span>
+            </div>
+
+            <div class="verdict-grid">
+              <div class="verdict-block">
+                <h4>Правовой комментарий</h4>
+                <p>${chosenOpt.legalComment}</p>
+              </div>
+              <div class="verdict-block">
+                <h4>Риски суда и предписаний прокуратуры</h4>
+                <p>${chosenOpt.riskAnalysis}</p>
+              </div>
+            </div>
+
+            <div class="verdict-block">
+              <h4>Алгоритм действий директора</h4>
+              <ul>${stepsHtml}</ul>
+            </div>
+
+            <div class="verdict-footer">
+              <span class="section-meta">${allDone ? 'Все 5 кейсов решены — откройте сводный протокол.' : 'Вы можете изучить нормы других вариантов выше или перейти далее.'}</span>
+              ${hasNext
+                ? `<button type="button" class="btn btn-primary" onclick="selectCase(${appState.currentCase + 1})"><span>Следующий кейс</span><i data-lucide="arrow-right" aria-hidden="true"></i></button>`
+                : `<button type="button" class="btn btn-primary" onclick="switchView('protocol')"><span>Открыть итоговый протокол</span><i data-lucide="file-check-2" aria-hidden="true"></i></button>`
+              }
+            </div>
+          </div>`;
+        }
+      }
+
+      container.innerHTML = `
+        <div class="tag-row">
+          <span class="stamp-tag is-navy">Дело № ${c.num}</span>
+          <span class="stamp-tag">${c.categoryTag}</span>
+          <span class="stamp-tag">${c.articleTag}</span>
+        </div>
+
+        <h2 class="case-heading">${c.title}</h2>
+        <div class="applicant-line"><strong>Инициатор / Заявитель:</strong> ${c.applicant}</div>
+
+        <div class="situation-box">
+          <p>${c.situation}</p>
+        </div>
+
+        <button type="button" class="law-hint-toggle" onclick="toggleHint('${c.id}')" aria-expanded="${hintVisible ? 'true' : 'false'}">
+          <i data-lucide="book-open" aria-hidden="true"></i>
+          <span>${hintVisible ? 'Скрыть выдержку из Закона РК «Об образовании»' : 'Открыть выдержку из Закона РК «Об образовании»'}</span>
+        </button>
+
+        <div class="law-hint-drawer ${hintVisible ? '' : 'hidden'}">
+          ${hintsHtml}
+        </div>
+
+        <span class="options-label">Выберите управленческое решение руководителя</span>
+        <div class="options-list">
+          ${optionsHtml}
+        </div>
+
+        ${verdictHtml}
+      `;
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    function renderRiskChart() {
+      const container = document.getElementById(`risk-chart-container`);
+      if (!container) return;
+
+      const domains = [
+        { name: `Прием и отчисление (ст. 31)`, caseIds: [`case_1`, `case_2`] },
+        { name: `Гаджеты и семья (ст. 47, 49)`, caseIds: [`case_3`] },
+        { name: `Цифровизация и кадры (ст. 49)`, caseIds: [`case_4`] },
+        { name: `Столовая и закупки (ст. 2, 48-1)`, caseIds: [`case_5`] }
+      ];
+
+      let rowsSvg = ``;
+      const barMaxW = 210;
+      const startX = 12;
+
+      for (let i = 0; i < domains.length; i++) {
+        const d = domains[i];
+        let earned = 0;
+        let maxPts = d.caseIds.length * 20;
+        let answered = 0;
+
+        for (let j = 0; j < d.caseIds.length; j++) {
+          const dec = appState.decisions[d.caseIds[j]];
+          if (dec) {
+            earned += dec.points;
+            answered++;
+          }
+        }
+
+        const pct = answered > 0 ? Math.round((earned / maxPts) * 100) : 0;
+        const fillW = Math.round((pct / 100) * barMaxW);
+        const yBase = 14 + i * 42;
+        const barColor = answered === 0
+          ? `var(--data-context)`
+          : (pct >= 80 ? `var(--data-3)` : (pct >= 40 ? `var(--data-2)` : `var(--error)`));
+
+        rowsSvg += `
+          <text x="${startX}" y="${yBase}" font-family="Inter, sans-serif" font-size="11.5" font-weight="500" fill="var(--on-surface)">${d.name}</text>
+          <text x="292" y="${yBase}" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="600" fill="var(--on-surface-variant)">${answered === 0 ? '—' : pct + '%'}</text>
+          <rect x="${startX}" y="${yBase + 6}" width="${barMaxW + 58}" height="10" rx="1" fill="var(--surface-container)"></rect>
+          <rect x="${startX}" y="${yBase + 6}" width="${answered === 0 ? 0 : Math.max(4, Math.round((pct / 100) * (barMaxW + 58)))}" height="10" rx="1" fill="${barColor}"></rect>
+        `;
+      }
+
+      container.innerHTML = `<svg viewBox="0 0 304 184" width="100%" height="184" role="img" aria-label="Диаграмма правовой защищенности по сферам управления">
+        <line x1="12" y1="176" x2="292" y2="176" stroke="var(--outline)" stroke-width="1"></line>
+        ${rowsSvg}
+      </svg>`;
+    }
+
+    function initLawReferenceSelect() {
+      const sel = document.getElementById(`law-ref-select`);
+      if (!sel) return;
+      let html = ``;
+      for (let i = 0; i < LAW_REFERENCE.length; i++) {
+        const item = LAW_REFERENCE[i];
+        html += `<option value="${item.id}">${item.label}</option>`;
+      }
+      sel.innerHTML = html;
+      renderLawReference(LAW_REFERENCE[0].id);
+    }
+
+    function renderLawReference(id) {
+      const box = document.getElementById(`law-ref-content`);
+      if (!box) return;
+      let found = LAW_REFERENCE[0];
+      for (let i = 0; i < LAW_REFERENCE.length; i++) {
+        if (LAW_REFERENCE[i].id === id) {
+          found = LAW_REFERENCE[i];
+          break;
+        }
+      }
+      box.innerHTML = `<div class="ref-card-head">${found.title}</div><div>${found.body}</div>`;
+    }
+
+    function renderSidebarAudit() {
+      const list = document.getElementById(`sidebar-audit-list`);
+      if (!list) return;
+      let html = ``;
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const c = CASES_DATA[i];
+        const dec = appState.decisions[c.id];
+        const statusHtml = dec
+          ? `<span class="option-badge ${getStatusBadgeClass(dec.status)}">${dec.points} б.</span>`
+          : `<span class="audit-score" style="color: var(--on-surface-variant);">Ожидает</span>`;
+        html += `<li class="audit-item">
+          <span class="audit-name">${c.num}. ${c.shortTitle}</span>
+          ${statusHtml}
+        </li>`;
+      }
+      list.innerHTML = html;
+    }
+
+    function renderProtocolView() {
+      const container = document.getElementById(`finale-content`);
+      if (!container) return;
+
+      const completed = getCompletedCount();
+      const score = getTotalScore();
+      const rank = getRankInfo(score, completed);
+
+      if (completed === 0) {
+        container.innerHTML = `
+          <div class="section-head">
+            <h2>Сводный протокол правового аудита директора</h2>
+            <span class="section-meta">0 из 5 кейсов</span>
+          </div>
+          <p>Протокол формируется по мере рассмотрения спорных ситуаций в кабинете директора. На данный момент не принято ни одного управленческого решения.</p>
+          <button type="button" class="btn btn-primary" onclick="switchView('simulator')">
+            <i data-lucide="arrow-left" aria-hidden="true"></i>
+            <span>Перейти к разбору кейса № 1</span>
+          </button>
+        `;
+        if (window.lucide) window.lucide.createIcons();
+        return;
+      }
+
+      let rowsHtml = ``;
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const c = CASES_DATA[i];
+        const dec = appState.decisions[c.id];
+        if (!dec) {
+          rowsHtml += `<tr>
+            <td><strong>${c.num}. ${c.shortTitle}</strong></td>
+            <td style="color: var(--on-surface-variant);">Решение не принято</td>
+            <td>${c.articleTag}</td>
+            <td>—</td>
+            <td>—</td>
+            <td class="num-col">0</td>
+          </tr>`;
+        } else {
+          let chosenOpt = c.options[0];
+          for (let j = 0; j < c.options.length; j++) {
+            if (c.options[j].id === dec.optionId) {
+              chosenOpt = c.options[j];
+              break;
+            }
+          }
+          rowsHtml += `<tr>
+            <td><strong>${c.num}. ${c.shortTitle}</strong><br><span style="font-size: 0.8rem; color: var(--on-surface-variant);">${c.domain}</span></td>
+            <td>Вариант ${chosenOpt.letter}: ${chosenOpt.text}</td>
+            <td style="font-family: var(--font-label); font-size: 0.8rem;">${c.articleTag}</td>
+            <td><span class="option-badge ${getStatusBadgeClass(chosenOpt.status)}">${getStatusText(chosenOpt.status)}</span></td>
+            <td>${chosenOpt.riskAnalysis}</td>
+            <td class="num-col">${chosenOpt.points}</td>
+          </tr>`;
+        }
+      }
+
+      const summaryParagraph = completed < CASES_DATA.length
+        ? `Предварительный результат: рассмотрено ${completed} из ${CASES_DATA.length} ситуаций. Для получения итогового рейтинга руководителя завершите все 5 кейсов.`
+        : rank.summary;
+
+      container.innerHTML = `
+        <div class="section-head">
+          <h2>Итоговый протокол и рейтинг руководителя</h2>
+          <span class="section-meta">Рассмотрено ${completed} из ${CASES_DATA.length} ситуаций</span>
+        </div>
+
+        <div class="rank-hero">
+          <div>
+            <span class="stamp-tag is-navy">Аттестационный рейтинг · День 7</span>
+            <h3 class="rank-title">${rank.title}</h3>
+            <p style="margin: 0 0 var(--space-md); max-width: 62ch;">${summaryParagraph}</p>
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-sm);">
+              <button type="button" class="btn btn-primary" onclick="exportProtocolTxt()">
+                <i data-lucide="download" aria-hidden="true"></i>
+                <span>Скачать протокол (.txt)</span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="switchView('simulator')">
+                <i data-lucide="arrow-left" aria-hidden="true"></i>
+                <span>Вернуться к кейсам</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="rank-tiers">
+            <div class="figure-label" style="margin-bottom: var(--space-xs);">Шкала управленческих рейтингов</div>
+            <div class="rank-tier-row ${rank.tierId === 'tier_shield' ? 'is-current' : ''}">
+              <span>«Правовой щит школы»</span>
+              <span style="font-family: var(--font-label);">90–100 б.</span>
+            </div>
+            <div class="rank-tier-row ${rank.tierId === 'tier_manager' ? 'is-current' : ''}">
+              <span>«Опытный школьный менеджер»</span>
+              <span style="font-family: var(--font-label);">65–89 б.</span>
+            </div>
+            <div class="rank-tier-row ${rank.tierId === 'tier_risk' ? 'is-current' : ''}">
+              <span>«Риск-менеджер»</span>
+              <span style="font-family: var(--font-label);">0–64 б.</span>
+            </div>
+          </div>
+        </div>
+
+        <h3 class="sidebar-title" style="margin-bottom: var(--space-sm);">Сводный протокол разобранных нарушений и решений</h3>
+        <div class="table-wrap">
+          <table class="protocol-table">
+            <thead>
+              <tr>
+                <th>Кейс и сфера</th>
+                <th>Принятое решение</th>
+                <th>Норма Закона РК</th>
+                <th>Правовой статус</th>
+                <th>Риск суда / прокуратуры</th>
+                <th class="num-col">Балл</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr>
+                <td colspan="5">Итоговый индекс правовой точности руководителя</td>
+                <td class="num-col">${score} / 100</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      `;
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectCase(index) {
+      if (index < 0 || index >= CASES_DATA.length) return;
+      appState.currentCase = index;
+      appState.viewMode = `simulator`;
+      applyViewMode();
+      renderCaseTabs();
+      renderActiveCase();
+      updateKPIs();
+      persistState();
+    }
+
+    function toggleHint(caseId) {
+      appState.hintsOpen[caseId] = !appState.hintsOpen[caseId];
+      renderActiveCase();
+    }
+
+    function chooseOption(caseId, optionId) {
+      if (appState.decisions[caseId]) return;
+      let targetCase = null;
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        if (CASES_DATA[i].id === caseId) {
+          targetCase = CASES_DATA[i];
+          break;
+        }
+      }
+      if (!targetCase) return;
+
+      let chosenOpt = null;
+      for (let j = 0; j < targetCase.options.length; j++) {
+        if (targetCase.options[j].id === optionId) {
+          chosenOpt = targetCase.options[j];
+          break;
+        }
+      }
+      if (!chosenOpt) return;
+
+      appState.decisions[caseId] = {
+        optionId: chosenOpt.id,
+        status: chosenOpt.status,
+        points: chosenOpt.points
+      };
+
+      updateKPIs();
+      renderCaseTabs();
+      renderActiveCase();
+      renderRiskChart();
+      renderSidebarAudit();
+      renderProtocolView();
+      persistState();
+    }
+
+    function switchView(mode) {
+      appState.viewMode = mode === `protocol` ? `protocol` : `simulator`;
+      applyViewMode();
+      if (appState.viewMode === `protocol`) {
+        renderProtocolView();
+      }
+      persistState();
+    }
+
+    function applyViewMode() {
+      const simEl = document.getElementById(`view-simulator`);
+      const protoEl = document.getElementById(`view-protocol`);
+      const btnSim = document.getElementById(`btn-view-sim`);
+      const btnProto = document.getElementById(`btn-view-protocol`);
+
+      if (appState.viewMode === `protocol`) {
+        if (simEl) simEl.classList.add(`hidden`);
+        if (protoEl) protoEl.classList.remove(`hidden`);
+        if (btnSim) btnSim.className = `btn btn-on-navy`;
+        if (btnProto) btnProto.className = `btn btn-on-navy-active`;
+      } else {
+        if (simEl) simEl.classList.remove(`hidden`);
+        if (protoEl) protoEl.classList.add(`hidden`);
+        if (btnSim) btnSim.className = `btn btn-on-navy-active`;
+        if (btnProto) btnProto.className = `btn btn-on-navy`;
+      }
+    }
+
+    function handleResetClick(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.className = `btn btn-danger-armed`;
+        btn.innerHTML = `<i data-lucide="alert-triangle" aria-hidden="true"></i><span>Подтвердить сброс?</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.className = `btn btn-on-navy`;
+            btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Сбросить</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 4000);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.className = `btn btn-on-navy`;
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Сбросить</span>`;
+
+      appState.currentCase = 0;
+      appState.viewMode = `simulator`;
+      appState.decisions = {};
+      appState.hintsOpen = {};
+
+      applyViewMode();
+      updateKPIs();
+      renderCaseTabs();
+      renderActiveCase();
+      renderRiskChart();
+      renderSidebarAudit();
+      renderProtocolView();
+      persistState();
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function exportProtocolTxt() {
+      const completed = getCompletedCount();
+      const score = getTotalScore();
+      const rank = getRankInfo(score, completed);
+
+      let lines = [];
+      lines.push(`ПРОТОКОЛ СИМУЛЯТОРА ДИРЕКТОРА ШКОЛЫ (ДЕНЬ 7)`);
+      lines.push(`Тема: Прием, дисциплина учащихся, запрет смартфонов и безопасность школы`);
+      lines.push(`Рейтинг: ${rank.title} (${score} / 100 баллов)`);
+      lines.push(`Рассмотрено ситуаций: ${completed} из ${CASES_DATA.length}`);
+      lines.push(`------------------------------------------------------------`);
+
+      for (let i = 0; i < CASES_DATA.length; i++) {
+        const c = CASES_DATA[i];
+        const dec = appState.decisions[c.id];
+        lines.push(`${c.num}. ${c.title} [${c.articleTag}]`);
+        if (!dec) {
+          lines.push(`   Статус: Решение не принято`);
+        } else {
+          let chosenOpt = c.options[0];
+          for (let j = 0; j < c.options.length; j++) {
+            if (c.options[j].id === dec.optionId) {
+              chosenOpt = c.options[j];
+              break;
+            }
+          }
+          lines.push(`   Выбранный вариант: ${chosenOpt.letter} (${getStatusText(chosenOpt.status)}, ${chosenOpt.points} б.)`);
+          lines.push(`   Решение: ${chosenOpt.text}`);
+          lines.push(`   Комментарий: ${chosenOpt.legalComment}`);
+          lines.push(`   Риски: ${chosenOpt.riskAnalysis}`);
+        }
+        lines.push(``);
+      }
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `protokol-direktora-day7.txt`
+        });
+      }
+    }
+
+    async function persistState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== `function`) return;
+      try {
+        await window.notebookAppApi.setAppState({
+          currentCase: appState.currentCase,
+          viewMode: appState.viewMode,
+          decisions: appState.decisions
+        });
+      } catch (err) {}
+    }
+
+    async function initApp() {
+      initLawReferenceSelect();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (typeof saved.currentCase === `number` && saved.currentCase >= 0 && saved.currentCase < CASES_DATA.length) {
+              appState.currentCase = saved.currentCase;
+            }
+            if (saved.viewMode === `protocol` || saved.viewMode === `simulator`) {
+              appState.viewMode = saved.viewMode;
+            }
+            if (saved.decisions && typeof saved.decisions === `object`) {
+              appState.decisions = saved.decisions;
+            }
+          }
+        } catch (err) {}
+      }
+
+      applyViewMode();
+      updateKPIs();
+      renderCaseTabs();
+      renderActiveCase();
+      renderRiskChart();
+      renderSidebarAudit();
+      renderProtocolView();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    initApp();
+  </script>
+</body>
+</html>
