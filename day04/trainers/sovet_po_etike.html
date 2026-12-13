@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Совет по педагогической этике: Законное дисциплинарное производство в школе (РК)</title>
+  <style>
+    /* ==========================================================================
+       ДИЗАЙН-СИСТЕМА СУДЕБНО-ПРАВОВОГО КАБИНЕТА ПРЕДСЕДАТЕЛЯ СОВЕТА ПО ЭТИКЕ
+       Палитра: Глубокий темно-синий/графитовый (#0f172a / #1e293b),
+                теплый пергамент (#fdfbf7) и золотые акценты (#d97706 / #f59e0b)
+       ========================================================================== */
+    :root {
+      --bg-deep: #0f172a;
+      --bg-slate: #1e293b;
+      --bg-card-dark: #162033;
+      --parchment: #fdfbf7;
+      --parchment-tint: #f6f1e3;
+      --parchment-border: #dfd5be;
+      --ink-primary: #1c1917;
+      --ink-secondary: #44403c;
+      --gold-500: #f59e0b;
+      --gold-600: #d97706;
+      --gold-700: #b45309;
+      --gold-soft: rgba(245, 158, 11, 0.14);
+      --text-light: #f8fafc;
+      --text-muted: #94a3b8;
+      --emerald: #10b981;
+      --crimson: #dc2626;
+      --sky: #38bdf8;
+      --border-dark: rgba(148, 163, 184, 0.22);
+      --shadow-elevated: 0 22px 45px -12px rgba(0, 0, 0, 0.65);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(217, 119, 6, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 88% 100%, rgba(30, 41, 59, 0.9) 0%, transparent 55%);
+      color: var(--text-light);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    /* ==========================================================================
+       ВЕРХНЯЯ ПАНЕЛЬ HUD
+       ========================================================================== */
+    .hud-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245, 158, 11, 0.28);
+      padding: 12px 20px;
+    }
+
+    .hud-inner {
+      max-width: 1380px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-emblem {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--bg-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(217, 119, 6, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-emblem svg {
+      width: 24px;
+      height: 24px;
+    }
+
+    .brand-meta {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-500);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .hud-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hud-stat-group {
+      display: flex;
+      align-items: center;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 6px 14px;
+      gap: 14px;
+    }
+
+    .hud-stat {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-stat-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .hud-stat-value {
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-500);
+    }
+
+    .hud-stat-value.sky {
+      color: var(--sky);
+    }
+
+    .hud-divider {
+      width: 1px;
+      height: 24px;
+      background: var(--border-dark);
+    }
+
+    .btn-codex {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(217, 119, 6, 0.25));
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fde68a;
+      padding: 9px 15px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-codex:hover,
+    .btn-codex.active {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--bg-deep);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-protocol-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-protocol-top:hover {
+      border-color: var(--gold-500);
+      color: #fde68a;
+    }
+
+    /* ==========================================================================
+       ВЫДВИЖНОЙ ПРАВОВОЙ КОДЕКС СОВЕТА
+       ========================================================================== */
+    .codex-drawer {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .codex-panel {
+      display: none;
+      margin-top: 16px;
+      background: linear-gradient(160deg, #162033, #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: var(--shadow-elevated);
+      animation: slideDown 0.25s ease;
+    }
+
+    .codex-panel.open {
+      display: block;
+    }
+
+    .codex-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .codex-top h2 {
+      font-size: 16px;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .codex-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .codex-tab {
+      background: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      color: var(--text-light);
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .codex-tab:hover {
+      border-color: var(--gold-500);
+    }
+
+    .codex-tab.active {
+      background: var(--gold-600);
+      border-color: var(--gold-500);
+      color: #ffffff;
+    }
+
+    .codex-body {
+      background: var(--parchment);
+      color: var(--ink-primary);
+      border: 1px solid var(--parchment-border);
+      border-left: 5px solid var(--gold-600);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+
+    .codex-body h3 {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: #78350f;
+      margin-bottom: 8px;
+    }
+
+    .codex-body ul {
+      padding-left: 20px;
+      margin-top: 6px;
+    }
+
+    .codex-body li {
+      margin-bottom: 6px;
+    }
+
+    /* ==========================================================================
+       ОСНОВНАЯ СЕТКА КАБИНЕТА ПРЕДСЕДАТЕЛЯ
+       ========================================================================== */
+    .main-layout {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px 20px 56px;
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 980px) {
+      .main-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Левая боковая панель: Реестр дел Совета */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar-card {
+      background: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    .sidebar-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-500);
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .case-item-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 12px;
+      padding: 12px 13px;
+      color: var(--text-light);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .case-item-btn:hover {
+      border-color: rgba(245, 158, 11, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .case-item-btn.active {
+      background: linear-gradient(135deg, rgba(217, 119, 6, 0.22), rgba(30, 41, 59, 0.98));
+      border-color: var(--gold-500);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .case-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .case-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #fde68a;
+    }
+
+    .case-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .pill-wait {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-muted);
+    }
+
+    .pill-progress {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--sky);
+    }
+
+    .pill-done {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--emerald);
+    }
+
+    .case-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f8fafc;
+    }
+
+    .sidebar-actions {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-final-protocol {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(245, 158, 11, 0.6);
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--bg-deep);
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-final-protocol:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-reset-all {
+      width: 100%;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-reset-all:hover {
+      color: #ffffff;
+      border-color: var(--text-muted);
+    }
+
+    .sidebar-note {
+      background: rgba(22, 32, 51, 0.85);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .sidebar-note strong {
+      color: #fde68a;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* ==========================================================================
+       ПРАВАЯ РАБОЧАЯ ОБЛАСТЬ: ДОСЬЕ ДЕЛА (ПЕРГАМЕНТ) + 3-ШАГОВОЕ РЕШЕНИЕ
+       ========================================================================== */
+    .stage-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Пергаментное досье дела */
+    .dossier-sheet {
+      background-color: var(--parchment);
+      background-image: linear-gradient(rgba(217, 119, 6, 0.05) 1px, transparent 1px);
+      background-size: 100% 32px;
+      color: var(--ink-primary);
+      border: 1px solid var(--parchment-border);
+      border-top: 6px solid var(--gold-600);
+      border-radius: 16px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-elevated);
+      position: relative;
+    }
+
+    @media (max-width: 600px) {
+      .dossier-sheet {
+        padding: 18px 16px;
+      }
+    }
+
+    .dossier-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #d6cbb3;
+    }
+
+    .dossier-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-700);
+    }
+
+    .dossier-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: #1c1917;
+      margin-top: 4px;
+      line-height: 1.3;
+    }
+
+    .dossier-badge-box {
+      background: var(--parchment-tint);
+      border: 1px solid var(--parchment-border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12px;
+      color: var(--ink-secondary);
+      text-align: right;
+    }
+
+    .fabula-box {
+      background: #ffffff;
+      border: 1px solid #e7dec8;
+      border-left: 4px solid var(--gold-600);
+      border-radius: 12px;
+      padding: 15px 18px;
+      margin-bottom: 20px;
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-primary);
+    }
+
+    .fabula-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-700);
+      margin-bottom: 5px;
+      display: block;
+    }
+
+    /* Просмотрщик 3 документов/доказательств */
+    .evidence-section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .evidence-section-title {
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #44403c;
+    }
+
+    .evidence-actions-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-highlight-facts {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-highlight-facts.active {
+      background: #d97706;
+      color: #ffffff;
+    }
+
+    .evidence-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .evidence-cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .evidence-card {
+      background: #ffffff;
+      border: 1.5px solid #dfd5be;
+      border-radius: 12px;
+      padding: 13px 14px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+    }
+
+    .evidence-card:hover {
+      border-color: var(--gold-600);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(180, 83, 9, 0.12);
+    }
+
+    .evidence-card.selected {
+      border-color: var(--gold-600);
+      background: #fffbeb;
+      box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.25);
+    }
+
+    .evidence-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .ev-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gold-700);
+    }
+
+    .ev-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .ev-status.studied {
+      background: #d1fae5;
+      color: #065f46;
+    }
+
+    .ev-status.unread {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .ev-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #1c1917;
+      line-height: 1.35;
+    }
+
+    .ev-sub {
+      font-size: 11.5px;
+      color: #57534e;
+    }
+
+    /* Развернутый лист выбранного документа-доказательства */
+    .evidence-viewer {
+      background: #ffffff;
+      border: 1px solid #d6cbb3;
+      border-radius: 14px;
+      padding: 20px 22px;
+      box-shadow: inset 0 0 24px rgba(245, 158, 11, 0.05);
+    }
+
+    .viewer-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px dashed #cbd5e1;
+    }
+
+    .viewer-doc-type {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .viewer-doc-title {
+      font-family: var(--font-serif);
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .viewer-body {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #1e293b;
+    }
+
+    .viewer-body p {
+      margin-bottom: 10px;
+    }
+
+    .key-fact {
+      transition: all 0.2s ease;
+    }
+
+    .highlight-enabled .key-fact {
+      background: #fde68a;
+      border-bottom: 2px solid #d97706;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 700;
+      color: #451a03;
+    }
+
+    .viewer-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      color: #475569;
+    }
+
+    /* Официальная печать Совета на досье */
+    .council-stamp {
+      display: inline-block;
+      border: 3px double #047857;
+      color: #047857;
+      background: rgba(236, 253, 245, 0.95);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      transform: rotate(-3deg);
+      box-shadow: 0 6px 16px rgba(4, 120, 87, 0.15);
+      animation: stampPop 0.3s ease-out;
+    }
+
+    /* ==========================================================================
+       ПАНЕЛЬ 3-ШАГОВОГО ПРИНЯТИЯ РЕШЕНИЯ СОВЕТА
+       ========================================================================== */
+    .decision-card {
+      background: var(--bg-slate);
+      border: 1px solid var(--border-dark);
+      border-top: 4px solid var(--gold-500);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    @media (max-width: 600px) {
+      .decision-card {
+        padding: 18px 16px;
+      }
+    }
+
+    .decision-header {
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .decision-kicker {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-500);
+    }
+
+    .decision-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-top: 3px;
+    }
+
+    .step-wrapper {
+      background: var(--bg-card-dark);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .step-heading {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .step-badge {
+      background: var(--gold-600);
+      color: #ffffff;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-slate);
+      border: 1.5px solid var(--border-dark);
+      border-radius: 11px;
+      padding: 12px 14px;
+      color: var(--text-light);
+      font-size: 13.5px;
+      line-height: 1.45;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .option-card:hover:not(:disabled) {
+      border-color: var(--gold-500);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .option-card.selected {
+      border-color: var(--gold-500);
+      background: rgba(245, 158, 11, 0.18);
+      box-shadow: 0 0 0 1px var(--gold-500);
+    }
+
+    .option-card.reveal-correct {
+      border-color: var(--emerald);
+      background: rgba(16, 185, 129, 0.16);
+    }
+
+    .option-card.reveal-wrong {
+      border-color: var(--crimson);
+      background: rgba(220, 38, 38, 0.16);
+    }
+
+    .option-card:disabled {
+      cursor: default;
+    }
+
+    .option-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      margin-top: 2px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .option-card.selected .option-radio {
+      border-color: var(--gold-500);
+      background: var(--gold-500);
+    }
+
+    .option-card.selected .option-radio::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+    }
+
+    .submit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .submit-hint {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .btn-verdict {
+      background: linear-gradient(135deg, var(--gold-500), var(--gold-600));
+      color: var(--bg-deep);
+      border: none;
+      border-radius: 12px;
+      padding: 13px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 8px 20px rgba(217, 119, 6, 0.32);
+    }
+
+    .btn-verdict:hover {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    /* ==========================================================================
+       ЮРИДИЧЕСКИЙ РАЗБОР И ПРАВОВЫЕ ПОСЛЕДСТВИЯ ПОСЛЕ РЕШЕНИЯ
+       ========================================================================== */
+    .analysis-panel {
+      margin-top: 20px;
+      border-radius: 14px;
+      padding: 20px 22px;
+      border: 1.5px solid;
+      animation: slideDown 0.3s ease;
+    }
+
+    .analysis-panel.score-high {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .analysis-panel.score-mid {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.5);
+    }
+
+    .analysis-panel.score-low {
+      background: rgba(220, 38, 38, 0.1);
+      border-color: rgba(220, 38, 38, 0.5);
+    }
+
+    .analysis-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .analysis-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .analysis-points {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-deep);
+      color: var(--gold-500);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .law-quote-block {
+      background: var(--parchment);
+      color: var(--ink-primary);
+      border-left: 4px solid var(--gold-600);
+      border-radius: 0 10px 10px 0;
+      padding: 13px 16px;
+      margin: 12px 0;
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .consequences-box {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+
+    .consequences-title {
+      font-size: 12.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #fca5a5;
+      margin-bottom: 6px;
+    }
+
+    .consequences-text {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .next-case-row {
+      margin-top: 16px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    /* ==========================================================================
+       ФИНАЛЬНЫЙ ЭКРАН: ИТОГОВЫЙ ПРОТОКОЛ СОВЕТА ПО ПЕДАГОГИЧЕСКОЙ ЭТИКЕ
+       ========================================================================== */
+    .protocol-sheet {
+      background: var(--parchment);
+      color: var(--ink-primary);
+      border: 2px solid #d6cbb3;
+      border-top: 8px solid var(--gold-600);
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: var(--shadow-elevated);
+    }
+
+    @media (max-width: 640px) {
+      .protocol-sheet {
+        padding: 20px 16px;
+      }
+    }
+
+    .protocol-header {
+      text-align: center;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #cbd5e1;
+      margin-bottom: 22px;
+    }
+
+    .protocol-ministry {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #78350f;
+    }
+
+    .protocol-main-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 6px 0;
+    }
+
+    .protocol-sub {
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .protocol-inputs-bar {
+      background: var(--bg-slate);
+      color: var(--text-light);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .protocol-inputs-bar label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 5px;
+    }
+
+    .protocol-inputs-bar input {
+      width: 100%;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-dark);
+      border-radius: 9px;
+      padding: 9px 12px;
+      color: #ffffff;
+      font-size: 13.5px;
+    }
+
+    .protocol-inputs-bar input:focus {
+      outline: none;
+      border-color: var(--gold-500);
+    }
+
+    .metrics-banner {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 700px) {
+      .metrics-banner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .metric-box {
+      background: #ffffff;
+      border: 1px solid #dfd5be;
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+
+    .metric-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 4px 0;
+    }
+
+    .metric-val.gold {
+      color: var(--gold-700);
+    }
+
+    .metric-note {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    .protocol-table-wrap {
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+
+    .protocol-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 13px;
+    }
+
+    .protocol-table th,
+    .protocol-table td {
+      border: 1px solid #cbd5e1;
+      padding: 11px 13px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .protocol-table th {
+      background: #1e293b;
+      color: #fde68a;
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .admin-consequences-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+
+    .admin-consequences-card h3 {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: #78350f;
+      margin-bottom: 10px;
+    }
+
+    .admin-consequences-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .admin-conseq-item {
+      background: #ffffff;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .admin-conseq-item strong {
+      display: block;
+      color: #991b1b;
+      margin-bottom: 4px;
+    }
+
+    .protocol-sign-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 16px;
+      border-top: 2px solid #cbd5e1;
+      font-family: var(--font-serif);
+      font-size: 14px;
+    }
+
+    .protocol-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn-outline-dark {
+      background: var(--bg-slate);
+      color: #ffffff;
+      border: 1px solid var(--border-dark);
+      border-radius: 11px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-outline-dark:hover {
+      border-color: var(--gold-500);
+      color: #fde68a;
+    }
+
+    /* Уведомление Toast (замена alert) */
+    .toast-banner {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 60;
+      max-width: 390px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid var(--gold-500);
+      border-left: 5px solid var(--gold-500);
+      border-radius: 12px;
+      padding: 13px 16px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.65);
+      font-size: 13px;
+      line-height: 1.45;
+      transform: translateY(130%);
+      opacity: 0;
+      transition: all 0.28s ease;
+      pointer-events: none;
+    }
+
+    .toast-banner.visible {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .toast-title {
+      font-weight: 800;
+      color: #fde68a;
+      margin-bottom: 2px;
+    }
+
+    @keyframes slideDown {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(1.6) rotate(-8deg); opacity: 0; }
+      100% { transform: scale(1) rotate(-3deg); opacity: 1; }
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .hud-header, .codex-drawer, .sidebar, .no-print, .toast-banner {
+        display: none !important;
+      }
+      .main-layout {
+        display: block;
+        padding: 0;
+      }
+      .protocol-sheet {
+        box-shadow: none;
+        border: 1px solid #000;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ВЕРХНЯЯ ПАНЕЛЬ HUD -->
+  <header class="hud-header">
+    <div class="hud-inner">
+      <div class="brand-box">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3v18"></path>
+            <path d="M5 7h14"></path>
+            <path d="M5 7l-3 6h6l-3-6z"></path>
+            <path d="M19 7l-3 6h6l-3-6z"></path>
+            <path d="M8 21h8"></path>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-meta">Республика Казахстан • Закон «О статусе педагога» № 293-VI • ТК РК • Приказ МОН № 190</div>
+          <h1 class="brand-title">Совет по педагогической этике: Законное дисциплинарное производство в школе</h1>
+        </div>
+      </div>
+
+      <div class="hud-controls">
+        <div class="hud-stat-group">
+          <div class="hud-stat">
+            <span class="hud-stat-label">Рассмотрено дел</span>
+            <span class="hud-stat-value sky" id="hud-cases-count">0 / 4</span>
+          </div>
+          <div class="hud-divider"></div>
+          <div class="hud-stat">
+            <span class="hud-stat-label">Индекс объективности</span>
+            <span class="hud-stat-value" id="hud-objectivity">0%</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-codex" id="toggle-codex-btn">
+          <span>⚖️ Правовой кодекс Совета</span>
+        </button>
+
+        <button type="button" class="btn-protocol-top" id="open-protocol-top-btn">
+          <span>📜 Итоговый протокол</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ВЫДВИЖНОЙ ПРАВОВОЙ КОДЕКС СОВЕТА -->
+  <section class="codex-drawer">
+    <div class="codex-panel" id="codex-panel">
+      <div class="codex-top">
+        <h2>⚖️ Правовой кодекс Совета по педагогической этике Республики Казахстан</h2>
+        <button type="button" class="codex-tab" id="close-codex-btn">Закрыть ✕</button>
+      </div>
+      <div class="codex-tabs" id="codex-tabs"></div>
+      <div class="codex-body" id="codex-body"></div>
+    </div>
+  </section>
+
+  <!-- ОСНОВНОЙ КАБИНЕТ ПРЕДСЕДАТЕЛЯ СОВЕТА -->
+  <main class="main-layout">
+    <!-- ЛЕВАЯ ПАНЕЛЬ: РЕЕСТР ДЕЛ -->
+    <aside class="sidebar">
+      <div class="sidebar-card">
+        <div class="sidebar-heading">
+          <span>Производство Совета</span>
+          <span id="sidebar-counter">0 из 4</span>
+        </div>
+        <div class="case-list" id="case-list"></div>
+
+        <div class="sidebar-actions">
+          <button type="button" class="btn-final-protocol" id="sidebar-protocol-btn">
+            📜 Итоговый протокол Совета
+          </button>
+          <button type="button" class="btn-reset-all" id="reset-game-btn">
+            ↺ Начать расследование заново
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-note">
+        <strong>Памятка Председателю Совета:</strong>
+        Перед вынесением рекомендации изучите все <strong>3 карточки материалов</strong> в каждом деле и проверьте соблюдение сроков и прав педагога по <strong>ст. 15–16 Закона «О статусе педагога»</strong> и <strong>ст. 65–66 ТК РК</strong>.
+      </div>
+    </aside>
+
+    <!-- ПРАВАЯ КОЛОНКА: ДОСЬЕ ДЕЛА ИЛИ ИТОГОВЫЙ ПРОТОКОЛ -->
+    <section class="stage-column" id="main-stage"></section>
+  </main>
+
+  <!-- ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ TOAST -->
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite">
+    <div class="toast-title" id="toast-title"></div>
+    <div id="toast-message"></div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. НОРМАТИВНАЯ БАЗА «ПРАВОВОГО КОДЕКСА СОВЕТА»
+       ========================================================================== */
+    const CODEX_SECTIONS = [
+      {
+        id: "st15",
+        label: "Ст. 15 Закона «О статусе педагога»",
+        title: "Статья 15 Закона РК «О статусе педагога» от 27.12.2019 № 293-VI — Обязанности педагога",
+        html: `
+          <p><strong>Пункт 1 статьи 15:</strong> Педагог обязан:</p>
+          <ul>
+            <li><strong>пп. 3)</strong> соблюдать педагогическую этику;</li>
+            <li><strong>пп. 4)</strong> уважать честь и достоинство обучающихся, воспитанников и их родителей или иных законных представителей;</li>
+            <li><strong>пп. 5)</strong> воспитывать детей в духе уважения к закону, правам, свободам человека и гражданина, родителям, старшим, семейным, историческим и культурным ценностям.</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>Пункт 2 статьи 15 (Прямой запрет):</strong> <em>«Педагогу запрещается использовать образовательный процесс для политической агитации, проведения религиозной пропаганды или побуждения обучающихся к действиям, противоречащим Конституции Республики Казахстан и законодательству Республики Казахстан».</em></p>
+        `
+      },
+      {
+        id: "st16",
+        label: "Ст. 16 Закона «О статусе педагога»",
+        title: "Статья 16 Закона РК «О статусе педагога» — Совет по педагогической этике и конфиденциальность",
+        html: `
+          <ul>
+            <li><strong>Пункт 1:</strong> Вопросы соблюдения педагогами педагогической этики рассматриваются советом по педагогической этике (порядок определен Типовыми правилами, утв. приказом МОН РК от 11.05.2020 № 190).</li>
+            <li><strong>Пункт 2:</strong> Привлечение педагога к дисциплинарной ответственности за нарушение педагогической этики осуществляется <strong>с учетом рекомендации совета по педагогической этике</strong>.</li>
+            <li><strong>Пункт 3 (Гарантии педагога):</strong> Педагог, в отношении которого рассматривается вопрос, имеет право: 1) на письменное получение информации о сути рассматриваемого вопроса; 2) на ознакомление со всеми материалами; 3) на защиту своих прав и законных интересов лично или через представителя; 4) <strong>на получение решения в письменной форме</strong>.</li>
+            <li><strong>Пункт 4 (Право на конфиденциальность):</strong> <em>«Разбирательства и принятые на их основании решения могут быть преданы гласности <strong>только с согласия соответствующего педагога</strong>».</em></li>
+          </ul>
+        `
+      },
+      {
+        id: "tk65",
+        label: "Ст. 65 ТК РК (Порядок взыскания)",
+        title: "Статья 65 Трудового кодекса РК от 23.11.2015 № 414-V — Порядок применения дисциплинарных взысканий",
+        html: `
+          <ul>
+            <li><strong>Пункт 1:</strong> Дисциплинарное взыскание налагается работодателем путем издания акта работодателя (приказа).</li>
+            <li><strong>Пункт 2 (Обязательное требование объяснительной):</strong> <em>«До применения дисциплинарного взыскания работодатель обязан затребовать от работника письменное объяснение (на бумажном носителе или в форме электронного документа). Если по истечении <strong>двух рабочих дней</strong> письменное объяснение работником не представлено, то составляется соответствующий акт».</em></li>
+            <li><strong>Пункт 3:</strong> За каждый дисциплинарный проступок к работнику может быть применено только одно дисциплинарное взыскание.</li>
+            <li><strong>Пункт 4:</strong> Акт работодателя о наложении дисциплинарного взыскания объявляется работнику под роспись в течение трех рабочих дней со дня его издания.</li>
+          </ul>
+        `
+      },
+      {
+        id: "tk66",
+        label: "Ст. 66 ТК РК (Сроки наложения)",
+        title: "Статья 66 Трудового кодекса РК — Сроки наложения дисциплинарных взысканий",
+        html: `
+          <ul>
+            <li><strong>Пункт 1:</strong> Дисциплинарное взыскание на работника налагается непосредственно за обнаружением дисциплинарного проступка, но <strong>не позднее одного месяца со дня его обнаружения</strong> (за исключением случаев, предусмотренных статьей 65 ТК РК и другими законами РК).</li>
+            <li><strong>Пункт 2:</strong> Дисциплинарное взыскание не может быть применено <strong>позднее шести месяцев со дня совершения дисциплинарного проступка</strong>.</li>
+            <li><strong>Пункт 3:</strong> Течение срока наложения дисциплинарного взыскания приостанавливается на время отсутствия работника на работе в связи с временной нетрудоспособностью, освобождением от работы для выполнения государственных или общественных обязанностей, нахождением в отпуске, командировке.</li>
+          </ul>
+        `
+      },
+      {
+        id: "tk64_52",
+        label: "Ст. 64, 52 и 161 ТК РК",
+        title: "Виды взысканий (ст. 64 ТК РК), основания расторжения ТД (ст. 52 ТК РК) и последствия незаконного увольнения (ст. 161 ТК РК)",
+        html: `
+          <ul>
+            <li><strong>Статья 64 ТК РК (Виды взысканий):</strong> 1) замечание; 2) выговор; 3) строгий выговор; 4) расторжение трудового договора по инициативе работодателя по основаниям, предусмотренным подпунктами 8)–18) пункта 1 статьи 52 ТК РК.</li>
+            <li><strong>Подпункт 14 пункта 1 статьи 52 ТК РК:</strong> Расторжение трудового договора по инициативе работодателя допускается в случае совершения работником, выполняющим воспитательные функции, аморального проступка, несовместимого с продолжением данной работы (а также при грубом нарушении запретов ст. 15 Закона «О статусе педагога»).</li>
+            <li><strong>Статья 161 ТК РК (Восстановление на работе):</strong> Работнику, восстановленному на прежней работе в связи с незаконным увольнением, выплачивается средняя заработная плата за все время вынужденного прогула (но не более чем за шесть месяцев).</li>
+          </ul>
+        `
+      }
+    ];
+
+    /* ==========================================================================
+       2. ДАННЫЕ 4 КОНФЛИКТНЫХ ДЕЛ СОВЕТА ПО ПЕДАГОГИЧЕСКОЙ ЭТИКЕ
+       ========================================================================== */
+    const CASES_DATA = [
+      {
+        id: "case1",
+        code: "Дело № 01-ЭТ",
+        shortTitle: "Публичная критика родителей на уроке истории",
+        regDate: "Поступило: 10.11.2026 г. • Срок рассмотрения: до 20.11.2026 г.",
+        fabula: "Поступила письменная жалоба родителя ученика 8 «Б» класса на то, что учитель истории на уроке в присутствии всего класса резко раскритиковал родителей ученика за отсутствие контроля за успеваемостью и выполнением домашних заданий, чем унизил достоинство семьи и ребенка перед одноклассниками.",
+        evidences: [
+          {
+            id: "c1_e1",
+            num: "Документ № 1",
+            type: "Обращение законного представителя",
+            title: "Жалоба родителя от 10.11.2026 с аудиофрагментом с урока",
+            sub: "Зарегистрировано в журнале входящей корреспонденции № 84",
+            bodyHtml: `
+              <p><strong>Председателю Совета по педагогической этике КГУ «Школа-гимназия № 15»</strong><br>от законного представителя ученика 8 «Б» класса Касымовой Г.Н.</p>
+              <p>10 ноября 2026 года на 3-м уроке истории учитель истории Нурланов Б.К. при проверке домашнего задания в присутствии 26 учеников класса заявил в адрес моего сына: <span class="key-fact">«Твоим родителям абсолютно наплевать на твое будущее, они не способны элементарно проконтролировать выполнение параграфа»</span>.</p>
+              <p>Данное высказывание вызвало насмешки одноклассников и нанесло ребенку психологическую травму. <span class="key-fact">К жалобе прилагается аудиофрагмент записи с урока</span>, подтверждающий дословную формулировку педагога.</p>
+            `,
+            footer: "Приложение: аудиофайл lesson_08B_1011.mp3 (длительность 00:42), подпись заявителя."
+          },
+          {
+            id: "c1_e2",
+            num: "Документ № 2",
+            type: "Объяснительная по ст. 65 ТК РК",
+            title: "Письменное объяснение учителя истории от 12.11.2026",
+            sub: "Представлено в течение 2 рабочих дней по требованию администрации",
+            bodyHtml: `
+              <p><strong>Объяснительная записка</strong><br>от учителя истории Нурланова Б.К. (педагогический стаж — 9 лет)</p>
+              <p>По существу жалобы поясняю, что 10.11.2026 г. действительно допустил резкое и нетактичное высказывание в адрес родителей ученика 8 «Б» класса в присутствии всего класса. <span class="key-fact">Факт эмоционального срыва полностью признаю, раскаиваюсь и уже принес личные извинения семье и ученику.</span></p>
+              <p>Справка отдела кадров подтверждает: <span class="key-fact">письменное объяснение затребовано 11.11.2026 г. (ст. 65 ТК РК), ранее за 9 лет работы Нурланов Б.К. дисциплинарных взысканий не имел</span>.</p>
+            `,
+            footer: "Дата: 12.11.2026 г. • Виза инспектора по кадрам: сведений о прежних взысканиях нет."
+          },
+          {
+            id: "c1_e3",
+            num: "Документ № 3",
+            type: "Процессуальный лист Совета",
+            title: "Справка о соблюдении процессуальных гарантий (ст. 16 Закона)",
+            sub: "Проверка уведомления педагога и режима конфиденциальности",
+            bodyHtml: `
+              <p><strong>Справка секретаря Совета по педагогической этике</strong></p>
+              <p>1. Учитель истории Нурланов Б.К. <span class="key-fact">заблаговременно письменно уведомлен о дате, времени и повестке заседания Совета (п. 3 ст. 16 Закона РК «О статусе педагога»)</span>, со всеми материалами проверки ознакомлен под роспись 12.11.2026 г.</p>
+              <p>2. В заявлении от 12.11.2026 г. педагог указал, что <span class="key-fact">согласия на публичную огласку разбирательства и итогового решения третьим лицам не дает (п. 4 ст. 16 Закона)</span>.</p>
+            `,
+            footer: "Секретарь Совета по педагогической этике • Соответствует Приказу МОН РК № 190."
+          }
+        ],
+        steps: [
+          {
+            stepNum: 1,
+            title: "Шаг 1. Квалификация деяния по нормам права РК",
+            options: [
+              {
+                id: "c1_s1_opt1",
+                text: "пп. 3, 4 п. 1 ст. 15 Закона «О статусе педагога» (обязанность соблюдать педагогическую этику и уважать честь и достоинство обучающихся и их родителей)"
+              },
+              {
+                id: "c1_s1_opt2",
+                text: "Пункт 2 статьи 15 Закона «О статусе педагога» (запрет политической и религиозной агитации в образовательном процессе)"
+              },
+              {
+                id: "c1_s1_opt3",
+                text: "Нарушение норм Закона отсутствует, так как критика успеваемости входит в право учителя на академическую свободу"
+              }
+            ],
+            correctOptionId: "c1_s1_opt1"
+          },
+          {
+            stepNum: 2,
+            title: "Шаг 2. Процессуальная проверка и оценка смягчающих обстоятельств",
+            options: [
+              {
+                id: "c1_s2_opt1",
+                text: "Процедура нарушена, так как аудиозапись с урока не может рассматриваться Советом без санкции суда"
+              },
+              {
+                id: "c1_s2_opt2",
+                text: "Процедура ст. 65 ТК РК (письменное объяснение) и ст. 16 Закона соблюдена; проступок совершен впервые"
+              },
+              {
+                id: "c1_s2_opt3",
+                text: "Срок привлечения к ответственности по ст. 66 ТК РК истек, так как с момента урока прошло более 2 рабочих дней"
+              }
+            ],
+            correctOptionId: "c1_s2_opt2"
+          },
+          {
+            stepNum: 3,
+            title: "Шаг 3. Мотивированная рекомендация директору школы",
+            options: [
+              {
+                id: "c1_s3_opt1",
+                text: "Рекомендовать директору расторгнуть трудовой договор с учителем по пп. 14 п. 1 ст. 52 ТК РК за аморальный проступок"
+              },
+              {
+                id: "c1_s3_opt2",
+                text: "Признать нарушение педагогической этики и рекомендовать директору применить соразмерное взыскание — замечание (ст. 64 ТК РК) с сохранением конфиденциальности"
+              },
+              {
+                id: "c1_s3_opt3",
+                text: "Вынести строгий выговор и опубликовать решение на стенде школы в назидание коллективу без согласия педагога"
+              }
+            ],
+            correctOptionId: "c1_s3_opt2"
+          }
+        ],
+        legalAnalysis: {
+          quote: "«Педагог обязан: ... 3) соблюдать педагогическую этику; 4) уважать честь и достоинство обучающихся, воспитанников и их родителей или иных законных представителей» (пп. 3, 4 п. 1 ст. 15 Закона РК «О статусе педагога»). «Разбирательства и принятые на их основании решения могут быть преданы гласности только с согласия соответствующего педагога» (п. 4 ст. 16 Закона).",
+          explanation: "Публичное осуждение родителей перед классом нарушает педагогическую этику и достоинство семьи. Однако при выборе меры взыскания учитываются тяжесть проступка, обстоятельства его совершения и предшествующее поведение работника. Поскольку проступок совершен впервые, педагог признал вину и извинился, соразмерным взысканием по ст. 64 ТК РК является «замечание» при строгом соблюдении конфиденциальности.",
+          adminConsequences: "Если директор школы проигнорирует принцип соразмерности и уволит педагога за однократный эмоциональный срыв без учета смягчающих обстоятельств, суд признает увольнение незаконным и восстановит работника с выплатой среднего заработка за время вынужденного прогула (ст. 161 ТК РК). Разглашение итогов заседания без согласия учителя повлечет ответственность по ст. 16 Закона."
+        }
+      },
+      {
+        id: "case2",
+        code: "Дело № 02-РЛ",
+        shortTitle: "Религиозная агитация на уроке физики",
+        regDate: "Поступило: 11.11.2026 г. • Срок рассмотрения: до 21.11.2026 г.",
+        fabula: "Поступило служебное обращение заместителя директора по воспитательной работе: учитель физики систематически использует время учебных занятий для пропаганды деятельности религиозного объединения и раздачи учащимся 10 класса религиозных брошюр, призывая вступить в общину.",
+        evidences: [
+          {
+            id: "c2_e1",
+            num: "Документ № 1",
+            type: "Акт внутришкольного контроля",
+            title: "Докладная записка завуча по ВР и акт посещения урока от 11.11.2026",
+            sub: "С приложением изъятых печатных религиозных брошюр",
+            bodyHtml: `
+              <p><strong>Директору и в Совет по педагогической этике школы</strong><br>Докладная записка зам. директора по воспитательной работе Садыковой А.М.</p>
+              <p>11 ноября 2026 года при плановом посещении урока физики в 10 «А» классе установлено, что учитель физики К. вместо изучения темы по программе в течение 20 минут <span class="key-fact">проводил агитацию за религиозное объединение, раздал ученикам печатные брошюры и призывал прийти на собрание общины</span>.</p>
+              <p>Факт зафиксирован комиссионным актом от 11.11.2026 г. <span class="key-fact">К акту приобщены 14 экземпляров религиозных брошюр</span>, переданных учащимися.</p>
+            `,
+            footer: "Приложение: Акт посещения урока № 19 от 11.11.2026 г., вещественные доказательства (брошюры)."
+          },
+          {
+            id: "c2_e2",
+            num: "Документ № 2",
+            type: "Объяснительная по ст. 65 ТК РК",
+            title: "Письменное объяснение учителя физики от 13.11.2026",
+            sub: "Позиция педагога по факту религиозной пропаганды на уроке",
+            bodyHtml: `
+              <p><strong>Объяснительная записка</strong><br>от учителя физики К.</p>
+              <p>Не отрицаю, что 11.11.2026 г. и на предыдущих уроках в 10 «А» классе действительно беседовал со старшеклассниками о вере и раздавал им духовные брошюры. <span class="key-fact">Прекращать данные беседы отказываюсь, поскольку считаю, что каждый гражданин имеет право на свободу вероисповедания и распространение своих убеждений.</span></p>
+            `,
+            footer: "Дата: 13.11.2026 г. • Подпись педагога."
+          },
+          {
+            id: "c2_e3",
+            num: "Документ № 3",
+            type: "Справка о сроках и правах",
+            title: "Справка о сроках давности (ст. 66 ТК РК) и ознакомлении (ст. 16 Закона)",
+            sub: "Контроль соблюдения месячного срока наложения взыскания",
+            bodyHtml: `
+              <p><strong>Справка кадровой службы и секретаря Совета</strong></p>
+              <p>1. Проступок выявлен 11.11.2026 г. На дату заседания Совета <span class="key-fact">прошло 4 календарных дня — установленный п. 1 ст. 66 ТК РК 1-месячный срок со дня обнаружения проступка соблюден</span>.</p>
+              <p>2. Учитель физики К. 13.11.2026 г. <span class="key-fact">ознакомлен под роспись со всеми материалами проверки, актом и повесткой заседания Совета (п. 3 ст. 16 Закона «О статусе педагога»)</span>.</p>
+            `,
+            footer: "Проверено: специалист по кадрам, секретарь Совета по этике."
+          }
+        ],
+        steps: [
+          {
+            stepNum: 1,
+            title: "Шаг 1. Правовая квалификация действий учителя физики",
+            options: [
+              {
+                id: "c2_s1_opt1",
+                text: "Прямой запрет п. 2 ст. 15 Закона «О статусе педагога» (запрет использования образовательного процесса для религиозной агитации и принуждения к религиозным убеждениям)"
+              },
+              {
+                id: "c2_s1_opt2",
+                text: "Нарушение пп. 1 п. 1 ст. 15 Закона (несоблюдение правил внутреннего трудового распорядка в части опоздания на урок)"
+              },
+              {
+                id: "c2_s1_opt3",
+                text: "Действия правомерны, так как свобода слова позволяет учителю проводить любые беседы на вариативной части урока"
+              }
+            ],
+            correctOptionId: "c2_s1_opt1"
+          },
+          {
+            stepNum: 2,
+            title: "Шаг 2. Оценка доказательственной базы и сроков ст. 66 ТК РК",
+            options: [
+              {
+                id: "c2_s2_opt1",
+                text: "Доказательств недостаточно, поскольку отсутствуют письменные заявления всех родителей 10 класса"
+              },
+              {
+                id: "c2_s2_opt2",
+                text: "Вина подтверждена актом, брошюрами и объяснением; сроки ст. 66 ТК РК (не позднее 1 месяца) соблюдены"
+              },
+              {
+                id: "c2_s2_opt3",
+                text: "Срок наложения взыскания по ст. 66 ТК РК составляет 3 рабочих дня, поэтому производство подлежит прекращению"
+              }
+            ],
+            correctOptionId: "c2_s2_opt2"
+          },
+          {
+            stepNum: 3,
+            title: "Шаг 3. Мотивированная рекомендация директору школы",
+            options: [
+              {
+                id: "c2_s3_opt1",
+                text: "Ограничиться устным предупреждением без занесения в личное дело и оставить учителя работать в 10 классе"
+              },
+              {
+                id: "c2_s3_opt2",
+                text: "Признать грубое нарушение п. 2 ст. 15 Закона и рекомендовать директору рассмотреть расторжение трудового договора по пп. 14 п. 1 ст. 52 ТК РК с соблюдением ст. 65 ТК РК"
+              },
+              {
+                id: "c2_s3_opt3",
+                text: "Перевести учителя физики на должность педагога-организатора воспитательной работы"
+              }
+            ],
+            correctOptionId: "c2_s3_opt2"
+          }
+        ],
+        legalAnalysis: {
+          quote: "«Педагогу запрещается использовать образовательный процесс для политической агитации, проведения религиозной пропаганды или побуждения обучающихся к действиям, противоречащим Конституции Республики Казахстан и законодательству Республики Казахстан» (п. 2 ст. 15 Закона РК «О статусе педагога»).",
+          explanation: "Система образования в Республике Казахстан носит светский характер. Систематическая религиозная агитация на уроке, раздача брошюр несовершеннолетним и отказ прекратить противоправные действия являются грубым нарушением п. 2 ст. 15 Закона «О статусе педагога» и проступком, несовместимым с выполнением воспитательных функций (пп. 14 п. 1 ст. 52 ТК РК).",
+          adminConsequences: "Непринятие директором школы мер по пресечению религиозной пропаганды среди несовершеннолетних влечет административную ответственность по КоАП РК за нарушение законодательства о религиозной деятельности и образовании, а также персональную дисциплинарную ответственность руководителя школы перед Управлением образования и ДОКСО."
+        }
+      },
+      {
+        id: "case3",
+        code: "Дело № 03-КФ",
+        shortTitle: "Требование родительского комитета о публикации итогов в школьном чате",
+        regDate: "Поступило: 12.11.2026 г. • Режим: защита конфиденциальности",
+        fabula: "Председатель общешкольного родительского комитета направил официальное требование опубликовать в общем родительском чате WhatsApp (более 450 участников) протокол заседания Совета по этике и решение о вынесении замечания молодому учителю начальных классов, несмотря на категорический отказ самого педагога от разглашения.",
+        evidences: [
+          {
+            id: "c3_e1",
+            num: "Документ № 1",
+            type: "Требование родительского комитета",
+            title: "Коллективное обращение с требованием публикации в чате WhatsApp",
+            sub: "От председателя общешкольного родительского комитета",
+            bodyHtml: `
+              <p><strong>Директору школы и Председателю Совета по педагогической этике</strong><br>от председателя общешкольного родительского комитета</p>
+              <p>Нам стало известно, что Совет по этике вынес замечание молодому учителю начальных классов Абишевой Д.Т. <span class="key-fact">Требуем в целях «профилактики и общественного контроля» разместить скан-копию протокола и решения Совета в общем школьном чате WhatsApp (468 участников).</span></p>
+              <p>Считаем, что родители имеют право на публичное порицание педагога в мессенджере.</p>
+            `,
+            footer: "Вх. № 91 от 12.11.2026 г."
+          },
+          {
+            id: "c3_e2",
+            num: "Документ № 2",
+            type: "Заявление педагога (ст. 16 Закона)",
+            title: "Письменное заявление молодого педагога о запрете на разглашение",
+            sub: "Реализация права на конфиденциальность разбирательства",
+            bodyHtml: `
+              <p><strong>Председателю Совета по педагогической этике</strong><br>от учителя начальных классов Абишевой Д.Т. (стаж — 1 год)</p>
+              <p>На основании пункта 4 статьи 16 Закона РК «О статусе педагога» официально заявляю, что <span class="key-fact">категорически возражаю против предания гласности материалов дисциплинарного разбирательства и принятого в отношении меня решения</span>, а также запрещаю их публикацию в мессенджерах, социальных сетях и передачу третьим лицам.</p>
+            `,
+            footer: "Дата: 12.11.2026 г. • Зарегистрировано в деле Совета."
+          },
+          {
+            id: "c3_e3",
+            num: "Документ № 3",
+            type: "Нормативная выписка",
+            title: "Выписка из регламента Совета по педагогической этике (Приказ МОН № 190)",
+            sub: "Порядок выдачи копии решения и круг получателей документа",
+            bodyHtml: `
+              <p><strong>Выписка из Типовых правил организации работы совета по педагогической этике (утв. приказом МОН РК от 11.05.2020 № 190)</strong></p>
+              <p>1. Рекомендация Совета оформляется протоколом и направляется руководителю организации образования для принятия решения.</p>
+              <p>2. <span class="key-fact">Копия решения выдается в письменной форме исключительно самому педагогу (пп. 4 п. 3 ст. 16 Закона)</span>. Публикация в чатах и СМИ без письменного согласия педагога не допускается.</p>
+            `,
+            footer: "Сверено с текстом Закона РК «О статусе педагога» от 27.12.2019 № 293-VI."
+          }
+        ],
+        steps: [
+          {
+            stepNum: 1,
+            title: "Шаг 1. Выбор применимой нормы Закона РК «О статусе педагога»",
+            options: [
+              {
+                id: "c3_s1_opt1",
+                text: "Пункт 4 статьи 16 Закона «О статусе педагога» (разбирательства и решения могут быть преданы гласности только с согласия педагога)"
+              },
+              {
+                id: "c3_s1_opt2",
+                text: "Статья 66 Трудового кодекса РК (сроки наложения дисциплинарного взыскания)"
+              },
+              {
+                id: "c3_s1_opt3",
+                text: "Принцип гласности общественных объединений обязывает школу публиковать все приказы в родительских чатах"
+              }
+            ],
+            correctOptionId: "c3_s1_opt1"
+          },
+          {
+            stepNum: 2,
+            title: "Шаг 2. Проверка соблюдения права педагога на конфиденциальность",
+            options: [
+              {
+                id: "c3_s2_opt1",
+                text: "Для молодых специалистов со стажем менее 2 лет согласие на публикацию решения Совета не требуется"
+              },
+              {
+                id: "c3_s2_opt2",
+                text: "Согласие педагога отсутствует — публикация в школьном чате является прямым нарушением закона"
+              },
+              {
+                id: "c3_s2_opt3",
+                text: "Достаточно опубликовать протокол в чате, замазав только фамилию директора школы"
+              }
+            ],
+            correctOptionId: "c3_s2_opt2"
+          },
+          {
+            stepNum: 3,
+            title: "Шаг 3. Мотивированная рекомендация директору школы",
+            options: [
+              {
+                id: "c3_s3_opt1",
+                text: "Опубликовать выписку из решения в родительском чате сроком на 24 часа для снятия напряжения"
+              },
+              {
+                id: "c3_s3_opt2",
+                text: "Отказать родительскому комитету в публикации в чате; выдать письменное решение исключительно педагогу и директору (пп. 4 п. 3 ст. 16 Закона)"
+              },
+              {
+                id: "c3_s3_opt3",
+                text: "Переслать протокол заседания только председателю родительского комитета для устного зачитывания на собрании"
+              }
+            ],
+            correctOptionId: "c3_s3_opt2"
+          }
+        ],
+        legalAnalysis: {
+          quote: "«Разбирательства и принятые на их основании решения могут быть преданы гласности только с согласия соответствующего педагога» (п. 4 ст. 16 Закона РК «О статусе педагога»). «Педагог имеет право на получение решения в письменной форме» (пп. 4 п. 3 ст. 16 Закона).",
+          explanation: "Закон прямо защищает честь, достоинство и деловую репутацию педагога от «публичной травли» в мессенджерах и социальных сетях. Без письменного согласия самого учителя ни администрация школы, ни Совет по этике не вправе передавать протокол или скан приказа в родительские чаты.",
+          adminConsequences: "В случае передачи протокола или приказа в чат WhatsApp без согласия педагога администрация школы нарушает п. 4 ст. 16 Закона «О статусе педагога» и законодательство о персональных данных, что влечет предписание ДОКСО, штраф по ст. 409 КоАП РК и иск педагога о защите чести, достоинства и компенсации морального вреда."
+        }
+      },
+      {
+        id: "case4",
+        code: "Дело № 04-ПР",
+        shortTitle: "Незаконный приказ директора об увольнении до заседания Совета и без объяснительной",
+        regDate: "Поступило: 13.11.2026 г. • Срочное рассмотрение",
+        fabula: "Директор школы издал приказ № 142-л/с об увольнении учителя математики за нарушение педагогической этики, не затребовав у педагога письменного объяснения и не дожидаясь рассмотрения дела Советом по педагогической этике, после чего направил приказ в Совет «для утверждения задним числом».",
+        evidences: [
+          {
+            id: "c4_e1",
+            num: "Документ № 1",
+            type: "Оспариваемый акт работодателя",
+            title: "Копия приказа директора № 142-л/с от 12.11.2026 об увольнении",
+            sub: "Направлен директором в Совет «для утверждения задним числом»",
+            bodyHtml: `
+              <p><strong>ПРИКАЗ № 142-л/с от 12 ноября 2026 года</strong><br>«О прекращении трудового договора»</p>
+              <p>1. Расторгнуть трудовой договор с учителем математики Исаевым М.Р. с 12.11.2026 г. по пп. 14 п. 1 ст. 52 ТК РК за нарушение педагогической этики.</p>
+              <p><em>Проверка реквизитов приказа:</em> <span class="key-fact">в основании приказа отсутствуют ссылки на письменное объяснение работника и на рекомендацию (протокол) Совета по педагогической этике</span>. Приказ подписан до созыва заседания Совета.</p>
+            `,
+            footer: "Подпись: Директор школы • Передано в Совет 13.11.2026 г."
+          },
+          {
+            id: "c4_e2",
+            num: "Документ № 2",
+            type: "Жалоба педагога",
+            title: "Жалоба учителя математики в профком и Совет по педагогической этике",
+            sub: "Заявление о грубом нарушении ст. 65 ТК РК и ст. 16 Закона",
+            bodyHtml: `
+              <p><strong>В Совет по педагогической этике и профсоюзный комитет школы</strong><br>от учителя математики Исаева М.Р.</p>
+              <p>12 ноября 2026 года в 17:30 мне вручили готовый приказ № 142-л/с о моем увольнении. <span class="key-fact">Письменное требование о даче объяснений мне не вручалось, положенные 2 рабочих дня (п. 2 ст. 65 ТК РК) не предоставлялись.</span></p>
+              <p>О сути обвинений меня не информировали, <span class="key-fact">на заседание Совета по педагогической этике не приглашали, чем лишили права на защиту (п. 3 ст. 16 Закона)</span>.</p>
+            `,
+            footer: "Дата: 13.11.2026 г. • Приложена копия врученного приказа № 142-л/с."
+          },
+          {
+            id: "c4_e3",
+            num: "Документ № 3",
+            type: "Акт кадровой службы",
+            title: "Акт кадровой службы об отсутствии документов предварительной проверки",
+            sub: "Проверка соблюдения ст. 65 ТК РК и Приказа МОН РК № 190",
+            bodyHtml: `
+              <p><strong>Акт проверки кадрового делопроизводства</strong></p>
+              <p>При проверке личного дела Исаева М.Р. установлено, что <span class="key-fact">в деле отсутствуют: 1) уведомление о затребовании письменного объяснения; 2) объяснительная записка или акт об отказе в даче объяснений (ст. 65 ТК РК); 3) протокол заседания Совета по педагогической этике (п. 2 ст. 16 Закона)</span>.</p>
+            `,
+            footer: "Составлено: инспектор по кадрам совместно с председателем профкома."
+          }
+        ],
+        steps: [
+          {
+            stepNum: 1,
+            title: "Шаг 1. Квалификация процессуальных нарушений со стороны директора",
+            options: [
+              {
+                id: "c4_s1_opt1",
+                text: "Нарушение п. 2 ст. 16 Закона «О статусе педагога» (приказ издан без рекомендации Совета) и п. 2 ст. 65 ТК РК (не затребовано письменное объяснение)"
+              },
+              {
+                id: "c4_s1_opt2",
+                text: "Нарушение только п. 1 ст. 66 ТК РК (несоблюдение 6-месячного срока давности)"
+              },
+              {
+                id: "c4_s1_opt3",
+                text: "Директор вправе единолично уволить педагога, а Совет обязан автоматически утвердить приказ задним числом"
+              }
+            ],
+            correctOptionId: "c4_s1_opt1"
+          },
+          {
+            stepNum: 2,
+            title: "Шаг 2. Оценка юридической силы приказа № 142-л/с",
+            options: [
+              {
+                id: "c4_s2_opt1",
+                text: "Приказ сохраняет законную силу до момента рассмотрения дела в суде"
+              },
+              {
+                id: "c4_s2_opt2",
+                text: "Приказ директора юридически ничтожен из-за грубого нарушения процедуры дисциплинарного производства"
+              },
+              {
+                id: "c4_s2_opt3",
+                text: "Недостаток объяснительной устраняется путем ее получения после увольнения работника"
+              }
+            ],
+            correctOptionId: "c4_s2_opt2"
+          },
+          {
+            stepNum: 3,
+            title: "Шаг 3. Мотивированная рекомендация директору школы",
+            options: [
+              {
+                id: "c4_s3_opt1",
+                text: "Утвердить приказ № 142-л/с протоколом Совета от текущей даты для придания ему законного вида"
+              },
+              {
+                id: "c4_s3_opt2",
+                text: "Немедленно отменить незаконный приказ об увольнении, восстановить педагога, запросить объяснение по ст. 65 ТК РК и провести законное заседание Совета"
+              },
+              {
+                id: "c4_s3_opt3",
+                text: "Изменить в приказе формулировку «увольнение» на «выговор» без отмены самого приказа и без опроса учителя"
+              }
+            ],
+            correctOptionId: "c4_s3_opt2"
+          }
+        ],
+        legalAnalysis: {
+          quote: "«Привлечение педагога к дисциплинарной ответственности за нарушение педагогической этики осуществляется с учетом рекомендации совета по педагогической этике» (п. 2 ст. 16 Закона РК «О статусе педагога»). «До применения дисциплинарного взыскания работодатель обязан затребовать от работника письменное объяснение» (п. 2 ст. 65 ТК РК).",
+          explanation: "Совет по педагогической этике — не формальный орган для «штампования приказов задним числом». Приказ об увольнении, изданный без затребования письменного объяснения (2 рабочих дня по ст. 65 ТК РК) и без предварительного рассмотрения вопроса Советом (п. 2 ст. 16 Закона), является грубо незаконным и подлежит немедленной отмене.",
+          adminConsequences: "Если директор не отменит приказ № 142-л/с самостоятельно, суд безусловно восстановит учителя на работе и взыщет со школы средний заработок за время вынужденного прогула (ст. 161 ТК РК) и моральный вред. Кроме того, на директора налагается административный штраф по ст. 409 КоАП РК (нарушение прав педагога) и дисциплинарное взыскание от Управления образования."
+        }
+      }
+    ];
+
+    /* ==========================================================================
+       3. СОСТОЯНИЕ ИГРЫ-РАССЛЕДОВАНИЯ
+       ========================================================================== */
+    const state = {
+      currentView: "case", // "case" | "protocol"
+      activeCaseId: "case1",
+      activeCodexTab: "st15",
+      codexOpen: false,
+      highlightFacts: true,
+      chairpersonName: "Сулейменов Ерлан Кайратович",
+      schoolName: "КГУ «Общеобразовательная школа № 15»",
+      cases: {}
+    };
+
+    function initCasesState() {
+      CASES_DATA.forEach(c => {
+        state.cases[c.id] = {
+          activeEvidenceId: c.evidences[0].id,
+          studiedEvidenceIds: new Set([c.evidences[0].id]), // первая открытая карточка сразу помечается изученной
+          answers: {}, // { stepNum: optionId }
+          submitted: false,
+          points: 0 // 0..25 на дело (4 балла за изучение всех 3 документов + по 7 баллов за каждый из 3 шагов)
+        };
+      });
+    }
+
+    initCasesState();
+
+    /* ==========================================================================
+       4. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (TOAST, ПОДСЧЕТ ОБЪЕКТИВНОСТИ, КОПИРОВАНИЕ)
+       ========================================================================== */
+    let toastTimer = null;
+
+    function showToast(title, message) {
+      const banner = document.getElementById("toast-banner");
+      document.getElementById("toast-title").textContent = title;
+      document.getElementById("toast-message").textContent = message;
+      banner.classList.add("visible");
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.remove("visible");
+      }, 4200);
+    }
+
+    function calculateMetrics() {
+      let completedCases = 0;
+      let totalPoints = 0; // максимум 100 баллов (4 дела × 25 баллов)
+
+      CASES_DATA.forEach(c => {
+        const st = state.cases[c.id];
+        if (st.submitted) {
+          completedCases += 1;
+          totalPoints += st.points;
+        } else {
+          // Промежуточный вклад за изучение доказательств (1 балл за каждый изученный документ, до 3)
+          totalPoints += Math.min(3, st.studiedEvidenceIds.size);
+        }
+      });
+
+      const objectivityPct = Math.min(100, Math.round(totalPoints));
+      return { completedCases, objectivityPct, totalPoints };
+    }
+
+    function updateHud() {
+      const { completedCases, objectivityPct } = calculateMetrics();
+      document.getElementById("hud-cases-count").textContent = `${completedCases} / ${CASES_DATA.length}`;
+      document.getElementById("hud-objectivity").textContent = `${objectivityPct}%`;
+      document.getElementById("sidebar-counter").textContent = `${completedCases} из ${CASES_DATA.length}`;
+    }
+
+    /* ==========================================================================
+       5. РЕНДЕРИНГ ПРАВОВОГО КОДЕКСА И БОКОВОЙ ПАНЕЛИ
+       ========================================================================== */
+    function renderCodex() {
+      const tabsEl = document.getElementById("codex-tabs");
+      const bodyEl = document.getElementById("codex-body");
+
+      tabsEl.innerHTML = CODEX_SECTIONS.map(sec => `
+        <button type="button" class="codex-tab ${sec.id === state.activeCodexTab ? "active" : ""}" data-codex="${sec.id}">
+          ${sec.label}
+        </button>
+      `).join("");
+
+      const activeSec = CODEX_SECTIONS.find(s => s.id === state.activeCodexTab) || CODEX_SECTIONS[0];
+      bodyEl.innerHTML = `
+        <h3>${activeSec.title}</h3>
+        ${activeSec.html}
+      `;
+
+      tabsEl.querySelectorAll(".codex-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeCodexTab = btn.dataset.codex;
+          renderCodex();
+        });
+      });
+    }
+
+    function renderSidebar() {
+      const listEl = document.getElementById("case-list");
+      listEl.innerHTML = CASES_DATA.map(c => {
+        const st = state.cases[c.id];
+        const isActive = state.currentView === "case" && state.activeCaseId === c.id;
+
+        let pillHtml = `<span class="case-pill pill-wait">Ожидает</span>`;
+        if (st.submitted) {
+          pillHtml = `<span class="case-pill pill-done">✓ ${st.points}/25 б.</span>`;
+        } else if (st.studiedEvidenceIds.size > 0) {
+          pillHtml = `<span class="case-pill pill-progress">Док: ${st.studiedEvidenceIds.size}/3</span>`;
+        }
+
+        return `
+          <button type="button" class="case-item-btn ${isActive ? "active" : ""}" data-case="${c.id}">
+            <div class="case-item-top">
+              <span class="case-code">${c.code}</span>
+              ${pillHtml}
+            </div>
+            <div class="case-item-title">${c.shortTitle}</div>
+          </button>
+        `;
+      }).join("");
+
+      listEl.querySelectorAll(".case-item-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.currentView = "case";
+          state.activeCaseId = btn.dataset.case;
+          renderApp();
+        });
+      });
+    }
+
+    /* ==========================================================================
+       6. РЕНДЕРИНГ АКТИВНОГО ДЕЛА (ДОСЬЕ + 3 ДОКУМЕНТА + 3 ШАГА РЕШЕНИЯ)
+       ========================================================================== */
+    function renderCaseView() {
+      const stage = document.getElementById("main-stage");
+      const caseObj = CASES_DATA.find(c => c.id === state.activeCaseId) || CASES_DATA[0];
+      const st = state.cases[caseObj.id];
+
+      const activeEvidence = caseObj.evidences.find(e => e.id === st.activeEvidenceId) || caseObj.evidences[0];
+      const studiedCount = st.studiedEvidenceIds.size;
+
+      const stampHtml = st.submitted
+        ? `<div class="council-stamp">Заключение вынесено • Протокол Совета (${st.points}/25 б.)</div>`
+        : `<div class="dossier-badge-box">
+             <div><strong>Статус дела:</strong> В производстве Совета</div>
+             <div>Изучено материалов: <strong>${studiedCount} из 3</strong></div>
+           </div>`;
+
+      const evidenceCardsHtml = caseObj.evidences.map(ev => {
+        const isSelected = ev.id === activeEvidence.id;
+        const isStudied = st.studiedEvidenceIds.has(ev.id);
+        return `
+          <button type="button" class="evidence-card ${isSelected ? "selected" : ""}" data-ev="${ev.id}">
+            <div class="evidence-card-top">
+              <span class="ev-num">${ev.num}</span>
+              <span class="ev-status ${isStudied ? "studied" : "unread"}">
+                ${isStudied ? "Изучено ✓" : "Открыть"}
+              </span>
+            </div>
+            <div class="ev-title">${ev.title}</div>
+            <div class="ev-sub">${ev.sub}</div>
+          </button>
+        `;
+      }).join("");
+
+      const stepsHtml = caseObj.steps.map(step => {
+        const chosenId = st.answers[step.stepNum] || null;
+        const optionsHtml = step.options.map(opt => {
+          const isSelected = chosenId === opt.id;
+          let revealClass = "";
+          if (st.submitted) {
+            if (opt.id === step.correctOptionId) revealClass = "reveal-correct";
+            else if (isSelected && opt.id !== step.correctOptionId) revealClass = "reveal-wrong";
+          }
+
+          return `
+            <button type="button"
+              class="option-card ${isSelected ? "selected" : ""} ${revealClass}"
+              data-step="${step.stepNum}"
+              data-opt="${opt.id}"
+              ${st.submitted ? "disabled" : ""}>
+              <span class="option-radio" aria-hidden="true"></span>
+              <span>${opt.text}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="step-wrapper">
+            <div class="step-heading">
+              <span class="step-badge">Этап ${step.stepNum}/3</span>
+              <span>${step.title}</span>
+            </div>
+            <div class="options-stack">
+              ${optionsHtml}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // Блок юридического анализа после вынесения заключения
+      let analysisHtml = "";
+      if (st.submitted) {
+        const scoreClass = st.points >= 21 ? "score-high" : (st.points >= 14 ? "score-mid" : "score-low");
+        const currentIdx = CASES_DATA.findIndex(c => c.id === caseObj.id);
+        const nextCase = currentIdx < CASES_DATA.length - 1 ? CASES_DATA[currentIdx + 1] : null;
+
+        const nextBtnHtml = nextCase
+          ? `<button type="button" class="btn-verdict" id="next-case-btn">Перейти к следующему делу (${nextCase.code}) →</button>`
+          : `<button type="button" class="btn-verdict" id="go-protocol-btn">Сформировать Итоговый протокол Совета 📜</button>`;
+
+        analysisHtml = `
+          <div class="analysis-panel ${scoreClass}">
+            <div class="analysis-top">
+              <div class="analysis-title">⚖️ Мотивированное юридическое заключение по ${caseObj.code}</div>
+              <div class="analysis-points">Объективность по делу: ${st.points} из 25 баллов</div>
+            </div>
+
+            <div class="law-quote-block">
+              <strong>Нормативное обоснование:</strong><br>
+              ${caseObj.legalAnalysis.quote}
+            </div>
+
+            <p style="font-size:14px; color:#f1f5f9; line-height:1.6;">
+              <strong>Разбор Совета:</strong> ${caseObj.legalAnalysis.explanation}
+            </p>
+
+            <div class="consequences-box">
+              <div class="consequences-title">⚠️ Правовые последствия для администрации школы при нарушении процедуры</div>
+              <div class="consequences-text">${caseObj.legalAnalysis.adminConsequences}</div>
+            </div>
+
+            <div class="next-case-row">
+              ${nextBtnHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      stage.innerHTML = `
+        <!-- ПЕРГАМЕНТНОЕ ДОСЬЕ ДЕЛА -->
+        <article class="dossier-sheet">
+          <div class="dossier-header">
+            <div>
+              <div class="dossier-kicker">${caseObj.code} • ${caseObj.regDate}</div>
+              <h2 class="dossier-title">«${caseObj.shortTitle}»</h2>
+            </div>
+            ${stampHtml}
+          </div>
+
+          <div class="fabula-box">
+            <span class="fabula-label">Фабула конфликтного материала:</span>
+            ${caseObj.fabula}
+          </div>
+
+          <div class="evidence-section-header">
+            <div class="evidence-section-title">Материалы и доказательства по делу (изучите все 3 карточки):</div>
+            <div class="evidence-actions-bar">
+              <button type="button" class="btn-highlight-facts ${state.highlightFacts ? "active" : ""}" id="toggle-highlight-btn">
+                ${state.highlightFacts ? "🖍️ Подсветка фактов: ВКЛ" : "🖍️ Подсветка фактов: ВЫКЛ"}
+              </button>
+            </div>
+          </div>
+
+          <div class="evidence-cards-grid">
+            ${evidenceCardsHtml}
+          </div>
+
+          <div class="evidence-viewer ${state.highlightFacts ? "highlight-enabled" : ""}">
+            <div class="viewer-header">
+              <div>
+                <span class="viewer-doc-type">${activeEvidence.num} • ${activeEvidence.type}</span>
+                <h3 class="viewer-doc-title">${activeEvidence.title}</h3>
+              </div>
+              <span style="font-size:12px; font-weight:700; color:#065f46; background:#d1fae5; padding:4px 10px; border-radius:8px;">
+                ✓ Отмечено как изученное
+              </span>
+            </div>
+            <div class="viewer-body">
+              ${activeEvidence.bodyHtml}
+            </div>
+            <div class="viewer-footer">
+              <span>${activeEvidence.footer}</span>
+              <span>Изучено документов в деле: <strong>${studiedCount}/3</strong></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3-ШАГОВАЯ ПАНЕЛЬ ПРИНЯТИЯ РЕШЕНИЯ СОВЕТА -->
+        <section class="decision-card">
+          <div class="decision-header">
+            <div class="decision-kicker">Процессуальное голосование и вынесение рекомендации</div>
+            <h3 class="decision-title">Принятие мотивированного решения Совета по педагогической этике</h3>
+          </div>
+
+          ${stepsHtml}
+
+          ${!st.submitted ? `
+            <div class="submit-bar">
+              <span class="submit-hint">
+                Изучите все 3 документа дела (+4 б.) и выберите ответы на всех 3 этапах (+21 б.).
+              </span>
+              <button type="button" class="btn-verdict" id="submit-case-btn">
+                Вынести мотивированное заключение Совета
+              </button>
+            </div>
+          ` : ""}
+
+          ${analysisHtml}
+        </section>
+      `;
+
+      // Обработчики карточек доказательств
+      stage.querySelectorAll(".evidence-card").forEach(card => {
+        card.addEventListener("click", () => {
+          const evId = card.dataset.ev;
+          st.activeEvidenceId = evId;
+          st.studiedEvidenceIds.add(evId);
+          updateHud();
+          renderSidebar();
+          renderCaseView();
+        });
+      });
+
+      // Переключатель подсветки ключевых фактов
+      const hlBtn = document.getElementById("toggle-highlight-btn");
+      if (hlBtn) {
+        hlBtn.addEventListener("click", () => {
+          state.highlightFacts = !state.highlightFacts;
+          renderCaseView();
+        });
+      }
+
+      // Обработчики выбора вариантов в 3 шагах
+      if (!st.submitted) {
+        stage.querySelectorAll(".option-card").forEach(optBtn => {
+          optBtn.addEventListener("click", () => {
+            const stepNum = Number(optBtn.dataset.step);
+            const optId = optBtn.dataset.opt;
+            st.answers[stepNum] = optId;
+            renderCaseView();
+          });
+        });
+
+        const submitBtn = document.getElementById("submit-case-btn");
+        if (submitBtn) {
+          submitBtn.addEventListener("click", () => {
+            // Проверка: изучены ли все 3 документа
+            if (st.studiedEvidenceIds.size < 3) {
+              showToast(
+                "Изучите все материалы дела",
+                `Вы открыли ${st.studiedEvidenceIds.size} из 3 документов. Пожалуйста, просмотрите каждую карточку доказательств перед вынесением заключения.`
+              );
+              return;
+            }
+
+            // Проверка: выбраны ли ответы на всех 3 шагах
+            const answeredSteps = Object.keys(st.answers).length;
+            if (answeredSteps < 3) {
+              showToast(
+                "Завершите все 3 шага решения",
+                "Выберите вариант ответа на каждом этапе: Квалификация → Процессуальная проверка → Рекомендация директору."
+              );
+              return;
+            }
+
+            // Подсчет баллов за дело: 4 балла за полное изучение 3 документов + по 7 баллов за каждый верный шаг (итого 25)
+            let pts = 4;
+            caseObj.steps.forEach(s => {
+              if (st.answers[s.stepNum] === s.correctOptionId) {
+                pts += 7;
+              }
+            });
+
+            st.points = pts;
+            st.submitted = true;
+            updateHud();
+            renderSidebar();
+            renderCaseView();
+
+            showToast(
+              `Заключение по ${caseObj.code} вынесено!`,
+              `Занесено в протокол Совета. Начислено ${pts} из 25 баллов объективности.`
+            );
+          });
+        }
+      } else {
+        const nextBtn = document.getElementById("next-case-btn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            const idx = CASES_DATA.findIndex(c => c.id === caseObj.id);
+            state.activeCaseId = CASES_DATA[idx + 1].id;
+            renderApp();
+          });
+        }
+        const protoBtn = document.getElementById("go-protocol-btn");
+        if (protoBtn) {
+          protoBtn.addEventListener("click", () => {
+            state.currentView = "protocol";
+            renderApp();
+          });
+        }
+      }
+    }
+
+    /* ==========================================================================
+       7. РЕНДЕРИНГ ФИНАЛЬНОГО ЭКРАНА: ИТОГОВЫЙ ПРОТОКОЛ СОВЕТА
+       ========================================================================== */
+    function renderProtocolView() {
+      const stage = document.getElementById("main-stage");
+      const { completedCases, objectivityPct, totalPoints } = calculateMetrics();
+
+      let statusRank = "Требуется повторная правовая проверка материалов";
+      if (objectivityPct >= 90) {
+        statusRank = "Образцовая правовая объективность Председателя Совета (Высший уровень)";
+      } else if (objectivityPct >= 70) {
+        statusRank = "Высокий уровень процессуальной компетентности Совета";
+      } else if (objectivityPct >= 45) {
+        statusRank = "Базовый уровень (имеются процессуальные неточности)";
+      }
+
+      const tableRowsHtml = CASES_DATA.map(c => {
+        const st = state.cases[c.id];
+        const correctBasis = c.steps[0].options.find(o => o.id === c.steps[0].correctOptionId).text;
+        const correctRec = c.steps[2].options.find(o => o.id === c.steps[2].correctOptionId).text;
+
+        let resultCell = `<span style="color:#64748b; font-weight:600;">Не рассмотрено</span>`;
+        if (st.submitted) {
+          const userRecId = st.answers[3];
+          const userRecObj = c.steps[2].options.find(o => o.id === userRecId);
+          const isRecRight = userRecId === c.steps[2].correctOptionId;
+          resultCell = `
+            <div style="font-weight:700; color:${isRecRight ? "#065f46" : "#991b1b"}; margin-bottom:4px;">
+              ${isRecRight ? "✓ Верная рекомендация" : "✕ Неточность в решении"} (${st.points}/25 б.)
+            </div>
+            <div style="font-size:12px; color:#334155;">${userRecObj ? userRecObj.text : ""}</div>
+          `;
+        }
+
+        return `
+          <tr>
+            <td><strong>${c.code}</strong><br>${c.shortTitle}</td>
+            <td>${correctBasis}</td>
+            <td>${correctRec}</td>
+            <td>${resultCell}</td>
+          </tr>
+        `;
+      }).join("");
+
+      const todayStr = new Date().toLocaleDateString("ru-RU", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric"
+      });
+
+      stage.innerHTML = `
+        <div class="protocol-sheet">
+          <div class="protocol-header">
+            <div class="protocol-ministry">
+              Республика Казахстан • Закон «О статусе педагога» № 293-VI • Приказ МОН РК № 190
+            </div>
+            <h2 class="protocol-main-title">ИТОГОВЫЙ ПРОТОКОЛ СОВЕТА ПО ПЕДАГОГИЧЕСКОЙ ЭТИКЕ</h2>
+            <div class="protocol-sub">
+              Организация образования: <strong id="proto-school-display">${escapeHtml(state.schoolName)}</strong> • Дата: <strong>${todayStr}</strong>
+            </div>
+          </div>
+
+          <!-- Поля ввода ФИО Председателя и названия школы -->
+          <div class="protocol-inputs-bar no-print">
+            <div>
+              <label for="input-chair-name">ФИО Председателя Совета по педагогической этике:</label>
+              <input type="text" id="input-chair-name" value="${escapeHtml(state.chairpersonName)}" placeholder="Введите ФИО Председателя Совета" />
+            </div>
+            <div>
+              <label for="input-school-name">Наименование организации образования:</label>
+              <input type="text" id="input-school-name" value="${escapeHtml(state.schoolName)}" placeholder="Введите наименование школы" />
+            </div>
+          </div>
+
+          <!-- Показатели объективности расследования -->
+          <div class="metrics-banner">
+            <div class="metric-box">
+              <div class="metric-label">Объективность расследования</div>
+              <div class="metric-val gold">${objectivityPct}%</div>
+              <div class="metric-note">${totalPoints} из 100 баллов</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Рассмотрено дел Советом</div>
+              <div class="metric-val">${completedCases} / 4</div>
+              <div class="metric-note">Конфликтных производств</div>
+            </div>
+            <div class="metric-box">
+              <div class="metric-label">Экспертная оценка</div>
+              <div style="font-size:13.5px; font-weight:800; color:#78350f; margin-top:8px; line-height:1.35;">
+                ${statusRank}
+              </div>
+            </div>
+          </div>
+
+          <!-- Сводная таблица по 4 делам -->
+          <div class="protocol-table-wrap">
+            <table class="protocol-table">
+              <thead>
+                <tr>
+                  <th>Дело Совета</th>
+                  <th>Норма права РК</th>
+                  <th>Эталонная рекомендация директору</th>
+                  <th>Решение Председателя</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${tableRowsHtml}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Отдельный аналитический блок: Правовые последствия для администрации школы -->
+          <div class="admin-consequences-card">
+            <h3>⚖️ Правовые последствия для администрации школы при нарушении процедуры (ст. 16 Закона, ст. 65–66 ТК РК)</h3>
+            <div class="admin-consequences-grid">
+              <div class="admin-conseq-item">
+                <strong>1. Восстановление работника судом (ст. 161 ТК РК)</strong>
+                При наложении взыскания или увольнении без затребования письменного объяснения (2 рабочих дня по ст. 65 ТК РК), с пропуском месячного срока (ст. 66 ТК РК) либо без рекомендации Совета (п. 2 ст. 16 Закона) суд отменяет приказ и взыскивает со школы средний заработок за вынужденный прогул (до 6 месяцев) и моральный вред.
+              </div>
+              <div class="admin-conseq-item">
+                <strong>2. Предписания ДОКСО и Госинспекции труда</strong>
+                Департамент по обеспечению качества в сфере образования (ДОКСО) и государственные инспекторы труда при выявлении нарушений процедур привлекают администрацию к проверке и выносят обязательные предписания об отмене незаконных актов работодателя.
+              </div>
+              <div class="admin-conseq-item">
+                <strong>3. Административная и дисциплинарная ответственность директора</strong>
+                За нарушение прав педагога, включая разглашение итогов заседания без согласия учителя (п. 4 ст. 16 Закона) или преследование педагога, директор несет административную ответственность по ст. 409 КоАП РК и дисциплинарную ответственность вплоть до увольнения.
+              </div>
+            </div>
+          </div>
+
+          <!-- Подпись Председателя Совета -->
+          <div class="protocol-sign-row">
+            <div>
+              <strong>Председатель Совета по педагогической этике:</strong>
+              <span id="proto-chair-display">${escapeHtml(state.chairpersonName)}</span>
+            </div>
+            <div style="font-family:var(--font-mono); font-size:12px; color:#475569;">
+              Протокол сформирован в соответствии с Приказом МОН РК от 11.05.2020 № 190
+            </div>
+          </div>
+
+          <!-- Кнопки экспорта, копирования и печати -->
+          <div class="protocol-toolbar no-print">
+            <button type="button" class="btn-outline-dark" id="back-to-cases-btn">
+              ← Вернуться к делам Совета
+            </button>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <button type="button" class="btn-outline-dark" id="copy-protocol-btn">
+                📋 Скопировать протокол
+              </button>
+              <button type="button" class="btn-verdict" onclick="window.print()">
+                🖨️ Распечатать протокол
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // Живое обновление ФИО и названия школы
+      document.getElementById("input-chair-name").addEventListener("input", e => {
+        state.chairpersonName = e.target.value;
+        document.getElementById("proto-chair-display").textContent = state.chairpersonName || "Председатель Совета";
+      });
+
+      document.getElementById("input-school-name").addEventListener("input", e => {
+        state.schoolName = e.target.value;
+        document.getElementById("proto-school-display").textContent = state.schoolName || "Организация образования РК";
+      });
+
+      document.getElementById("back-to-cases-btn").addEventListener("click", () => {
+        state.currentView = "case";
+        renderApp();
+      });
+
+      // Копирование текста протокола через document.execCommand('copy')
+      document.getElementById("copy-protocol-btn").addEventListener("click", () => {
+        const summaryLines = [
+          "ИТОГОВЫЙ ПРОТОКОЛ СОВЕТА ПО ПЕДАГОГИЧЕСКОЙ ЭТИКЕ",
+          `Организация образования: ${state.schoolName}`,
+          `Председатель Совета: ${state.chairpersonName}`,
+          `Индекс объективности расследования: ${objectivityPct}% (${totalPoints}/100 баллов)`,
+          `Рассмотрено дел: ${completedCases} из 4`,
+          "",
+          "РЕЗУЛЬТАТЫ РАССМОТРЕНИЯ ДЕЛ:",
+          ...CASES_DATA.map(c => {
+            const st = state.cases[c.id];
+            const statusText = st.submitted ? `Рассмотрено (${st.points}/25 б.)` : "В работе";
+            return `• ${c.code} «${c.shortTitle}» — ${statusText}`;
+          })
+        ].join("\n");
+
+        const tempArea = document.createElement("textarea");
+        tempArea.value = summaryLines;
+        tempArea.style.position = "fixed";
+        tempArea.style.opacity = "0";
+        document.body.appendChild(tempArea);
+        tempArea.select();
+        try {
+          document.execCommand("copy");
+          showToast("Протокол скопирован", "Текст итогового протокола Совета по педагогической этике помещен в буфер обмена.");
+        } catch (err) {
+          showToast("Не удалось скопировать", "Воспользуйтесь кнопкой «Распечатать протокол».");
+        }
+        document.body.removeChild(tempArea);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ==========================================================================
+       8. ГЛАВНЫЙ ЦИКЛ ОТРИСОВКИ И ПРИВЯЗКА СОБЫТИЙ ВЕРХНЕЙ ПАНЕЛИ
+       ========================================================================== */
+    function renderApp() {
+      updateHud();
+      renderSidebar();
+      if (state.currentView === "case") {
+        renderCaseView();
+      } else {
+        renderProtocolView();
+      }
+    }
+
+    document.getElementById("toggle-codex-btn").addEventListener("click", () => {
+      state.codexOpen = !state.codexOpen;
+      const panel = document.getElementById("codex-panel");
+      const btn = document.getElementById("toggle-codex-btn");
+      panel.classList.toggle("open", state.codexOpen);
+      btn.classList.toggle("active", state.codexOpen);
+    });
+
+    document.getElementById("close-codex-btn").addEventListener("click", () => {
+      state.codexOpen = false;
+      document.getElementById("codex-panel").classList.remove("open");
+      document.getElementById("toggle-codex-btn").classList.remove("active");
+    });
+
+    document.getElementById("open-protocol-top-btn").addEventListener("click", () => {
+      state.currentView = "protocol";
+      renderApp();
+    });
+
+    document.getElementById("sidebar-protocol-btn").addEventListener("click", () => {
+      state.currentView = "protocol";
+      renderApp();
+    });
+
+    document.getElementById("reset-game-btn").addEventListener("click", () => {
+      initCasesState();
+      state.currentView = "case";
+      state.activeCaseId = "case1";
+      renderApp();
+      showToast("Производство обновлено", "Все 4 дела Совета по педагогической этике сброшены для повторного расследования.");
+    });
+
+    // Первичная инициализация при загрузке
+    renderCodex();
+    renderApp();
+  </script>
+</body>
+</html>

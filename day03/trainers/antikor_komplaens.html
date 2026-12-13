@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Антикоррупционный комплаенс: Оценка рисков и конфликта интересов (РК)</title>
+  <style>
+    :root {
+      --bg-main: #0b1120;
+      --bg-panel: #111827;
+      --bg-card: #1e293b;
+      --bg-paper: #f8fafc;
+      --text-paper: #0f172a;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent-gold: #f59e0b;
+      --accent-gold-dark: #d97706;
+      --accent-blue: #38bdf8;
+      --success: #10b981;
+      --danger: #ef4444;
+      --warning: #f97316;
+      --border-subtle: rgba(148, 163, 184, 0.2);
+      --shadow-lg: 0 20px 35px -10px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg-main) 55%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Header */
+    .topbar {
+      background: rgba(17, 24, 39, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-shield {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #0b1120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
+    }
+
+    .brand-title h1 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      color: #fff;
+    }
+
+    .brand-title span {
+      font-size: 12px;
+      color: var(--accent-gold);
+      display: block;
+    }
+
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hud-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hud-pill strong {
+      color: var(--accent-gold);
+    }
+
+    .btn-law-toggle {
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-law-toggle:hover {
+      background: rgba(56, 189, 248, 0.25);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 22px 20px 48px;
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 960px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 16px;
+      height: fit-content;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .sidebar-header {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .case-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .case-nav-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-card);
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 11px 12px;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .case-nav-btn:hover {
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .case-nav-btn.active {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(30, 41, 59, 0.95));
+      border-color: var(--accent-gold);
+    }
+
+    .case-nav-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .case-nav-title {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 700;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .status-pending {
+      background: rgba(148, 163, 184, 0.16);
+      color: var(--text-muted);
+    }
+
+    .status-pass {
+      background: rgba(16, 185, 129, 0.2);
+      color: var(--success);
+    }
+
+    .status-partial {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--accent-gold);
+    }
+
+    .status-fail {
+      background: rgba(239, 68, 68, 0.2);
+      color: var(--danger);
+    }
+
+    .report-nav-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      background: rgba(245, 158, 11, 0.12);
+      color: var(--accent-gold);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .report-nav-btn:hover {
+      background: rgba(245, 158, 11, 0.24);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Law Reference Drawer */
+    .law-drawer {
+      background: var(--bg-panel);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 14px;
+      padding: 18px;
+      display: none;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .law-drawer.open {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .law-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .law-tab {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .law-tab.active {
+      background: var(--accent-blue);
+      color: #0b1120;
+      border-color: var(--accent-blue);
+    }
+
+    .law-content {
+      background: rgba(15, 23, 42, 0.8);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .law-content h4 {
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+      font-size: 14px;
+    }
+
+    /* Document Sheet */
+    .doc-card {
+      background: var(--bg-paper);
+      color: var(--text-paper);
+      border-radius: 14px;
+      padding: 26px 30px;
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      border-top: 6px solid var(--accent-gold-dark);
+    }
+
+    .doc-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid #cbd5e1;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+
+    .doc-org {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      letter-spacing: 0.04em;
+    }
+
+    .doc-title {
+      font-size: 19px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .doc-meta-box {
+      text-align: right;
+      font-size: 12px;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 8px 12px;
+      border-radius: 8px;
+    }
+
+    .doc-body {
+      font-size: 15px;
+      line-height: 1.65;
+      color: #1e293b;
+    }
+
+    .doc-body p {
+      margin-bottom: 12px;
+    }
+
+    .doc-highlight {
+      background: #fef3c7;
+      border-bottom: 2px dashed #d97706;
+      padding: 1px 4px;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .doc-sign {
+      margin-top: 18px;
+      padding-top: 12px;
+      border-top: 1px dashed #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 13px;
+      color: #334155;
+      font-weight: 600;
+    }
+
+    .stamp-overlay {
+      position: absolute;
+      top: 24px;
+      right: 28px;
+      padding: 8px 16px;
+      border: 3px solid;
+      border-radius: 8px;
+      font-weight: 900;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transform: rotate(-6deg);
+      opacity: 0.92;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.88);
+    }
+
+    .stamp-reject {
+      color: #b91c1c;
+      border-color: #b91c1c;
+    }
+
+    .stamp-trust {
+      color: #b45309;
+      border-color: #b45309;
+    }
+
+    .stamp-authority {
+      color: #7f1d1d;
+      border-color: #7f1d1d;
+    }
+
+    .stamp-approve {
+      color: #047857;
+      border-color: #047857;
+    }
+
+    /* Decision Panel */
+    .decision-panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .step-block {
+      margin-bottom: 20px;
+    }
+
+    .step-label {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .article-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .article-option {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text-main);
+      font-size: 13px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .article-option:hover:not(:disabled) {
+      border-color: var(--accent-blue);
+    }
+
+    .article-option.selected {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 1px var(--accent-blue);
+    }
+
+    .article-option strong {
+      display: block;
+      color: var(--accent-blue);
+      margin-bottom: 2px;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .action-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 13px 14px;
+      color: var(--text-main);
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      border-color: var(--accent-gold);
+      transform: translateY(-1px);
+    }
+
+    .action-btn.selected {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 0 1px var(--accent-gold);
+    }
+
+    .action-btn:disabled,
+    .article-option:disabled {
+      cursor: default;
+      opacity: 0.85;
+    }
+
+    .action-title {
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .action-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .submit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-dark));
+      color: #0b1120;
+      border: none;
+      border-radius: 10px;
+      padding: 12px 24px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 6px 18px rgba(245, 158, 11, 0.3);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-gold);
+    }
+
+    /* Legal Verdict Feedback */
+    .verdict-box {
+      margin-top: 22px;
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .verdict-box.correct {
+      background: rgba(16, 185, 129, 0.1);
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    .verdict-box.partial {
+      background: rgba(245, 158, 11, 0.1);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    .verdict-box.wrong {
+      background: rgba(239, 68, 68, 0.1);
+      border-color: rgba(239, 68, 68, 0.45);
+    }
+
+    .verdict-header {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .verdict-quote {
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 4px solid var(--accent-gold);
+      padding: 12px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13.5px;
+      margin: 12px 0;
+      color: #e2e8f0;
+    }
+
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .risk-item {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+    }
+
+    .risk-item strong {
+      display: block;
+      color: #fca5a5;
+      margin-bottom: 3px;
+    }
+
+    /* Final Report */
+    .report-card {
+      background: var(--bg-panel);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .report-banner {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .score-circle {
+      background: rgba(245, 158, 11, 0.15);
+      border: 2px solid var(--accent-gold);
+      border-radius: 12px;
+      padding: 12px 20px;
+      text-align: center;
+    }
+
+    .score-circle .num {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--accent-gold);
+      display: block;
+    }
+
+    .officer-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .officer-inputs input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 13.5px;
+    }
+
+    .summary-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 13px;
+    }
+
+    .summary-table th,
+    .summary-table td {
+      border: 1px solid var(--border-subtle);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .summary-table th {
+      background: var(--bg-card);
+      color: var(--accent-gold);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+      }
+      .topbar, .sidebar, .btn-primary, .btn-secondary, .no-print {
+        display: none !important;
+      }
+      .container {
+        display: block;
+        padding: 0;
+      }
+      .report-card {
+        background: #fff;
+        color: #000;
+        border: 2px solid #000;
+        box-shadow: none;
+      }
+      .report-banner, .summary-table th, .summary-table td {
+        background: #fff !important;
+        color: #000 !important;
+        border-color: #000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-shield">⚖️</div>
+      <div class="brand-title">
+        <h1>Антикоррупционный комплаенс в школе</h1>
+        <span>Закон РК «О противодействии коррупции» от 18.11.2015 № 410-V</span>
+      </div>
+    </div>
+    <div class="hud">
+      <div class="hud-pill">Проверено кейсов: <strong id="hud-progress">0 / 5</strong></div>
+      <div class="hud-pill">Индекс комплаенс-точности: <strong id="hud-score">0%</strong></div>
+      <button class="btn-law-toggle" id="toggle-law-btn">📖 Справочник Закона (ст. 11, 12, 15, 16, 24)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <aside class="sidebar">
+      <div class="sidebar-header">Входящие материалы на проверку</div>
+      <div class="case-nav-list" id="case-nav-list"></div>
+      <button class="report-nav-btn" id="open-report-btn">📋 Итоговое комплаенс-заключение</button>
+    </aside>
+
+    <section class="workspace">
+      <!-- Нормативный справочник -->
+      <div class="law-drawer" id="law-drawer">
+        <div class="law-tabs" id="law-tabs"></div>
+        <div class="law-content" id="law-content"></div>
+      </div>
+
+      <!-- Рабочая зона кейса или итогового отчета -->
+      <div id="main-stage"></div>
+    </section>
+  </main>
+
+  <script>
+    const LAW_ARTICLES = [
+      {
+        id: "art11",
+        tab: "Ст. 11 (Финконтроль)",
+        title: "Статья 11. Меры финансового контроля",
+        text: "Лица, занимающие ответственную государственную должность, лица, уполномоченные на выполнение государственных функций, и лица, приравненные к ним (включая руководителей государственных организаций образования и субъектов квазигосударственного сектора), а также их супруги представляют декларацию об активах и обязательствах и декларацию о доходах и имуществе в порядке и сроки, установленные налоговым законодательством РК. Непредставление или представление неполных, недостоверных сведений влечет ответственность, предусмотренную законами РК."
+      },
+      {
+        id: "art12",
+        tab: "Ст. 12 (Ограничения и подарки)",
+        title: "Статья 12. Антикоррупционные ограничения",
+        text: "1. Лица, уполномоченные на выполнение госфункций, и приравненные к ним лица (в т.ч. руководители школ и их заместители, исполняющие управленческие функции) принимают на себя ограничения по: 1) недопущению действий, приводящих к использованию статуса в личных интересах; 2) осуществлению деятельности, не совместимой с выполнением функций (запрет на занятие предпринимательской деятельностью и участие в управлении коммерческими организациями, кроме педагогической, научной и творческой деятельности); 3) недопустимости совместной службы (работы) близких родственников; 4) запрету на принятие материального вознаграждения, подарков или услуг в связи с исполнением служебных полномочий.\n3. Указанные лица обязаны в течение 30 календарных дней со дня вступления в должность передать в доверительное управление находящиеся в их собственности доли (пакеты акций) в уставном капитале коммерческих организаций.\n4. Подарки, поступившие без ведома лица или вопреки запрету в связи с исполнением служебных полномочий, подлежат безвозмездной передаче в специальный государственный фонд (уполномоченный орган по управлению госимуществом) в течение 7 календарных дней."
+      },
+      {
+        id: "art15",
+        tab: "Ст. 15 (Конфликт интересов)",
+        title: "Статья 15. Конфликт интересов",
+        text: "1. Лицам, уполномоченным на выполнение государственных функций, и приравненным к ним лицам запрещается осуществлять должностные обязанности, если имеется конфликт интересов.\n2. Указанные лица обязаны принимать меры по предотвращению и урегулированию конфликта интересов (в письменной форме уведомить непосредственного руководителя либо руководство организации о возникшем или возможном конфликте интересов).\n3. Непосредственный руководитель либо руководство организации обязаны своевременно принимать меры по предотвращению и урегулированию конфликта интересов (отстранение от принятия решений, изменение должностных обязанностей, перевод)."
+      },
+      {
+        id: "art16",
+        tab: "Ст. 16 (Квазигоссектор / Ответственность)",
+        title: "Статья 16. Противодействие коррупции в сфере предпринимательства и квазигоссекторе",
+        text: "1. В субъектах квазигосударственного сектора (включая государственные предприятия на праве хозяйственного ведения — КГП/ГККП) создаются структурные подразделения / назначаются лица, исполняющие функции антикоррупционной комплаенс-службы, основной задачей которых является обеспечение соблюдения организацией и ее работниками законодательства РК о противодействии коррупции.\n2. Руководители организаций несут персональную дисциплинарную ответственность за неисполнение или ненадлежащее исполнение должностных обязанностей по предупреждению совершения коррупционных правонарушений подчиненными работниками."
+      },
+      {
+        id: "art24",
+        tab: "Ст. 24 (Защита осведомителей)",
+        title: "Статья 24. Гарантии неприкосновенности лиц, оказывающих содействие в противодействии коррупции",
+        text: "1. Лицо, сообщившее о факте коррупционного правонарушения или иным образом оказывающее содействие в противодействии коррупции, находится под защитой государства.\n2-1. Лицо, сообщившее о факте коррупционного правонарушения, не может быть привлечено к дисциплинарной ответственности, уволено с должности или переведено на другую должность (в т.ч. с ухудшением условий оплаты труда / нагрузки) без согласия согласительной комиссии с обязательным приглашением представителя уполномоченного органа по противодействию коррупции (Антикоррупционной службы).\n3. Информация о лице, оказывающем содействие, является государственной тайной / конфиденциальной информацией."
+      }
+    ];
+
+    const CASES = [
+      {
+        id: 1,
+        code: "КЕЙС № 01-КД / КАДРЫ",
+        shortTitle: "Прием на работу брата директора",
+        docType: "Проект приказа о приеме на работу",
+        docNumber: "№ 114-л/с от 12.11.2026 г.",
+        orgName: "КГУ «Общеобразовательная школа № 14»",
+        documentHtml: `
+          <p><strong>ПРИКАЗ О ПРИЕМЕ НА РАБОТУ</strong></p>
+          <p>В соответствии с Трудовым кодексом Республики Казахстан и на основании личного заявления <strong>Серикова Азамата Болатовича</strong> (родного брата директора школы Серикова Талгата Болатовича) <strong>ПРИКАЗЫВАЮ:</strong></p>
+          <p>1. Принять Серикова А.Б. на должность учителя физики с учебной нагрузкой 18 часов в неделю с 16 ноября 2026 года.</p>
+          <p>2. Установить, что <span class="doc-highlight">непосредственным руководителем учителя физики является заместитель директора по учебной работе</span>, в связи с чем прямое административное подчинение директору школы отсутствует.</p>
+          <p>3. Бухгалтерии производить начисление заработной платы, стимулирующих надбавок и премий в соответствии с действующим штатным расписанием.</p>
+        `,
+        signer: "Проект внесен: Директор школы Сериков Т.Б.",
+        articleOptions: [
+          { id: "art11", code: "Статья 11", label: "Меры финансового контроля и декларирование" },
+          { id: "art12_15", code: "Статьи 12 и 15", label: "Антикоррупционные ограничения и конфликт интересов" },
+          { id: "art24", code: "Статья 24", label: "Гарантии защиты лиц, сообщивших о коррупции" }
+        ],
+        correctArticle: "art12_15",
+        correctAction: "reject_remark",
+        verdictTitle: "Нарушение ст. 12 и ст. 15 Закона РК «О противодействии коррупции»",
+        legalQuote: "«Лица, приравненные к лицам, уполномоченным на выполнение государственных функций (руководители государственных организаций образования), принимают на себя антикоррупционные ограничения по недопустимости совместной службы (работы) близких родственников... Лицам запрещается осуществлять должностные обязанности, если имеется конфликт интересов» (пп. 3 п. 1 ст. 12, ст. 15 Закона).",
+        explanation: "Ссылка на то, что учитель подчиняется завучу по УР, юридически несостоятельна. Директор школы является первым руководителем юридического лица: именно он подписывает трудовой договор с братом, утверждает тарификацию, распределяет премии, стимулирующие надбавки и применяет дисциплинарные взыскания. Это создает прямую служебную зависимость и неурегулированный конфликт интересов.",
+        risks: [
+          { level: "Дисциплинарный риск", text: "Расторжение трудового договора с директором школы за несоблюдение антикоррупционных ограничений (утрата доверия)." },
+          { level: "Административный риск", text: "Ст. 680 КоАП РК — штраф на руководителя за непринятие мер по противодействию коррупции и неурегулирование конфликта интересов." },
+          { level: "Кадровый риск", text: "Признание приказа о приеме на работу незаконным по представлению прокуратуры или департамента контроля." }
+        ]
+      },
+      {
+        id: 2,
+        code: "КЕЙС № 02-АХЧ / СОВМЕСТИТЕЛЬСТВО",
+        shortTitle: "Бизнес (ИП) у завхоза школы",
+        docType: "Служебная записка и выписка из реестра ИП",
+        docNumber: "№ 08-19/402 от 13.11.2026 г.",
+        orgName: "Комплаенс-служба КГКП «Школа-лицей № 7»",
+        documentHtml: `
+          <p><strong>СЛУЖЕБНАЯ ЗАПИСКА (РЕЗУЛЬТАТ СВЕРКИ БАЗ ДАННЫХ)</strong></p>
+          <p>В ходе планового антикоррупционного мониторинга установлено, что <strong>заместитель директора по административно-хозяйственной части (завхоз) Муканов Р.К.</strong> с 2024 года зарегистрирован в качестве действующего <span class="doc-highlight">индивидуального предпринимателя (ИП «Муканов СтройТех»)</span> и оказывает услуги по сдаче в аренду строительной техники.</p>
+          <p>В письменной объяснительной Муканов Р.К. указал, что <span class="doc-highlight">не является государственным служащим</span>, сдает технику в аренду в свободное от работы время и не заключает договоры со своей школой, следовательно, запрет на предпринимательскую деятельность на него не распространяется.</p>
+        `,
+        signer: "Пояснение представил: Зам. директора по АХЧ Муканов Р.К.",
+        articleOptions: [
+          { id: "art12", code: "Статья 12 (п. 1)", label: "Запрет на предпринимательскую деятельность при управленческих функциях" },
+          { id: "art11", code: "Статья 11", label: "Сдача налоговой декларации об активах" },
+          { id: "art24", code: "Статья 24", label: "Неприкосновенность осведомителей" }
+        ],
+        correctArticle: "art12",
+        correctAction: "reject_remark",
+        verdictTitle: "Прямое нарушение п. 1 ст. 12 Закона РК «О противодействии коррупции»",
+        legalQuote: "«Лица, уполномоченные на выполнение государственных функций, и приравненные к ним лица (лица, исполняющие управленческие функции в государственной организации или субъекте квазигосударственного сектора) принимают на себя антикоррупционные ограничения по осуществлению деятельности, не совместимой с выполнением данных функций — запрет на занятие предпринимательской деятельностью» (ст. 1, п. 1 ст. 12, ст. 13 Закона).",
+        explanation: "Заместитель директора по АХЧ (завхоз) наделен организационно-распорядительными и административно-хозяйственными полномочиями (подписывает акты приемки, отвечает за материальные ценности и закупки), поэтому по закону он приравнен к лицам, уполномоченным на выполнение госфункций. Занятие бизнесом (ИП) для него категорически запрещено независимо от того, участвует ли его ИП в школьных закупках.",
+        risks: [
+          { level: "Дисциплинарный риск", text: "Обязательное увольнение с занимаемой должности при отказе прекратить предпринимательскую деятельность (ст. 12 Закона, ТК РК)." },
+          { level: "Административный риск", text: "Ст. 154 КоАП РК — занятие предпринимательской деятельностью лицом, для которого законодательством установлен запрет (штраф с конфискацией доходов)." },
+          { level: "Риск для директора", text: "Ответственность руководителя по ст. 16 Закона за непринятие мер к подчиненному." }
+        ]
+      },
+      {
+        id: 3,
+        code: "КЕЙС № 03-ДОВ / АКТИВЫ",
+        shortTitle: "25% доли директора в «спящем» ТОО",
+        docType: "Уведомление о владении долей в уставном капитале",
+        docNumber: "№ 04-12/88 от 13.11.2026 г.",
+        orgName: "Комплаенс-служба школы",
+        documentHtml: `
+          <p><strong>ДОКЛАДНАЯ ЗАПИСКА О РЕЗУЛЬТАТАХ ПРОВЕРКИ АФФИЛИРОВАННОСТИ</strong></p>
+          <p>Директор школы назначен на должность приказом Управления образования от 28 сентября 2026 года. По состоянию на 13 ноября 2026 года (<span class="doc-highlight">прошло 46 календарных дней с момента назначения</span>) директор продолжает лично владеть и управлять <span class="doc-highlight">25% доли в уставном капитале ТОО «Bilim-Plus»</span> (частный учебный центр).</p>
+          <p>Директор представил заявление о том, что передавать долю в доверительное управление не требуется, поскольку ТОО временно приостановило деятельность и не имеет оборотов по счетам.</p>
+        `,
+        signer: "Пояснение представил: Директор школы",
+        articleOptions: [
+          { id: "art12_3", code: "Статья 12 (п. 3)", label: "Передача доли в доверительное управление в течение 30 дней" },
+          { id: "art24", code: "Статья 24", label: "Гарантии защиты при сообщении о коррупции" },
+          { id: "art11", code: "Статья 11", label: "Финансовый контроль супругов" }
+        ],
+        correctArticle: "art12_3",
+        correctAction: "trust_management",
+        verdictTitle: "Нарушение 30-дневного срока передачи доли в доверительное управление (п. 3 ст. 12)",
+        legalQuote: "«Лица, уполномоченные на выполнение государственных функций, и приравненные к ним лица обязаны в течение тридцати календарных дней со дня вступления в должность передать в доверительное управление на время выполнения этих функций находящиеся в их собственности доли (пакеты акций) в уставном капитале коммерческих организаций...» (п. 3 ст. 12 Закона).",
+        explanation: "Закон устанавливает жесткий пресекательный срок — 30 календарных дней с даты вступления в должность. Отсутствие финансово-хозяйственной деятельности («спящее» ТОО) не освобождает руководителя от обязанности нотариально оформить договор доверительного управления и представить его копию в кадровую/комплаенс-службу.",
+        risks: [
+          { level: "Дисциплинарный риск", text: "Прекращение полномочий / увольнение руководителя за несоблюдение антикоррупционного ограничения в установленный 30-дневный срок." },
+          { level: "Конфликт интересов", text: "Профиль ТОО («учебный центр») пересекается с образовательной деятельностью школы (ст. 15 Закона)." },
+          { level: "Регуляторный риск", text: "Представление уполномоченного органа по делам госслужбы и противодействию коррупции." }
+        ]
+      },
+      {
+        id: 4,
+        code: "КЕЙС № 04-ПОД / ПОДАРКИ",
+        shortTitle: "Ноутбук от родительского комитета",
+        docType: "Акт приема-передачи материальной ценности (проект)",
+        docNumber: "№ 29-хоз от 13.11.2026 г.",
+        orgName: "Родительский комитет школы",
+        documentHtml: `
+          <p><strong>ОБРАЩЕНИЕ РОДИТЕЛЬСКОГО КОМИТЕТА И ПРОЕКТ РАСПОРЯЖЕНИЯ</strong></p>
+          <p>В честь 50-летнего юбилея директора школы представители общешкольного родительского комитета вручили директору в рабочем кабинете <span class="doc-highlight">новый ноутбук стоимостью 380 000 тенге</span> с формулировкой: «Для использования в служебном кабинете и повышения эффективности работы школы».</p>
+          <p>Директор предлагает <span class="doc-highlight">оставить ноутбук на своем рабочем столе</span> без передачи в уполномоченный орган по управлению государственным имуществом, так как подарок предназначен не для дома, а для работы в школе.</p>
+        `,
+        signer: "На согласование комплаенс-офицеру от директора школы",
+        articleOptions: [
+          { id: "art12_4", code: "Статья 12 (пп. 3 п. 1 и п. 4)", label: "Запрет подарков и передача в спецгосфонд в 7-дневный срок" },
+          { id: "art16", code: "Статья 16", label: "Антикоррупционные стандарты в предпринимательстве" },
+          { id: "art24", code: "Статья 24", label: "Защита осведомителей" }
+        ],
+        correctArticle: "art12_4",
+        correctAction: "reject_remark",
+        verdictTitle: "Запрет на принятие подарков и обязательная передача в спецгосфонд за 7 дней (ст. 12)",
+        legalQuote: "«Подарки, поступившие без ведома лица, указанного в пункте 1 настоящей статьи, а также полученные им в связи с исполнением соответствующих функций в нарушение абзаца первого настоящего подпункта, подлежат безвозмездной передаче в специальный государственный фонд в течение семи календарных дней со дня получения подарка...» (п. 4 ст. 12 Закона РК «О противодействии коррупции»).",
+        explanation: "Любые подарки руководителю школы от родителей учащихся (даже под предлогом «для работы в кабинете» или «на юбилей») запрещены, поскольку родители зависят от решений администрации школы. Законный алгоритм: зарегистрировать факт поступления подарка и в течение 7 календарных дней по акту описи безвозмездно сдать ноутбук в территориальный департамент государственного имущества и приватизации (спецгосфонд).",
+        risks: [
+          { level: "Административный риск", text: "Ст. 677 КоАП РК — получение лицом, приравненным к уполномоченному на выполнение госфункций, незаконного материального вознаграждения/подарка (штраф 600 МРП)." },
+          { level: "Уголовный риск", text: "При стоимости подарка свыше 2 МРП и наличии признаков встречной выгоды — квалификация по ст. 366 УК РК (Получение взятки)." },
+          { level: "Дисциплинарный риск", text: "Увольнение по отрицательным мотивам при несдаче подарка в 7-дневный срок." }
+        ]
+      },
+      {
+        id: 5,
+        code: "КЕЙС № 05-ЗАЩ / ОСВЕДОМИТЕЛИ",
+        shortTitle: "Урезание ставки учителю после жалобы в Антикор",
+        docType: "Проект приказа об изменении учебной нагрузки",
+        docNumber: "№ 119-л/с от 13.11.2026 г.",
+        orgName: "КГУ «Школа-гимназия № 21»",
+        documentHtml: `
+          <p><strong>ПРИКАЗ ОБ ИЗМЕНЕНИИ СУЩЕСТВЕННЫХ УСЛОВИЙ ТРУДА</strong></p>
+          <p>В связи с перераспределением часов вариативного компонента <strong>ПРИКАЗЫВАЮ:</strong></p>
+          <p>1. Перевести учителя истории <strong>Алимова К.С.</strong> с 1,0 ставки (18 часов) <span class="doc-highlight">на 0,5 ставки (9 часов)</span> с соответствующим уменьшением заработной платы с 18 ноября 2026 года.</p>
+          <p><em>Примечание комплаенс-офицера:</em> Три дня назад Алимов К.С. официально обратился в Департамент Агентства РК по противодействию коррупции с сообщением о незаконном сборе денежных средств администрацией школы. <span class="doc-highlight">Согласительная комиссия с участием представителя Антикоррупционной службы не созывалась.</span></p>
+        `,
+        signer: "Проект внесен: Директор школы",
+        articleOptions: [
+          { id: "art24_16", code: "Статьи 24 и 16", label: "Гарантии неприкосновенности осведомителей и ответственность руководителя" },
+          { id: "art11", code: "Статья 11", label: "Декларирование активов и обязательств" },
+          { id: "art12_3", code: "Статья 12 (п. 3)", label: "Передача акций в доверительное управление" }
+        ],
+        correctArticle: "art24_16",
+        correctAction: "send_authority",
+        verdictTitle: "Грубое нарушение гарантий неприкосновенности лица, сообщившего о коррупции (ст. 24)",
+        legalQuote: "«Лицо, сообщившее о факте коррупционного правонарушения или иным образом оказывающее содействие в противодействии коррупции, находится под защитой государства... Указанное лицо не может быть привлечено к дисциплинарной ответственности, уволено с должности или переведено на другую должность без согласия согласительной комиссии с обязательным приглашением представителя уполномоченного органа по противодействию коррупции» (п. 1, п. 2-1 ст. 24 Закона).",
+        explanation: "Попытка директора наказать учителя за обращение в Антикоррупционную службу путем урезания ставки (ухудшения условий труда и оплаты) без согласия комиссии с участием представителя Антикора является прямым нарушением ст. 24 Закона. Комплаенс-офицер обязан заблокировать приказ и немедленно направить материалы в уполномоченный орган по противодействию коррупции.",
+        risks: [
+          { level: "Правоохранительный риск", text: "Немедленная проверка Антикоррупционной службы по факту преследования осведомителя и поборов в школе." },
+          { level: "Дисциплинарный риск", text: "Освобождение директора от должности по ст. 16 Закона за воспрепятствование противодействию коррупции." },
+          { level: "Трудовой спор", text: "Признание приказа ничтожным с взысканием в пользу учителя недополученной заработной платы и морального вреда." }
+        ]
+      }
+    ];
+
+    const ACTIONS = [
+      {
+        id: "approve",
+        title: "✅ Согласовать приказ / действия",
+        desc: "Нарушений Закона РК «О противодействии коррупции» не выявлено",
+        stampText: "СОГЛАСОВАНО",
+        stampClass: "stamp-approve"
+      },
+      {
+        id: "reject_remark",
+        title: "🚫 Отказать с вынесением замечания",
+        desc: "Заблокировать документ, зафиксировать нарушение и обязать устранить",
+        stampText: "ОТКАЗАНО • ЗАМЕЧАНИЕ",
+        stampClass: "stamp-reject"
+      },
+      {
+        id: "trust_management",
+        title: "⚖️ Потребовать передачи в доверительное управление",
+        desc: "Обязать нотариально передать долю/активы по п. 3 ст. 12 Закона",
+        stampText: "В ДОВЕРИТЕЛЬНОЕ УПРАВЛЕНИЕ",
+        stampClass: "stamp-trust"
+      },
+      {
+        id: "send_authority",
+        title: "🚨 Направить материалы в уполномоченный орган",
+        desc: "Немедленно уведомить Антикоррупционную службу (ст. 16, 24 Закона)",
+        stampText: "В УПОЛНОМОЧЕННЫЙ ОРГАН",
+        stampClass: "stamp-authority"
+      }
+    ];
+
+    // State
+    let currentView = "case"; // "case" or "report"
+    let activeCaseIndex = 0;
+    let activeLawTab = "art12";
+    const userAnswers = {}; // { [caseId]: { selectedArticle, selectedAction, submitted, points } }
+
+    CASES.forEach(c => {
+      userAnswers[c.id] = {
+        selectedArticle: null,
+        selectedAction: null,
+        submitted: false,
+        points: 0
+      };
+    });
+
+    // Elements
+    const navListEl = document.getElementById("case-nav-list");
+    const mainStageEl = document.getElementById("main-stage");
+    const lawDrawerEl = document.getElementById("law-drawer");
+    const lawTabsEl = document.getElementById("law-tabs");
+    const lawContentEl = document.getElementById("law-content");
+    const hudProgressEl = document.getElementById("hud-progress");
+    const hudScoreEl = document.getElementById("hud-score");
+
+    // Toggle Law Drawer
+    document.getElementById("toggle-law-btn").addEventListener("click", () => {
+      lawDrawerEl.classList.toggle("open");
+    });
+
+    document.getElementById("open-report-btn").addEventListener("click", () => {
+      currentView = "report";
+      renderAll();
+    });
+
+    function renderLawDrawer() {
+      lawTabsEl.innerHTML = LAW_ARTICLES.map(art => `
+        <button class="law-tab ${art.id === activeLawTab ? "active" : ""}" data-law="${art.id}">
+          ${art.tab}
+        </button>
+      `).join("");
+
+      const currentArt = LAW_ARTICLES.find(a => a.id === activeLawTab) || LAW_ARTICLES[0];
+      lawContentEl.innerHTML = `
+        <h4>${currentArt.title}</h4>
+        <p style="white-space: pre-line;">${currentArt.text}</p>
+      `;
+
+      lawTabsEl.querySelectorAll(".law-tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeLawTab = btn.dataset.law;
+          renderLawDrawer();
+        });
+      });
+    }
+
+    function updateHud() {
+      const completed = Object.values(userAnswers).filter(a => a.submitted).length;
+      const totalPoints = Object.values(userAnswers).reduce((sum, a) => sum + a.points, 0);
+      const maxPoints = CASES.length * 2; // 1 point for article, 1 point for decision
+      const pct = Math.round((totalPoints / maxPoints) * 100);
+
+      hudProgressEl.textContent = `${completed} / ${CASES.length}`;
+      hudScoreEl.textContent = `${pct}%`;
+    }
+
+    function renderSidebar() {
+      navListEl.innerHTML = CASES.map((c, idx) => {
+        const ans = userAnswers[c.id];
+        let badgeHtml = `<span class="status-badge status-pending">На проверке</span>`;
+        if (ans.submitted) {
+          if (ans.points === 2) badgeHtml = `<span class="status-badge status-pass">Верно (2/2)</span>`;
+          else if (ans.points === 1) badgeHtml = `<span class="status-badge status-partial">Частично (1/2)</span>`;
+          else badgeHtml = `<span class="status-badge status-fail">Ошибка (0/2)</span>`;
+        }
+
+        const isActive = currentView === "case" && activeCaseIndex === idx;
+        return `
+          <button class="case-nav-btn ${isActive ? "active" : ""}" data-idx="${idx}">
+            <div>
+              <span class="case-nav-meta">Ситуация ${c.id} из ${CASES.length}</span>
+              <span class="case-nav-title">${c.shortTitle}</span>
+            </div>
+            ${badgeHtml}
+          </button>
+        `;
+      }).join("");
+
+      navListEl.querySelectorAll(".case-nav-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          currentView = "case";
+          activeCaseIndex = Number(btn.dataset.idx);
+          renderAll();
+        });
+      });
+    }
+
+    function renderCaseStage() {
+      const c = CASES[activeCaseIndex];
+      const ans = userAnswers[c.id];
+      const chosenActionObj = ACTIONS.find(a => a.id === ans.selectedAction);
+
+      const stampHtml = ans.submitted && chosenActionObj
+        ? `<div class="stamp-overlay ${chosenActionObj.stampClass}">${chosenActionObj.stampText}</div>`
+        : "";
+
+      const articlesHtml = c.articleOptions.map(opt => `
+        <button class="article-option ${ans.selectedArticle === opt.id ? "selected" : ""}"
+                data-art="${opt.id}" ${ans.submitted ? "disabled" : ""}>
+          <strong>${opt.code}</strong>
+          <span>${opt.label}</span>
+        </button>
+      `).join("");
+
+      const actionsHtml = ACTIONS.map(act => `
+        <button class="action-btn ${ans.selectedAction === act.id ? "selected" : ""}"
+                data-act="${act.id}" ${ans.submitted ? "disabled" : ""}>
+          <span class="action-title">${act.title}</span>
+          <span class="action-desc">${act.desc}</span>
+        </button>
+      `).join("");
+
+      let verdictHtml = "";
+      if (ans.submitted) {
+        const isArtRight = ans.selectedArticle === c.correctArticle;
+        const isActRight = ans.selectedAction === c.correctAction;
+        const boxClass = ans.points === 2 ? "correct" : (ans.points === 1 ? "partial" : "wrong");
+        const statusIcon = ans.points === 2 ? "✅ Комплаенс-решение полностью верно!" : (ans.points === 1 ? "⚠️ Частично верно: уточните квалификацию или меру реагирования" : "❌ Нарушение пропущено или квалифицировано неверно");
+
+        const correctActTitle = ACTIONS.find(a => a.id === c.correctAction).title;
+        const correctArtCode = c.articleOptions.find(a => a.id === c.correctArticle).code;
+
+        const nextBtnHtml = activeCaseIndex < CASES.length - 1
+          ? `<button class="btn-primary" id="next-case-btn">Перейти к ситуации № ${activeCaseIndex + 2} →</button>`
+          : `<button class="btn-primary" id="finish-quest-btn">Сформировать итоговое комплаенс-заключение 📋</button>`;
+
+        verdictHtml = `
+          <div class="verdict-box ${boxClass}">
+            <div class="verdict-header">${statusIcon}</div>
+            <p><strong>Правовая оценка:</strong> ${c.verdictTitle}</p>
+            <p style="margin-top:6px; font-size:13.5px;">
+              • Норма Закона: ${isArtRight ? `<span style="color:var(--success)">Верно (${correctArtCode})</span>` : `<span style="color:var(--danger)">Требуется: ${correctArtCode}</span>`}<br>
+              • Мера комплаенс-офицера: ${isActRight ? `<span style="color:var(--success)">Верно (${correctActTitle})</span>` : `<span style="color:var(--danger)">Правильное решение: ${correctActTitle}</span>`}
+            </p>
+            <div class="verdict-quote">${c.legalQuote}</div>
+            <p style="font-size:14px;">${c.explanation}</p>
+            <div class="risk-grid">
+              ${c.risks.map(r => `
+                <div class="risk-item">
+                  <strong>⚠️ ${r.level}</strong>
+                  <span>${r.text}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div style="margin-top: 16px; display:flex; justify-content:flex-end;">
+              ${nextBtnHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      mainStageEl.innerHTML = `
+        <article class="doc-card">
+          ${stampHtml}
+          <div class="doc-header">
+            <div>
+              <div class="doc-org">${c.orgName} • ${c.code}</div>
+              <div class="doc-title">${c.docType}</div>
+            </div>
+            <div class="doc-meta-box">
+              <div><strong>Документ:</strong> ${c.docNumber}</div>
+              <div><strong>Статус:</strong> Антикоррупционная экспертиза</div>
+            </div>
+          </div>
+          <div class="doc-body">
+            ${c.documentHtml}
+          </div>
+          <div class="doc-sign">
+            <span>${c.signer}</span>
+            <span>Проверка: Комплаенс-офицер организации образования</span>
+          </div>
+        </article>
+
+        <section class="decision-panel">
+          <div class="step-block">
+            <div class="step-label">Шаг 1. Квалифицируйте ситуацию по Закону РК «О противодействии коррупции»</div>
+            <div class="article-grid">${articlesHtml}</div>
+          </div>
+
+          <div class="step-block">
+            <div class="step-label">Шаг 2. Вынесите решение комплаенс-офицера</div>
+            <div class="action-grid">${actionsHtml}</div>
+          </div>
+
+          ${!ans.submitted ? `
+            <div class="submit-row">
+              <span style="font-size:13px; color:var(--text-muted);">Выберите применимую статью Закона и процессуальное решение для подписания заключения.</span>
+              <button class="btn-primary" id="submit-decision-btn" ${!(ans.selectedArticle && ans.selectedAction) ? "disabled" : ""}>
+                Вынести комплаенс-резолюцию
+              </button>
+            </div>
+          ` : ""}
+
+          ${verdictHtml}
+        </section>
+      `;
+
+      // Bind events
+      if (!ans.submitted) {
+        mainStageEl.querySelectorAll(".article-option").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ans.selectedArticle = btn.dataset.art;
+            renderCaseStage();
+          });
+        });
+
+        mainStageEl.querySelectorAll(".action-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            ans.selectedAction = btn.dataset.act;
+            renderCaseStage();
+          });
+        });
+
+        const submitBtn = document.getElementById("submit-decision-btn");
+        if (submitBtn) {
+          submitBtn.addEventListener("click", () => {
+            if (!ans.selectedArticle || !ans.selectedAction) return;
+            ans.submitted = true;
+            let pts = 0;
+            if (ans.selectedArticle === c.correctArticle) pts += 1;
+            if (ans.selectedAction === c.correctAction) pts += 1;
+            ans.points = pts;
+            renderAll();
+          });
+        }
+      } else {
+        const nextBtn = document.getElementById("next-case-btn");
+        if (nextBtn) {
+          nextBtn.addEventListener("click", () => {
+            activeCaseIndex += 1;
+            renderAll();
+          });
+        }
+        const finishBtn = document.getElementById("finish-quest-btn");
+        if (finishBtn) {
+          finishBtn.addEventListener("click", () => {
+            currentView = "report";
+            renderAll();
+          });
+        }
+      }
+    }
+
+    function renderReportStage() {
+      const completed = Object.values(userAnswers).filter(a => a.submitted).length;
+      const totalPoints = Object.values(userAnswers).reduce((sum, a) => sum + a.points, 0);
+      const maxPoints = CASES.length * 2;
+      const pct = Math.round((totalPoints / maxPoints) * 100);
+
+      let levelLabel = "Критический уровень рисков (требуется повторный аудит)";
+      if (pct >= 90) levelLabel = "Эксперт антикоррупционного комплаенса (Образцовый контроль)";
+      else if (pct >= 70) levelLabel = "Надежный комплаенс-контроль (Базовый уровень соответствия)";
+      else if (pct >= 40) levelLabel = "Повышенный коррупционный риск (Есть пропущенные нарушения)";
+
+      const rowsHtml = CASES.map(c => {
+        const ans = userAnswers[c.id];
+        const correctArt = c.articleOptions.find(a => a.id === c.correctArticle).code;
+        const correctAct = ACTIONS.find(a => a.id === c.correctAction).title;
+        let userStatus = "Не проверено";
+        if (ans.submitted) {
+          const userAct = ACTIONS.find(a => a.id === ans.selectedAction).title;
+          userStatus = `${userAct} (${ans.points}/2 б.)`;
+        }
+        return `
+          <tr>
+            <td><strong>${c.id}. ${c.shortTitle}</strong><br><span style="font-size:12px; color:#94a3b8;">${c.docNumber}</span></td>
+            <td>${correctArt}</td>
+            <td>${correctAct}</td>
+            <td>${userStatus}</td>
+          </tr>
+        `;
+      }).join("");
+
+      mainStageEl.innerHTML = `
+        <div class="report-card">
+          <div class="report-banner">
+            <div>
+              <span style="font-size:12px; text-transform:uppercase; color:var(--accent-gold); font-weight:700;">Сводный протокол внутренней проверки</span>
+              <h2 style="font-size:22px; margin:4px 0;">Итоговое заключение антикоррупционной комплаенс-службы</h2>
+              <p style="font-size:14px; color:var(--text-muted);">Квалификационный статус: <strong style="color:#fff;">${levelLabel}</strong></p>
+            </div>
+            <div class="score-circle">
+              <span class="num">${pct}%</span>
+              <span style="font-size:12px; color:var(--text-muted);">${totalPoints} из ${maxPoints} баллов</span>
+            </div>
+          </div>
+
+          <div class="officer-inputs no-print">
+            <div>
+              <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">ФИО руководителя / комплаенс-офицера:</label>
+              <input type="text" id="officer-name" placeholder="Например: Жумабаев А.К." />
+            </div>
+            <div>
+              <label style="font-size:12px; color:var(--text-muted); display:block; margin-bottom:4px;">Наименование организации образования:</label>
+              <input type="text" id="school-name" placeholder="Например: КГУ «Средняя школа № 1»" />
+            </div>
+          </div>
+
+          <p style="font-size:14px; margin-bottom:12px;">
+            Проверено материалов: <strong>${completed} из ${CASES.length}</strong>. Дата формирования протокола: <strong>${new Date().toLocaleDateString("ru-RU")}</strong>.
+          </p>
+
+          <table class="summary-table">
+            <thead>
+              <tr>
+                <th>Проверяемая ситуация</th>
+                <th>Норма Закона РК</th>
+                <th>Эталонное решение</th>
+                <th>Ваше решение</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+          </table>
+
+          <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between;" class="no-print">
+            <button class="btn-secondary" id="reset-sim-btn">🔄 Пройти проверку заново</button>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button class="btn-secondary" id="copy-report-btn">📋 Скопировать сводку</button>
+              <button class="btn-primary" onclick="window.print()">🖨️ Распечатать заключение</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("reset-sim-btn").addEventListener("click", () => {
+        CASES.forEach(c => {
+          userAnswers[c.id] = { selectedArticle: null, selectedAction: null, submitted: false, points: 0 };
+        });
+        activeCaseIndex = 0;
+        currentView = "case";
+        renderAll();
+      });
+
+      document.getElementById("copy-report-btn").addEventListener("click", () => {
+        const name = document.getElementById("officer-name").value || "Комплаенс-офицер школы";
+        const school = document.getElementById("school-name").value || "Организация образования РК";
+        const text = [
+          `ЗАКЛЮЧЕНИЕ АНТИКОРРУПЦИОННОЙ КОМПЛАЕНС-СЛУЖБЫ`,
+          `Организация: ${school}`,
+          `Проверяющий: ${name}`,
+          `Индекс комплаенс-точности: ${pct}% (${totalPoints}/${maxPoints} баллов)`,
+          `Статус: ${levelLabel}`,
+          ...CASES.map(c => {
+            const ans = userAnswers[c.id];
+            const act = ans.submitted ? ACTIONS.find(a => a.id === ans.selectedAction).title : "Не проверено";
+            return `- Кейс ${c.id} (${c.shortTitle}): ${act} [${ans.points}/2 б.]`;
+          })
+        ].join("\n");
+
+        navigator.clipboard.writeText(text).then(() => {
+          alert("Сводка комплаенс-заключения скопирована в буфер обмена!");
+        });
+      });
+    }
+
+    function renderAll() {
+      updateHud();
+      renderSidebar();
+      if (currentView === "case") {
+        renderCaseStage();
+      } else {
+        renderReportStage();
+      }
+    }
+
+    // Init
+    renderLawDrawer();
+    renderAll();
+  </script>
+</body>
+</html>

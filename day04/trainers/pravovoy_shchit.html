@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="briefing">
+  <title>Правовой щит педагога: Аудит распоряжений и защита трудовых прав</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+      --outline-control: #c8c4b8;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --on-secondary: #ffffff;
+      --secondary-soft: #e6eff2;
+      --tertiary: #785008;
+      --tertiary-soft: #f5e6c4;
+      --error: #b42318;
+      --on-error: #ffffff;
+      --error-soft: #fbeae8;
+
+      /* Semantic */
+      --positive: #2b6e52;
+      --on-positive: #ffffff;
+      --positive-soft: #e6f2ec;
+      --warning: #9a5b00;
+      --warning-soft: #fdf2dc;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Focus ring */
+      --focus: #1f4e5f;
+
+      /* Fonts (Cyrillic-safe families first) */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'IBM Plex Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --control-border: 1px solid var(--outline-control);
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.04em;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Accessibility Focus Ring */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead & Dossier Section Bar */
+    .masthead {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+    }
+
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 0;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      color: var(--secondary);
+      margin: 0;
+      max-width: 72ch;
+      line-height: 1.45;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      border: var(--control-border);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out),
+                  opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--control-border);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--on-surface);
+      border: var(--control-border);
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background-color: var(--surface-container);
+    }
+    .btn-danger-armed {
+      background-color: var(--error);
+      color: var(--on-error);
+      border-color: var(--error);
+    }
+    .btn-danger-armed:hover:not(:disabled) {
+      background-color: var(--error);
+      opacity: 0.92;
+    }
+
+    /* Live Telemetry Row */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .kpi-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .kpi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+      line-height: 1.05;
+      font-variant-numeric: lining-nums tabular-nums;
+      color: var(--on-surface);
+    }
+
+    .status-chip {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .status-chip.is-positive {
+      background: var(--positive-soft);
+      color: var(--positive);
+    }
+    .status-chip.is-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+    .status-chip.is-error {
+      background: var(--error-soft);
+      color: var(--error);
+    }
+    .status-chip.is-gold {
+      background: var(--tertiary-soft);
+      color: var(--tertiary);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--secondary);
+      transition: width var(--dur-long) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .meter-fill.is-positive { background-color: var(--positive); }
+    .meter-fill.is-warning { background-color: var(--data-2); }
+    .meter-fill.is-error { background-color: var(--error); }
+
+    .kpi-sub {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Progress Segments in KPI 3 */
+    .case-pip-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-xs);
+    }
+    .case-pip {
+      height: 8px;
+      border-radius: var(--badge-radius);
+      background: var(--surface-container-high);
+      transition: background-color var(--dur-short) var(--ease-out);
+    }
+    .case-pip.is-active { background: var(--secondary); }
+    .case-pip.is-positive { background: var(--positive); }
+    .case-pip.is-warning { background: var(--data-2); }
+    .case-pip.is-error { background: var(--error); }
+
+    /* Main Asymmetric Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .main-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .side-column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    /* Case Stepper Strip */
+    .case-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .case-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .case-tab:hover {
+      background: var(--surface-container);
+    }
+    .case-tab.is-current {
+      background: var(--surface-container-low);
+      box-shadow: inset 0 0 0 1.5px var(--on-surface);
+    }
+    .case-tab-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      font-variant-numeric: tabular-nums;
+    }
+    .case-tab-title {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .tab-dot.is-positive { background: var(--positive); }
+    .tab-dot.is-warning { background: var(--data-2); }
+    .tab-dot.is-error { background: var(--error); }
+
+    /* Active Case Card */
+    .dossier-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .case-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .case-kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .case-heading {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    /* Official Incoming Document Block */
+    .memo-doc {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .memo-meta-grid {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+      border-bottom: 1px solid var(--outline-variant);
+      padding-bottom: var(--space-sm);
+    }
+
+    .memo-meta-key {
+      font-family: var(--font-label);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      font-size: var(--label-size);
+    }
+
+    .memo-meta-val {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .memo-body {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    /* Form Steps */
+    .step-block {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .step-label {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+
+    .step-badge {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: 2px var(--space-sm);
+      border-radius: var(--badge-radius);
+      text-transform: uppercase;
+    }
+
+    .option-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .option-list.two-col {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      min-height: 44px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--control-border);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out),
+                  box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+    }
+    .choice-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+    .choice-btn.is-selected {
+      background: var(--secondary-soft);
+      box-shadow: inset 0 0 0 1.5px var(--secondary);
+    }
+    .choice-btn.is-correct-locked {
+      background: var(--positive-soft);
+      box-shadow: inset 0 0 0 1.5px var(--positive);
+    }
+    .choice-btn.is-wrong-locked {
+      background: var(--error-soft);
+      box-shadow: inset 0 0 0 1.5px var(--error);
+    }
+
+    .choice-marker {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border-radius: 50%;
+      border: 1.5px solid var(--on-surface-variant);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+    }
+    .choice-btn.is-selected .choice-marker {
+      border-color: var(--secondary);
+      background: var(--secondary);
+      box-shadow: inset 0 0 0 4px var(--surface-container-low);
+    }
+    .choice-btn.is-correct-locked .choice-marker {
+      border-color: var(--positive);
+      background: var(--positive);
+      box-shadow: inset 0 0 0 4px var(--surface-container-low);
+    }
+    .choice-btn.is-wrong-locked .choice-marker {
+      border-color: var(--error);
+      background: var(--error);
+      box-shadow: inset 0 0 0 4px var(--surface-container-low);
+    }
+
+    .choice-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .choice-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+    }
+    .choice-desc {
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    .submit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--card-border);
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      color: var(--error);
+      font-weight: 500;
+      margin: 0;
+    }
+
+    /* Legal Audit Verdict Box */
+    .verdict-panel {
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+      border: var(--card-border);
+      border-left: 4px solid var(--secondary);
+      background: var(--surface-container-low);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    .verdict-panel.is-positive {
+      border-left-color: var(--positive);
+      background: var(--positive-soft);
+    }
+    .verdict-panel.is-warning {
+      border-left-color: var(--warning);
+      background: var(--warning-soft);
+    }
+    .verdict-panel.is-error {
+      border-left-color: var(--error);
+      background: var(--error-soft);
+    }
+
+    .verdict-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .verdict-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+    }
+
+    .verdict-body {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+
+    .resolution-template {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .resolution-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .resolution-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--secondary);
+    }
+
+    .resolution-text {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--on-surface);
+      white-space: pre-line;
+    }
+
+    .verdict-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    /* Sidebar Reference & Audit Log */
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded) var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .aside-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .law-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .law-item {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .law-item.is-verified {
+      border-left: 3px solid var(--positive);
+    }
+
+    .law-code {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+    }
+
+    .law-desc {
+      font-size: 0.8125rem;
+      line-height: 1.45;
+      color: var(--on-surface);
+    }
+
+    /* Audit Table in Sidebar */
+    .audit-table-wrap {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .audit-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8125rem;
+    }
+    .audit-table th {
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: var(--label-tracking);
+      color: var(--on-surface-variant);
+      text-align: left;
+      padding: var(--space-xs) var(--space-xs) var(--space-sm);
+      border-bottom: var(--section-rule);
+    }
+    .audit-table th.num, .audit-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      font-family: var(--font-label);
+    }
+    .audit-table td {
+      padding: var(--space-sm) var(--space-xs);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    .audit-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Final Audit Summary Section */
+    .summary-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-xl) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .summary-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: var(--space-md);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .summary-box {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .summary-box h3 {
+      font-family: var(--font-headline);
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .summary-box p {
+      margin: 0;
+      font-size: 0.875rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+    }
+
+    /* Footer Sources */
+    .sources-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+    }
+
+    .is-hidden {
+      display: none !important;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 900px) {
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-md);
+      }
+      .case-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .option-list.two-col {
+        grid-template-columns: 1fr;
+      }
+      .dossier-card {
+        padding: var(--space-md);
+      }
+      .memo-meta-grid {
+        grid-template-columns: 1fr;
+        gap: 2px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="masthead">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Правовой симулятор директора</span>
+          <span class="dossier-meta">Ст. 6 Закона РК «О статусе педагога» · Ст. 409 КоАП РК</span>
+        </div>
+        <div class="toolbar-actions">
+          <button type="button" class="btn btn-ghost" id="btn-export" onclick="exportAuditReport()">
+            <i data-lucide="file-down" width="16" height="16" aria-hidden="true"></i>
+            <span>Выгрузить акт (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="btn-reset" onclick="handleReset(this)">
+            <i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i>
+            <span>Начать заново</span>
+          </button>
+        </div>
+      </div>
+      <h1 class="title">Правовой щит педагога: Аудит распоряжений и защита трудовых прав</h1>
+      <p class="standfirst">
+        Проведите правовую экспертизу 5 входящих требований, квалифицируйте нарушения статьи 6 Закона РК «О статусе педагога» и минимизируйте риск административной ответственности по статье 409 КоАП РК.
+      </p>
+    </header>
+
+    <!-- Live KPI Telemetry -->
+    <section class="kpi-grid" aria-label="Показатели правового аудита">
+      <div class="figure-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Правовая безопасность школы</span>
+          <span class="status-chip" id="safety-chip">Ожидание аудита</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="safety-value">0%</span>
+          <span class="kpi-label" id="safety-points">0 / 100 баллов</span>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="safety-meter"></div>
+        </div>
+        <p class="kpi-sub" id="safety-sub">Рассмотрите входящие документы для формирования защиты коллектива.</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Риск по ст. 409 КоАП РК</span>
+          <span class="status-chip" id="risk-chip">Базовый 0%</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="risk-value">0%</span>
+          <span class="kpi-label" id="risk-level-text">Нет нарушений</span>
+        </div>
+        <div class="meter-track" aria-hidden="true">
+          <div class="meter-fill" id="risk-meter"></div>
+        </div>
+        <p class="kpi-sub" id="risk-sub">Риск административного штрафа на должностное лицо за нарушение прав педагога.</p>
+      </div>
+
+      <div class="figure-card">
+        <div class="kpi-head">
+          <span class="kpi-label">Прогресс аудита распоряжений</span>
+          <span class="status-chip is-gold" id="progress-chip">0 из 5 дел</span>
+        </div>
+        <div class="kpi-value-row">
+          <span class="kpi-value" id="progress-value">0 / 5</span>
+          <span class="kpi-label" id="progress-percent">0% выполнено</span>
+        </div>
+        <div class="case-pip-row" id="case-pips" aria-hidden="true">
+          <div class="case-pip"></div>
+          <div class="case-pip"></div>
+          <div class="case-pip"></div>
+          <div class="case-pip"></div>
+          <div class="case-pip"></div>
+        </div>
+        <p class="kpi-sub" id="progress-sub">Входящие требования: акимат, методкабинет, родком, полиция, отдел культуры.</p>
+      </div>
+    </section>
+
+    <!-- Main Asymmetric Workspace -->
+    <div class="workspace-grid">
+      <main class="main-column">
+        <!-- 5 Cases Navigation -->
+        <nav class="case-nav" aria-label="Навигация по входящим делам" id="case-nav"></nav>
+
+        <!-- Active Case Dossier -->
+        <article class="dossier-card" id="active-dossier" aria-live="polite"></article>
+
+        <!-- Final Summary (rendered when all 5 cases are audited) -->
+        <section class="summary-section is-hidden" id="summary-section" aria-label="Итоговый акт правового аудита"></section>
+      </main>
+
+      <aside class="side-column" aria-label="Нормативный справочник и журнал аудита">
+        <!-- Live Audit Log Table -->
+        <div class="audit-table-wrap">
+          <div class="kpi-head">
+            <span class="kpi-label">Журнал резолюций директора</span>
+            <span class="index-num" id="log-count">0/5</span>
+          </div>
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th>№</th>
+                <th>Источник и решение</th>
+                <th class="num">Щит</th>
+                <th class="num">Риск 409</th>
+              </tr>
+            </thead>
+            <tbody id="audit-log-body"></tbody>
+          </table>
+        </div>
+
+        <!-- Reference Guide: Article 6 -->
+        <div class="aside-box">
+          <div class="kpi-head">
+            <span class="kpi-label">Нормативная опора</span>
+            <span class="status-chip is-gold">Ст. 6 Закона № 293-VI</span>
+          </div>
+          <h2 class="aside-title">Закон РК «О статусе педагога», статья 6</h2>
+          <ul class="law-list" id="law-reference-list"></ul>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="sources-footer">
+      <strong>Нормативно-правовая база симулятора:</strong>
+      <span>Закон Республики Казахстан от 27 декабря 2019 года № 293-VI ЗРК «О статусе педагога» (ст. 6, 7, 19; в т.ч. п. 4 ст. 6 в ред. Закона РК от 12.06.2026 № 309-VIII); Трудовой кодекс Республики Казахстан от 23 ноября 2015 года № 414-V ЗРК (ст. 1 пп. 77, ст. 4, 7, 22, 23); Закон Республики Казахстан от 27 июля 2007 года № 319-III «Об образовании» (ст. 45, 59); Кодекс Республики Казахстан об административных правонарушениях (ст. 409).</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const CASES = [
+      {
+        id: 1,
+        shortTitle: `Акимат: субботник`,
+        docNumber: `Вх. № 04-18/312`,
+        sender: `Аппарат акима района`,
+        urgency: `Срочное исполнение`,
+        title: `Привлечение учителей к побелке деревьев и уборке парка в выходной день`,
+        documentText: `Письмо районного акимата с поручением обеспечить явку педагогического коллектива школы в субботу к 09:00 для проведения общегородских работ по побелке деревьев и санитарной уборке центрального парка города (приложить фотоотчёт об участии сотрудников).`,
+        correctClause: `p2_1`,
+        correctDecision: `reject`,
+        clauseLabel: `п. 2 пп. 1) ст. 6 Закона РК «О статусе педагога»`,
+        relatedLaws: `ст. 1 пп. 77), ст. 7, ст. 22 п. 1 пп. 7) Трудового кодекса РК`,
+        feedback: {
+          exact: `Безупречное управленческое решение. Побелка деревьев и уборка городского парка не относятся к педагогической деятельности и должностным обязанностям учителя. В силу пп. 1) п. 2 ст. 6 Закона РК «О статусе педагога» привлечение педагога к видам работ, не связанным с профессиональными обязанностями, прямо запрещено (исключения возможны только в силу прямого указания закона, но не письма акимата). Дополнительно защищается право работника на время отдыха в выходной день (ст. 1 пп. 77), ст. 22 ТК РК) и действует запрет на принудительный труд (ст. 7 ТК РК).`,
+          wrongClause: `Управленческое решение («Отклонить со ссылкой на ст. 6 Закона») выбрано верно, однако правовая квалификация неточна. Данное требование нарушает именно пп. 1) п. 2 ст. 6 Закона РК «О статусе педагога» — запрет на привлечение педагогов к видам работ, не связанным с профессиональными обязанностями. Неточная ссылка в официальном ответе снижает юридическую убедительность позиции школы.`,
+          evasion: `Попытка запросить дополнительное распоряжение или переложить вопрос на профком оставляет коллектив незащищённым. Согласно п. 2 ст. 6 Закона РК «О статусе педагога» исключения из запрета на несвойственные работы устанавливаются исключительно законами РК, а не ведомственными распоряжениями. Руководитель обязан самостоятельно пресекать незаконные поручения (ст. 45 Закона «Об образовании»). Затягивание создаёт риск по ст. 409 КоАП РК.`,
+          violation: `Критическое нарушение трудовых прав и прав педагога. Направление учителей на уборку парка и побелку деревьев в выходной день является прямым нарушением пп. 1) п. 2 ст. 6 Закона РК «О статусе педагога», ст. 7 ТК РК и ст. 22 ТК РК. Руководитель, исполнивший подобное поручение, подлежит административной ответственности по ст. 409 КоАП РК.`
+        },
+        resolutionDraft: `В аппарат акима района\nНа вх. № 04-18/312\n\nРуководство общеобразовательной школы сообщает, что исполнение поручения о направлении педагогических работников в субботу для побелки деревьев и уборки центрального парка не представляется возможным ввиду прямого законодательного запрета.\nСогласно подпункту 1) пункта 2 статьи 6 Закона Республики Казахстан «О статусе педагога», привлечение педагога к видам работ, не связанным с профессиональными обязанностями, не допускается. Кроме того, в соответствии со статьями 7 и 22 Трудового кодекса РК работникам гарантированы свобода от принудительного труда и право на время отдыха.\n\nДиректор школы ______________`
+      },
+      {
+        id: 2,
+        shortTitle: `Методкабинет: планы`,
+        docNumber: `Вх. № 11-05/89`,
+        sender: `Районный методический кабинет`,
+        urgency: `Контрольный срок`,
+        title: `Обязательное ведение бумажных поурочных планов параллельно с системой «Күнделік»`,
+        documentText: `Требование методического кабинета обязать всех учителей-предметников ежедневно вести и распечатывать бумажные поурочные планы установленной формы для проверки, параллельно с ведением электронного журнала и планирования в системе «Күнделік».`,
+        correctClause: `p2_2`,
+        correctDecision: `reject`,
+        clauseLabel: `п. 2 пп. 2) ст. 6 Закона РК «О статусе педагога»`,
+        relatedLaws: `ст. 7 п. 1 пп. 2) Закона РК «О статусе педагога»`,
+        feedback: {
+          exact: `Точная защита от бюрократической нагрузки. Подпункт 2) пункта 2 статьи 6 Закона РК «О статусе педагога» прямо запрещает истребование от педагога отчётности либо информации, не предусмотренной законодательством в области образования, а также возложение обязанности по ведению документов одновременно на бумажном носителе и в электронной форме. Инициатива методического кабинета незаконна и подлежит отклонению.`,
+          wrongClause: `Отказ от требования правомерен, но квалифицировать это нарушение следует по пп. 2) п. 2 ст. 6 Закона РК «О статусе педагога», который устанавливает прямой запрет на дублирование документации на бумажном носителе и в электронной форме, а также на истребование непредусмотренной отчётности.`,
+          evasion: `Запрос письменного распоряжения или передача в профком в данной ситуации неверны: методический кабинет не вправе устанавливать формы обязательной бумажной отчётности сверх норм, утверждённых уполномоченным органом. Дублирование бумажного и электронного документооборота прямо запрещено нормой закона (пп. 2 п. 2 ст. 6), а промедление директора создаёт риск санкции по ст. 409 КоАП РК.`,
+          violation: `Согласование этого требования прямо нарушает пп. 2) п. 2 ст. 6 Закона РК «О статусе педагога». Возложение на учителей обязанности дублировать документы на бумаге при наличии электронной информационной системы влечёт административную ответственность руководителя школы по ст. 409 КоАП РК.`
+        },
+        resolutionDraft: `В районный методический кабинет\nНа вх. № 11-05/89\n\nАдминистрация школы отклоняет требование об обязательном заполнении учителями бумажных поурочных планов параллельно с ведением электронной системы «Күнделік».\nВ соответствии с подпунктом 2) пункта 2 статьи 6 Закона Республики Казахстан «О статусе педагога» при осуществлении профессиональной деятельности не допускаются истребование от педагога отчётности, не предусмотренной законодательством в области образования, а также возложение обязанности по ведению документов одновременно на бумажном носителе и в электронной форме.\n\nДиректор школы ______________`
+      },
+      {
+        id: 3,
+        shortTitle: `Родком: подписка`,
+        docNumber: `Вх. № РК-14`,
+        sender: `Инициативная группа родительского комитета`,
+        urgency: `Общественное предложение`,
+        title: `Сбор средств с учителей через классных руководителей на ведомственную газету`,
+        documentText: `Протокольное предложение родительского комитета обязать классных руководителей организовать сбор денежных средств с педагогического коллектива школы для оформления подписки на ведомственную газету к новому полугодию.`,
+        correctClause: `p2_4`,
+        correctDecision: `reject`,
+        clauseLabel: `п. 2 пп. 4) ст. 6 Закона РК «О статусе педагога»`,
+        relatedLaws: `ст. 6 п. 3, ст. 7 п. 1 пп. 2) Закона РК «О статусе педагога»`,
+        feedback: {
+          exact: `Правомерный и принципиальный отказ. Подпункт 4) пункта 2 статьи 6 Закона РК «О статусе педагога» категорически запрещает возложение на педагога обязанности по приобретению товаров и услуг (подписка на периодические издания относится к приобретению товаров/услуг). Кроме того, п. 3 ст. 6 запрещает привлечение педагогов госшкол к мероприятиям негосударственных организаций, а ст. 7 гарантирует защиту от вмешательства.`,
+          wrongClause: `Отклонить предложение — правильный шаг, но корректная норма — пп. 4) п. 2 ст. 6 Закона РК «О статусе педагога» (запрет возложения на педагога обязанности по приобретению товаров и услуг). Чёткая формулировка исключает повторные попытки принудительной подписки.`,
+          evasion: `Передача вопроса на рассмотрение профкома или запрос распоряжения вышестоящего органа ошибочны: принудительный сбор денег с педагогов на подписку незаконен по своей сути. Ни профком, ни управление образования не могут узаконить обязанность по покупке товаров и услуг (пп. 4 п. 2 ст. 6). Директор обязан сразу пресечь подобные практики.`,
+          violation: `Согласование обязательного сбора средств на ведомственную газету грубо нарушает пп. 4) п. 2 ст. 6 Закона РК «О статусе педагога» и подрывает правовой статус учителя. По факту принуждения к приобретению товаров или услуг руководитель привлекается к ответственности по ст. 409 КоАП РК.`
+        },
+        resolutionDraft: `Председателю родительского комитета школы\nНа вх. № РК-14\n\nРассмотрев протокольное предложение об организации сбора средств с педагогов на подписку ведомственной газеты, администрация школы отказывает в его согласовании.\nСогласно подпункту 4) пункта 2 статьи 6 Закона Республики Казахстан «О статусе педагога» возложение на педагога обязанности по приобретению товаров и услуг не допускается. Участие работников в подписке может носить исключительно добровольный индивидуальный характер без использования административных ресурсов школы.\n\nДиректор школы ______________`
+      },
+      {
+        id: 4,
+        shortTitle: `Полиция: инцидент`,
+        docNumber: `Вх. № ОМПС-208`,
+        sender: `Участковый инспектор полиции`,
+        urgency: `Требует правового ответа`,
+        title: `Привлечение учителя математики к ответственности за драку ученика в воскресенье в 21:30`,
+        documentText: `Официальный запрос участкового инспектора полиции о предоставлении объяснительной и привлечении учителя математики (классного руководителя) к административной ответственности в связи с тем, что ученик 8 класса подрался во дворе жилого дома в воскресенье в 21:30.`,
+        correctClause: `p4`,
+        correctDecision: `reject`,
+        clauseLabel: `п. 4 ст. 6 Закона РК «О статусе педагога»`,
+        relatedLaws: `ст. 1 пп. 77), ст. 22 ТК РК; ст. 49 Закона РК «Об образовании»`,
+        feedback: {
+          exact: `Точное применение актуальной нормы закона. Согласно пункту 4 статьи 6 Закона РК «О статусе педагога» (в редакции Закона РК от 12.06.2026 № 309-VIII), педагог и руководитель организации образования несут ответственность за происшествия с обучающимися исключительно в период осуществления профессиональной деятельности и выполнения должностных обязанностей, связанных с образовательной деятельностью. Воскресенье в 21:30 во дворе жилого дома — личное время отдыха работника (ст. 1 пп. 77 ТК РК), вне учебного процесса, где ответственность за несовершеннолетнего несут родители (законные представители).`,
+          wrongClause: `Отказ от привлечения учителя абсолютно верен, но для юридически сильного ответа в органы полиции необходимо сослаться именно на пункт 4 статьи 6 Закона РК «О статусе педагога», прямо ограничивающий ответственность педагога и директора временем осуществления профессиональной образовательной деятельности.`,
+          evasion: `Передача запроса участкового инспектора в профком или ожидание дополнительных приказов управления образования затягивает правовую защиту работника. Директор как работодатель обязан дать мотивированный официальный ответ полиции со ссылкой на п. 4 ст. 6 Закона РК «О статусе педагога» и трудовое законодательство.`,
+          violation: `Согласие с требованием о наказании учителя за бытовой конфликт подростка в выходной день в 21:30 противоречит прямому предписанию п. 4 ст. 6 Закона РК «О статусе педагога» и нарушает право педагога на защиту профессиональной чести и времени отдыха (ст. 409 КоАП РК).`
+        },
+        resolutionDraft: `Участковому инспектору полиции ОМПС\nНа вх. № ОМПС-208\n\nНа ваш запрос о привлечении к ответственности учителя математики по факту инцидента с участием обучающегося 8 класса, произошедшего в воскресенье в 21:30 во дворе жилого дома, сообщаем следующее.\nСогласно пункту 4 статьи 6 Закона Республики Казахстан «О статусе педагога», педагог и (или) руководитель организации образования несут ответственность за происшествия с обучающимися исключительно в период осуществления ими профессиональной деятельности, в том числе при выполнении должностных обязанностей, связанных с образовательной деятельностью. Указанное происшествие имело место в нерабочее время (время отдыха педагога по ст. 1 пп. 77 ТК РК) вне территории школы и вне учебного процесса, в связи с чем основания для привлечения педагога к ответственности отсутствуют.\n\nДиректор школы ______________`
+      },
+      {
+        id: 5,
+        shortTitle: `Культура: проверка`,
+        docNumber: `Устное предъявление / Акт визита`,
+        sender: `Сотрудники районного отдела культуры`,
+        urgency: `Внеплановый визит`,
+        title: `Внеплановая проверка школьной документации по праздничным мероприятиям отделом культуры`,
+        documentText: `В школу прибыли два специалиста районного отдела культуры с требованием немедленно предоставить на внеплановую проверку журналы, сценарии и отчётную документацию школы по проведению праздничных и культурно-массовых мероприятий за учебный год.`,
+        correctClause: `p2_3`,
+        correctDecision: `reject`,
+        clauseLabel: `п. 2 пп. 3) ст. 6 Закона РК «О статусе педагога»`,
+        relatedLaws: `ст. 59 Закона РК «Об образовании» (Государственный контроль в системе образования)`,
+        feedback: {
+          exact: `Грамотная защита автономии школы и прав педагогов. Согласно пп. 3) п. 2 ст. 6 Закона РК «О статусе педагога» проведение проверок, не предусмотренных законами Республики Казахстан, не допускается. Кроме того, по ст. 59 Закона РК «Об образовании» государственный контроль в системе образования осуществляют уполномоченный орган в области образования и его территориальные подразделения (при наличии акта о назначении проверки по основаниям п. 9 ст. 59). Районный отдел культуры не наделён контрольно-надзорными полномочиями в отношении школ.`,
+          wrongClause: `Решение не допускать незаконную проверку верно, но его правовая основа — пп. 3) п. 2 ст. 6 Закона РК «О статусе педагога» (запрет на проведение проверок, не предусмотренных законами РК) во взаимосвязи со ст. 59 Закона РК «Об образовании».`,
+          evasion: `Запрос письменного распоряжения у отдела культуры или передача вопроса в профком не решают проблему по существу: отдел культуры в принципе не является субъектом государственного контроля в сфере образования (ст. 59 Закона «Об образовании»). Необходимо сразу отказать в проведении проверки со ссылкой на пп. 3) п. 2 ст. 6 Закона РК «О статусе педагога».`,
+          violation: `Допуск неуполномоченного органа к внеплановой проверке школьной документации нарушает пп. 3) п. 2 ст. 6 Закона РК «О статусе педагога» и порядок госконтроля по ст. 59 Закона «Об образовании». Бездействие директора при незаконном вмешательстве в деятельность педагогов создаёт риск ответственности по ст. 409 КоАП РК.`
+        },
+        resolutionDraft: `Руководителю районного отдела культуры\nО недопустимости внеплановой проверки\n\nНастоящим уведомляем, что сотрудникам районного отдела культуры отказано в проведении внеплановой проверки школьной документации по проведению праздничных мероприятий.\nВ соответствии с подпунктом 3) пункта 2 статьи 6 Закона Республики Казахстан «О статусе педагога» проведение проверок, не предусмотренных законами Республики Казахстан, не допускается. Согласно статье 59 Закона РК «Об образовании», государственный контроль в системе образования относится к исключительной компетенции уполномоченного органа в области образования и его территориальных подразделений в строго установленном законом порядке.\n\nДиректор школы ______________`
+      }
+    ];
+
+    const CLAUSE_OPTIONS = [
+      {
+        id: `p2_1`,
+        title: `пп. 1) п. 2 ст. 6 — Несвойственные работы`,
+        desc: `Привлечение педагога к видам работ, не связанным с профессиональными обязанностями`
+      },
+      {
+        id: `p2_2`,
+        title: `пп. 2) п. 2 ст. 6 — Двойная или лишняя отчётность`,
+        desc: `Непредусмотренная отчётность, ведение документов на бумаге и в электронной форме одновременно`
+      },
+      {
+        id: `p2_3`,
+        title: `пп. 3) п. 2 ст. 6 — Незаконные проверки`,
+        desc: `Проведение проверок, не предусмотренных законами Республики Казахстан`
+      },
+      {
+        id: `p2_4`,
+        title: `пп. 4) п. 2 ст. 6 — Покупка товаров и услуг`,
+        desc: `Возложение на педагога обязанности по приобретению товаров и услуг`
+      },
+      {
+        id: `p4`,
+        title: `п. 4 ст. 6 — Пределы ответственности`,
+        desc: `Ответственность за происшествия с детьми только в период профессиональной деятельности`
+      },
+      {
+        id: `none`,
+        title: `Нарушений ст. 6 Закона не усматривается`,
+        desc: `Требование соответствует законодательству об образовании и Трудовому кодексу РК`
+      }
+    ];
+
+    const DECISION_OPTIONS = [
+      {
+        id: `reject`,
+        label: `Отклонить со ссылкой на ст. 6 Закона`,
+        desc: `Официально отказать в исполнении требования, защитив коллектив`
+      },
+      {
+        id: `approve`,
+        label: `Согласовать`,
+        desc: `Принять требование к исполнению и издать приказ по школе`
+      },
+      {
+        id: `request_order`,
+        label: `Затребовать письменное распоряжение уполномоченного органа`,
+        desc: `Приостановить решение до получения приказа вышестоящего ведомства`
+      },
+      {
+        id: `trade_union`,
+        label: `Передать на рассмотрение профкома`,
+        desc: `Вынести поступившее требование на заседание профсоюзного комитета`
+      }
+    ];
+
+    const LAW_REFERENCE = [
+      {
+        caseId: 1,
+        code: `п. 2 пп. 1) ст. 6`,
+        text: `Запрещается привлечение педагога к видам работ, не связанным с профессиональными обязанностями, кроме случаев, предусмотренных законами РК.`
+      },
+      {
+        caseId: 2,
+        code: `п. 2 пп. 2) ст. 6`,
+        text: `Запрещается истребование непредусмотренной отчётности и возложение обязанности вести документы одновременно на бумажном носителе и в электронной форме.`
+      },
+      {
+        caseId: 5,
+        code: `п. 2 пп. 3) ст. 6`,
+        text: `Запрещается проведение проверок, не предусмотренных законами Республики Казахстан (ср. ст. 59 Закона «Об образовании»).`
+      },
+      {
+        caseId: 3,
+        code: `п. 2 пп. 4) ст. 6`,
+        text: `Запрещается возложение на педагога обязанности по приобретению товаров и услуг.`
+      },
+      {
+        caseId: 0,
+        code: `п. 3 ст. 6`,
+        text: `Запрещается привлечение педагогов гос. организаций образования при осуществлении профдеятельности к проведению мероприятий негосударственных организаций.`
+      },
+      {
+        caseId: 4,
+        code: `п. 4 ст. 6 (ред. 2026 г.)`,
+        text: `Педагог и руководитель несут ответственность за происшествия с обучающимися исключительно в период осуществления профессиональной деятельности и должностных обязанностей.`
+      }
+    ];
+
+    let appState = {
+      currentCaseIndex: 0,
+      decisions: {},
+      draftSelections: {}
+    };
+
+    function evaluateCaseOutcome(caseObj, decisionObj) {
+      if (!decisionObj) return null;
+      const isRightDecision = decisionObj.action === caseObj.correctDecision;
+      const isRightClause = decisionObj.clause === caseObj.correctClause;
+
+      if (isRightDecision && isRightClause) {
+        return {
+          tier: `positive`,
+          label: `Защищён`,
+          safetyDelta: 20,
+          riskDelta: 0,
+          verdictTitle: `Правовой щит сработал: требование законно отклонено`,
+          feedbackText: caseObj.feedback.exact
+        };
+      }
+      if (isRightDecision && !isRightClause) {
+        return {
+          tier: `warning`,
+          label: `Неточная норма`,
+          safetyDelta: 12,
+          riskDelta: 8,
+          verdictTitle: `Отказ верен, но правовая квалификация нуждается в уточнении`,
+          feedbackText: caseObj.feedback.wrongClause
+        };
+      }
+      if (decisionObj.action === `request_order` || decisionObj.action === `trade_union`) {
+        return {
+          tier: `warning`,
+          label: `Промедление`,
+          safetyDelta: 4,
+          riskDelta: 14,
+          verdictTitle: `Процедурное уклонение: педагоги не получили прямой защиты`,
+          feedbackText: caseObj.feedback.evasion
+        };
+      }
+      return {
+        tier: `error`,
+        label: `Риск ст. 409`,
+        safetyDelta: 0,
+        riskDelta: 20,
+        verdictTitle: `Нарушение прав педагога: высокий риск по ст. 409 КоАП РК`,
+        feedbackText: caseObj.feedback.violation
+      };
+    }
+
+    function computeMetrics() {
+      let resolvedCount = 0;
+      let totalSafety = 0;
+      let totalRisk = 0;
+
+      CASES.forEach(function (c) {
+        const dec = appState.decisions[String(c.id)];
+        if (dec) {
+          resolvedCount += 1;
+          const res = evaluateCaseOutcome(c, dec);
+          totalSafety += res.safetyDelta;
+          totalRisk += res.riskDelta;
+        }
+      });
+
+      return {
+        resolvedCount: resolvedCount,
+        totalSafety: totalSafety,
+        totalRisk: totalRisk
+      };
+    }
+
+    function getDecisionLabel(actionId) {
+      const found = DECISION_OPTIONS.find(function (d) { return d.id === actionId; });
+      return found ? found.label : ``;
+    }
+
+    function selectCase(index) {
+      if (index < 0 || index >= CASES.length) return;
+      appState.currentCaseIndex = index;
+      persistState();
+      renderAll();
+    }
+
+    function selectDraftClause(caseId, clauseId) {
+      const key = String(caseId);
+      if (appState.decisions[key]) return;
+      if (!appState.draftSelections[key]) {
+        appState.draftSelections[key] = { clause: ``, action: `` };
+      }
+      appState.draftSelections[key].clause = clauseId;
+      renderActiveDossier();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function selectDraftAction(caseId, actionId) {
+      const key = String(caseId);
+      if (appState.decisions[key]) return;
+      if (!appState.draftSelections[key]) {
+        appState.draftSelections[key] = { clause: ``, action: `` };
+      }
+      appState.draftSelections[key].action = actionId;
+      renderActiveDossier();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function submitCaseDecision(caseId) {
+      const key = String(caseId);
+      const draft = appState.draftSelections[key] || { clause: ``, action: `` };
+      const msgEl = document.getElementById(`case-error-msg`);
+
+      if (!draft.clause || !draft.action) {
+        if (msgEl) {
+          msgEl.textContent = !draft.clause && !draft.action
+            ? `Выберите норму статьи 6 (Шаг 1) и управленческое решение (Шаг 2).`
+            : !draft.clause
+              ? `Укажите правовую квалификацию по статье 6 Закона (Шаг 1).`
+              : `Выберите управленческое решение директора (Шаг 2).`;
+        }
+        return;
+      }
+
+      appState.decisions[key] = {
+        clause: draft.clause,
+        action: draft.action
+      };
+      persistState();
+      renderAll();
+    }
+
+    function copyResolution(caseId) {
+      const c = CASES.find(function (item) { return item.id === caseId; });
+      const btn = document.getElementById(`copy-res-btn`);
+      if (!c) return;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(c.resolutionDraft).then(function () {
+          if (btn) {
+            btn.textContent = `Текст скопирован`;
+            setTimeout(function () {
+              const currBtn = document.getElementById(`copy-res-btn`);
+              if (currBtn) currBtn.textContent = `Скопировать проект ответа`;
+            }, 1800);
+          }
+        }).catch(function () {
+          if (btn) btn.textContent = `Выделите текст вручную`;
+        });
+      } else if (btn) {
+        btn.textContent = `Выделите текст вручную`;
+      }
+    }
+
+    function handleReset(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.classList.add(`btn-danger-armed`);
+        btn.innerHTML = `<i data-lucide="alert-triangle" width="16" height="16" aria-hidden="true"></i><span>Подтвердить сброс</span>`;
+        if (window.lucide) window.lucide.createIcons();
+        setTimeout(function () {
+          if (btn && btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            btn.classList.remove(`btn-danger-armed`);
+            btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Начать заново</span>`;
+            if (window.lucide) window.lucide.createIcons();
+          }
+        }, 3500);
+        return;
+      }
+
+      btn.dataset.armed = `false`;
+      btn.classList.remove(`btn-danger-armed`);
+      btn.innerHTML = `<i data-lucide="rotate-ccw" width="16" height="16" aria-hidden="true"></i><span>Начать заново</span>`;
+      appState.currentCaseIndex = 0;
+      appState.decisions = {};
+      appState.draftSelections = {};
+      persistState();
+      renderAll();
+    }
+
+    function exportAuditReport() {
+      const metrics = computeMetrics();
+      const lines = [
+        `АКТ ПРАВОВОГО АУДИТА РАСПОРЯЖЕНИЙ И ЗАЩИТЫ ПРАВ ПЕДАГОГОВ`,
+        `Правовая основа: ст. 6 Закона РК «О статусе педагога», ст. 409 КоАП РК, ТК РК, Закон РК «Об образовании»`,
+        `------------------------------------------------------------------------`,
+        `Рассмотрено дел: ${metrics.resolvedCount} из 5`,
+        `Уровень правовой безопасности школы: ${metrics.totalSafety}% (${metrics.totalSafety} / 100 баллов)`,
+        `Риск ответственности руководителя по ст. 409 КоАП РК: ${metrics.totalRisk}%`,
+        `------------------------------------------------------------------------`,
+        ``
+      ];
+
+      CASES.forEach(function (c) {
+        const dec = appState.decisions[String(c.id)];
+        lines.push(`ДЕЛО № 0${c.id}: ${c.title} (${c.sender})`);
+        if (!dec) {
+          lines.push(`Статус: не рассмотрено`);
+        } else {
+          const outcome = evaluateCaseOutcome(c, dec);
+          const clauseObj = CLAUSE_OPTIONS.find(function (opt) { return opt.id === dec.clause; });
+          lines.push(`Выбранная квалификация: ${clauseObj ? clauseObj.title : dec.clause}`);
+          lines.push(`Принятое решение: ${getDecisionLabel(dec.action)}`);
+          lines.push(`Результат: ${outcome.verdictTitle} (+${outcome.safetyDelta} щит / +${outcome.riskDelta}% риск)`);
+          lines.push(`Верная норма: ${c.clauseLabel}`);
+        }
+        lines.push(``);
+      });
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `pravovoy-audit-shkoly.txt`
+        });
+      }
+    }
+
+    function renderKPIs() {
+      const metrics = computeMetrics();
+      const safetyVal = document.getElementById(`safety-value`);
+      const safetyPts = document.getElementById(`safety-points`);
+      const safetyChip = document.getElementById(`safety-chip`);
+      const safetyMeter = document.getElementById(`safety-meter`);
+      const safetySub = document.getElementById(`safety-sub`);
+
+      const riskVal = document.getElementById(`risk-value`);
+      const riskText = document.getElementById(`risk-level-text`);
+      const riskChip = document.getElementById(`risk-chip`);
+      const riskMeter = document.getElementById(`risk-meter`);
+      const riskSub = document.getElementById(`risk-sub`);
+
+      const progVal = document.getElementById(`progress-value`);
+      const progPct = document.getElementById(`progress-percent`);
+      const progChip = document.getElementById(`progress-chip`);
+      const pipsEl = document.getElementById(`case-pips`);
+
+      if (safetyVal) safetyVal.textContent = `${metrics.totalSafety}%`;
+      if (safetyPts) safetyPts.textContent = `${metrics.totalSafety} / 100 баллов`;
+      if (safetyMeter) {
+        safetyMeter.style.width = `${metrics.totalSafety}%`;
+        safetyMeter.className = `meter-fill`;
+      }
+      if (safetyChip) {
+        safetyChip.className = `status-chip`;
+        if (metrics.resolvedCount === 0) {
+          safetyChip.textContent = `Ожидание аудита`;
+        } else if (metrics.totalSafety >= 80 && metrics.resolvedCount === 5) {
+          safetyChip.textContent = `Надёжный щит`;
+          safetyChip.classList.add(`is-positive`);
+          if (safetyMeter) safetyMeter.classList.add(`is-positive`);
+        } else if (metrics.totalSafety >= metrics.resolvedCount * 14) {
+          safetyChip.textContent = `Устойчивая защита`;
+          safetyChip.classList.add(`is-positive`);
+          if (safetyMeter) safetyMeter.classList.add(`is-positive`);
+        } else if (metrics.totalSafety >= metrics.resolvedCount * 8) {
+          safetyChip.textContent = `Частичная защита`;
+          safetyChip.classList.add(`is-warning`);
+          if (safetyMeter) safetyMeter.classList.add(`is-warning`);
+        } else {
+          safetyChip.textContent = `Уязвимость контура`;
+          safetyChip.classList.add(`is-error`);
+          if (safetyMeter) safetyMeter.classList.add(`is-error`);
+        }
+      }
+      if (safetySub) {
+        safetySub.textContent = metrics.resolvedCount === 0
+          ? `Рассмотрите входящие требования, чтобы защитить права педагогов.`
+          : metrics.resolvedCount < 5
+            ? `Осталось рассмотреть ${5 - metrics.resolvedCount} входящих документов.`
+            : metrics.totalSafety === 100
+              ? `Все 5 незаконных требований отклонены с точной ссылкой на ст. 6.`
+              : `Аудит завершён. Проверьте рекомендации в итоговом акте ниже.`;
+      }
+
+      if (riskVal) riskVal.textContent = `${metrics.totalRisk}%`;
+      if (riskMeter) {
+        riskMeter.style.width = `${metrics.totalRisk}%`;
+        riskMeter.className = `meter-fill`;
+      }
+      if (riskChip && riskText) {
+        riskChip.className = `status-chip`;
+        if (metrics.totalRisk === 0) {
+          riskChip.textContent = `Минимальный`;
+          riskChip.classList.add(`is-positive`);
+          riskText.textContent = `Оснований нет`;
+          if (riskMeter) riskMeter.classList.add(`is-positive`);
+        } else if (metrics.totalRisk <= 20) {
+          riskChip.textContent = `Умеренный риск`;
+          riskChip.classList.add(`is-warning`);
+          riskText.textContent = `Требуется правка`;
+          if (riskMeter) riskMeter.classList.add(`is-warning`);
+        } else {
+          riskChip.textContent = `Критический риск`;
+          riskChip.classList.add(`is-error`);
+          riskText.textContent = `Угроза штрафа КоАП`;
+          if (riskMeter) riskMeter.classList.add(`is-error`);
+        }
+      }
+      if (riskSub) {
+        riskSub.textContent = metrics.totalRisk === 0
+          ? `Отклонение неправомерных актов полностью исключает санкции по ст. 409 КоАП РК.`
+          : `Выявлены уязвимости: согласование или затягивание повышает риск проверки и штрафа.`;
+      }
+
+      const pct = Math.round((metrics.resolvedCount / CASES.length) * 100);
+      if (progVal) progVal.textContent = `${metrics.resolvedCount} / ${CASES.length}`;
+      if (progPct) progPct.textContent = `${pct}% завершено`;
+      if (progChip) progChip.textContent = `${metrics.resolvedCount} из ${CASES.length} дел`;
+
+      if (pipsEl) {
+        pipsEl.innerHTML = CASES.map(function (c, idx) {
+          const dec = appState.decisions[String(c.id)];
+          let cls = `case-pip`;
+          if (dec) {
+            const out = evaluateCaseOutcome(c, dec);
+            cls += ` is-${out.tier}`;
+          } else if (idx === appState.currentCaseIndex) {
+            cls += ` is-active`;
+          }
+          return `<div class="${cls}"></div>`;
+        }).join(``);
+      }
+    }
+
+    function renderCaseNav() {
+      const nav = document.getElementById(`case-nav`);
+      if (!nav) return;
+
+      nav.innerHTML = CASES.map(function (c, idx) {
+        const dec = appState.decisions[String(c.id)];
+        const out = dec ? evaluateCaseOutcome(c, dec) : null;
+        const isCurrent = idx === appState.currentCaseIndex;
+        const dotClass = out ? `tab-dot is-${out.tier}` : `tab-dot`;
+        return `
+          <button type="button" class="case-tab ${isCurrent ? `is-current` : ``}" onclick="selectCase(${idx})" aria-current="${isCurrent ? `step` : `false`}">
+            <div class="case-tab-top">
+              <span class="index-num">ДЕЛО 0${c.id}</span>
+              <span class="${dotClass}" aria-hidden="true"></span>
+            </div>
+            <span class="case-tab-title">${c.shortTitle}</span>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    function renderActiveDossier() {
+      const container = document.getElementById(`active-dossier`);
+      if (!container) return;
+
+      const c = CASES[appState.currentCaseIndex] || CASES[0];
+      const key = String(c.id);
+      const lockedDecision = appState.decisions[key];
+      const draft = appState.draftSelections[key] || { clause: ``, action: `` };
+      const outcome = lockedDecision ? evaluateCaseOutcome(c, lockedDecision) : null;
+
+      const clauseButtonsHtml = CLAUSE_OPTIONS.map(function (opt) {
+        let cls = `choice-btn`;
+        if (lockedDecision) {
+          if (opt.id === c.correctClause) {
+            cls += ` is-correct-locked`;
+          } else if (opt.id === lockedDecision.clause && opt.id !== c.correctClause) {
+            cls += ` is-wrong-locked`;
+          }
+        } else if (draft.clause === opt.id) {
+          cls += ` is-selected`;
+        }
+        return `
+          <button type="button" class="${cls}" ${lockedDecision ? `disabled` : ``} onclick="selectDraftClause(${c.id}, '${opt.id}')">
+            <span class="choice-marker" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-title">${opt.title}</span>
+              <span class="choice-desc">${opt.desc}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      const decisionButtonsHtml = DECISION_OPTIONS.map(function (opt) {
+        let cls = `choice-btn`;
+        if (lockedDecision) {
+          if (opt.id === c.correctDecision) {
+            cls += ` is-correct-locked`;
+          } else if (opt.id === lockedDecision.action && opt.id !== c.correctDecision) {
+            cls += ` is-wrong-locked`;
+          }
+        } else if (draft.action === opt.id) {
+          cls += ` is-selected`;
+        }
+        return `
+          <button type="button" class="${cls}" ${lockedDecision ? `disabled` : ``} onclick="selectDraftAction(${c.id}, '${opt.id}')">
+            <span class="choice-marker" aria-hidden="true"></span>
+            <span class="choice-text">
+              <span class="choice-title">${opt.label}</span>
+              <span class="choice-desc">${opt.desc}</span>
+            </span>
+          </button>
+        `;
+      }).join(``);
+
+      const nextIndex = appState.currentCaseIndex + 1;
+      const hasNext = nextIndex < CASES.length;
+      const metrics = computeMetrics();
+
+      const verdictHtml = lockedDecision && outcome ? `
+        <div class="verdict-panel is-${outcome.tier}">
+          <div class="verdict-head">
+            <h3 class="verdict-title">
+              <i data-lucide="${outcome.tier === `positive` ? `shield-check` : outcome.tier === `warning` ? `alert-circle` : `shield-alert`}" width="20" height="20" aria-hidden="true"></i>
+              <span>${outcome.verdictTitle}</span>
+            </h3>
+            <div class="verdict-metrics">
+              <span class="status-chip is-${outcome.tier === `positive` ? `positive` : outcome.tier === `warning` ? `warning` : `error`}">Щит: +${outcome.safetyDelta} б.</span>
+              <span class="status-chip is-${outcome.riskDelta === 0 ? `positive` : outcome.riskDelta <= 10 ? `warning` : `error`}">Риск КоАП 409: +${outcome.riskDelta}%</span>
+            </div>
+          </div>
+          <p class="verdict-body">${outcome.feedbackText}</p>
+          <p class="verdict-body"><strong>Применимая норма:</strong> ${c.clauseLabel}; <em>${c.relatedLaws}</em>.</p>
+
+          <div class="resolution-template">
+            <div class="resolution-head">
+              <span class="resolution-label">Эталонный проект ответа директора</span>
+              <button type="button" class="btn btn-ghost" id="copy-res-btn" onclick="copyResolution(${c.id})">Скопировать проект ответа</button>
+            </div>
+            <p class="resolution-text">${c.resolutionDraft}</p>
+          </div>
+
+          <div class="verdict-footer">
+            <span class="kpi-label">Резолюция зафиксирована в журнале аудита</span>
+            ${hasNext
+              ? `<button type="button" class="btn btn-primary" onclick="selectCase(${nextIndex})">Перейти к делу № 0${CASES[nextIndex].id} →</button>`
+              : metrics.resolvedCount === 5
+                ? `<button type="button" class="btn btn-primary" onclick="scrollToSummary()">Смотреть итоговый акт аудита</button>`
+                : `<button type="button" class="btn btn-primary" onclick="jumpToFirstUnresolved()">Перейти к нерассмотренному делу</button>`
+            }
+          </div>
+        </div>
+      ` : `
+        <div class="submit-row">
+          <p class="inline-feedback" id="case-error-msg" role="status"></p>
+          <button type="button" class="btn btn-primary" onclick="submitCaseDecision(${c.id})">
+            <i data-lucide="stamp" width="16" height="16" aria-hidden="true"></i>
+            <span>Утвердить резолюцию директора</span>
+          </button>
+        </div>
+      `;
+
+      container.innerHTML = `
+        <div class="case-header">
+          <div class="case-kicker-row">
+            <span class="index-num">ВХОДЯЩЕЕ ДЕЛО № 0${c.id} ИЗ 0${CASES.length}</span>
+            <span class="status-chip ${lockedDecision ? `is-${outcome.tier}` : ``}">${lockedDecision ? outcome.label : c.urgency}</span>
+          </div>
+          <h2 class="case-heading">${c.title}</h2>
+        </div>
+
+        <div class="memo-doc">
+          <div class="memo-meta-grid">
+            <span class="memo-meta-key">Рег. индекс:</span>
+            <span class="memo-meta-val">${c.docNumber}</span>
+            <span class="memo-meta-key">Инициатор:</span>
+            <span class="memo-meta-val">${c.sender}</span>
+            <span class="memo-meta-key">Адресат:</span>
+            <span class="memo-meta-val">Директору общеобразовательной организации</span>
+          </div>
+          <p class="memo-body">${c.documentText}</p>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span class="step-badge">Шаг 1</span>
+            <span>Правовая квалификация по статье 6 Закона РК «О статусе педагога»</span>
+          </div>
+          <div class="option-list two-col" role="radiogroup" aria-label="Правовая квалификация">
+            ${clauseButtonsHtml}
+          </div>
+        </div>
+
+        <div class="step-block">
+          <div class="step-label">
+            <span class="step-badge">Шаг 2</span>
+            <span>Управленческое решение руководителя организации образования</span>
+          </div>
+          <div class="option-list" role="radiogroup" aria-label="Управленческое решение">
+            ${decisionButtonsHtml}
+          </div>
+        </div>
+
+        ${verdictHtml}
+      `;
+    }
+
+    function jumpToFirstUnresolved() {
+      const idx = CASES.findIndex(function (c) {
+        return !appState.decisions[String(c.id)];
+      });
+      if (idx !== -1) selectCase(idx);
+    }
+
+    function scrollToSummary() {
+      const el = document.getElementById(`summary-section`);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function renderSidebar() {
+      const body = document.getElementById(`audit-log-body`);
+      const logCount = document.getElementById(`log-count`);
+      const lawList = document.getElementById(`law-reference-list`);
+      const metrics = computeMetrics();
+
+      if (logCount) logCount.textContent = `${metrics.resolvedCount}/${CASES.length}`;
+
+      if (body) {
+        body.innerHTML = CASES.map(function (c) {
+          const dec = appState.decisions[String(c.id)];
+          if (!dec) {
+            return `
+              <tr>
+                <td class="index-num">0${c.id}</td>
+                <td>${c.shortTitle}<br><span class="choice-desc">Ожидает решения</span></td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+            `;
+          }
+          const out = evaluateCaseOutcome(c, dec);
+          return `
+            <tr>
+              <td class="index-num">0${c.id}</td>
+              <td><strong>${c.shortTitle}</strong><br><span class="choice-desc">${getDecisionLabel(dec.action)}</span></td>
+              <td class="num">+${out.safetyDelta}</td>
+              <td class="num">+${out.riskDelta}%</td>
+            </tr>
+          `;
+        }).join(``);
+      }
+
+      if (lawList) {
+        lawList.innerHTML = LAW_REFERENCE.map(function (item) {
+          const solved = item.caseId > 0 && Boolean(appState.decisions[String(item.caseId)]);
+          return `
+            <li class="law-item ${solved ? `is-verified` : ``}">
+              <span class="law-code">${item.code}</span>
+              <span class="law-desc">${item.text}</span>
+            </li>
+          `;
+        }).join(``);
+      }
+    }
+
+    function renderSummary() {
+      const sec = document.getElementById(`summary-section`);
+      if (!sec) return;
+      const metrics = computeMetrics();
+
+      if (metrics.resolvedCount < CASES.length) {
+        sec.classList.add(`is-hidden`);
+        sec.innerHTML = ``;
+        return;
+      }
+
+      sec.classList.remove(`is-hidden`);
+      let standingTitle = `Образцовый правовой щит школы`;
+      let standingClass = `is-positive`;
+      let standingText = `Все пять неправомерных требований отклонены со ссылкой на статью 6 Закона РК «О статусе педагога». Педагогический коллектив полностью защищён от несвойственного труда, дублирующей отчётности, принудительных сборов, неправомерного перекладывания ответственности и вневедомственных проверок.`;
+
+      if (metrics.totalRisk > 0 && metrics.totalRisk <= 25) {
+        standingTitle = `Умеренная правовая защищённость: есть уязвимости`;
+        standingClass = `is-warning`;
+        standingText = `Базовый курс на защиту коллектива выдержан, но допущены неточности в правовой квалификации либо затягивание с отказом. Рекомендуется усилить формулировки резолюций точными подпунктами статьи 6 Закона РК «О статусе педагога» и статьи 59 Закона «Об образовании».`;
+      } else if (metrics.totalRisk > 25) {
+        standingTitle = `Критический административный риск по ст. 409 КоАП РК`;
+        standingClass = `is-error`;
+        standingText = `Согласование или пассивность при поступлении незаконных требований создаёт прямые основания для привлечения руководителя организации образования к административной ответственности по статье 409 КоАП РК за нарушение законодательства и прав педагога. Необходимо пересмотреть управленческую практику.`;
+      }
+
+      sec.innerHTML = `
+        <div class="summary-header">
+          <div>
+            <span class="dossier-pill">Итоговый акт аудита</span>
+            <h2 class="case-heading" style="margin-top: var(--space-sm);">${standingTitle}</h2>
+          </div>
+          <div class="verdict-metrics">
+            <span class="status-chip ${standingClass}">Безопасность: ${metrics.totalSafety}%</span>
+            <span class="status-chip ${metrics.totalRisk === 0 ? `is-positive` : metrics.totalRisk <= 25 ? `is-warning` : `is-error`}">Риск по ст. 409 КоАП: ${metrics.totalRisk}%</span>
+          </div>
+        </div>
+
+        <p class="verdict-body">${standingText}</p>
+
+        <div class="summary-grid">
+          <div class="summary-box">
+            <h3>1. Запрет несвойственных работ и сборов</h3>
+            <p>Любые поручения о субботниках (пп. 1 п. 2 ст. 6) или подписке на прессу (пп. 4 п. 2 ст. 6) отклоняются директором единолично, без переадресации на профком.</p>
+          </div>
+          <div class="summary-box">
+            <h3>2. Цифровой приоритет и отчётность</h3>
+            <p>При ведении электронного журнала «Күнделік» бумажное дублирование поурочных планов прямо запрещено пп. 2 п. 2 ст. 6 Закона РК «О статусе педагога».</p>
+          </div>
+          <div class="summary-box">
+            <h3>3. Границы ответственности и проверок</h3>
+            <p>Педагог отвечает за детей только в период профдеятельности (п. 4 ст. 6), а проверки допустимы лишь уполномоченными органами в сфере образования (ст. 59 Закона «Об образовании»).</p>
+          </div>
+        </div>
+
+        <div class="verdict-footer">
+          <button type="button" class="btn btn-secondary" onclick="exportAuditReport()">
+            <i data-lucide="file-down" width="16" height="16" aria-hidden="true"></i>
+            <span>Скачать итоговый акт (.txt)</span>
+          </button>
+          <button type="button" class="btn btn-primary" onclick="selectCase(0)">
+            <span>Вернуться к обзору дел</span>
+          </button>
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderCaseNav();
+      renderActiveDossier();
+      renderSidebar();
+      renderSummary();
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    async function loadSavedState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        const saved = await window.notebookAppApi.getAppState();
+        if (saved && typeof saved === `object`) {
+          if (typeof saved.currentCaseIndex === `number`) {
+            appState.currentCaseIndex = Math.max(0, Math.min(CASES.length - 1, saved.currentCaseIndex));
+          }
+          if (saved.decisions && typeof saved.decisions === `object`) {
+            appState.decisions = saved.decisions;
+          }
+        }
+      }
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        await window.notebookAppApi.setAppState({
+          currentCaseIndex: appState.currentCaseIndex,
+          decisions: appState.decisions
+        });
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, async function () {
+      await loadSavedState();
+      renderAll();
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    });
+  </script>
+</body>
+</html>
