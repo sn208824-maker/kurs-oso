@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Кабинет директора: Спецшколы, санаторные интернаты и комбинированные организации (Приказ № 385, День 12)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter palette & surface tokens */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (Cyrillic-capable classical serif paired with Charter sans) */
+      --font-headline: 'Source Serif 4', 'Libre Caslon Text', serif;
+      --font-body: 'Inter', sans-serif;
+      --font-label: 'Inter', sans-serif;
+
+      /* Shape: strict 2px corners per Charter */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --brass-thick: 3px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+
+      /* 3. Shared semantic, focus, scale, spacing & motion tokens */
+      --positive: #2d5a4a;
+      --positive-bg: #e7f0ec;
+      --warning: #8a6a35;
+      --warning-bg: #f4ecdc;
+      --error-bg: #f8e7e7;
+      --focus: #14213d;
+
+      --title-brass: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --title-lede: color-mix(in srgb, var(--on-primary) 80%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 85%, var(--on-surface));
+      --navy-tint: color-mix(in srgb, var(--primary) 8%, var(--surface-container-low));
+      --navy-border: 1px solid var(--primary);
+
+      /* Tool / Dashboard Type Scale */
+      --display-size: clamp(1.65rem, 1.35rem + 1.1vw, 2.15rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.45rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Charter Treatment #1 & #2: Full-bleed Navy Title Band with Brass Rule */
+    .title-band {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-bottom: var(--brass-thick);
+      padding: var(--space-lg) var(--space-lg) var(--space-lg);
+    }
+
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .title-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, var(--primary));
+    }
+
+    .kicker-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--title-brass);
+    }
+
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+      flex-wrap: wrap;
+    }
+
+    .role-switcher-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--title-lede);
+      margin-right: var(--space-xs);
+    }
+
+    .role-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--title-brass);
+      background: transparent;
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .role-btn:hover {
+      background: color-mix(in srgb, var(--on-primary) 12%, var(--primary));
+    }
+
+    .role-btn[aria-pressed="true"] {
+      background: var(--outline);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .role-btn:focus-visible {
+      outline-color: var(--on-primary);
+    }
+
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      margin: 0;
+      color: var(--on-primary);
+      max-width: 52ch;
+    }
+
+    .title-band .lede {
+      font-size: var(--body-size);
+      color: var(--title-lede);
+      margin: 0;
+      max-width: 72ch;
+      line-height: 1.5;
+    }
+
+    /* Main Layout */
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    .page-grid * { min-width: 0; }
+
+    /* KPI Strip (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface-variant);
+    }
+
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.75rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+
+    .figure-delta {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-error { color: var(--error); }
+
+    /* Asymmetric Two-Column Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .desk-main, .desk-aside {
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    /* Section Head (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .section-head h2, .section-head h3 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .section-head.is-compact h3 {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+
+    /* Case Tabs Navigator */
+    .case-nav {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .case-tab {
+      min-height: 44px;
+      padding: var(--space-sm);
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: 2px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .case-tab:hover {
+      background: var(--surface-container);
+    }
+
+    .case-tab.is-active {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      border-top: var(--brass-rule);
+      box-shadow: inset 0 -2px 0 var(--primary);
+    }
+
+    .case-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+
+    .case-tab.is-active .case-tab-num {
+      color: var(--primary);
+    }
+
+    .case-tab-title {
+      font-size: var(--label-size);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--on-surface);
+    }
+
+    .status-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded);
+      background: var(--outline-variant);
+      flex-shrink: 0;
+    }
+
+    .status-dot.is-pass { background: var(--positive); }
+    .status-dot.is-partial { background: var(--warning); }
+    .status-dot.is-fail { background: var(--error); }
+
+    /* Leaf Panels */
+    .leaf-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      box-shadow: var(--leaf-underline);
+    }
+
+    /* Stamp Tag */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 0.1875rem var(--space-sm);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--tertiary);
+      background: transparent;
+    }
+
+    .stamp-tag.is-positive {
+      border-color: var(--positive);
+      color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    .stamp-tag.is-error {
+      border-color: var(--error);
+      color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .stamp-tag.is-warning {
+      border-color: var(--warning);
+      color: var(--warning);
+      background: var(--warning-bg);
+    }
+
+    /* Case Facts Strip */
+    .case-narrative {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+
+    .facts-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr));
+      gap: var(--space-sm);
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+    }
+
+    .fact-item {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .fact-k {
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 500;
+    }
+
+    .fact-v {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: var(--body-size);
+      font-variant-numeric: tabular-nums;
+      color: var(--primary);
+    }
+
+    /* Decision Controls */
+    .decision-group {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--on-surface);
+    }
+
+    .qualification-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .choice-btn {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+      line-height: 1.4;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .choice-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .choice-btn[aria-checked="true"] {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    .choice-marker {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      border: 1.5px solid var(--on-surface-variant);
+      border-radius: var(--rounded);
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container-low);
+    }
+
+    .choice-btn[aria-checked="true"] .choice-marker {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    .actions-stack {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .select-control, .input-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-xl) var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      line-height: 1.4;
+    }
+
+    .input-control {
+      padding-right: var(--space-md);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .select-control:focus, .input-control:focus {
+      border-color: var(--primary);
+    }
+
+    /* Buttons */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-top: var(--space-xs);
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .btn-primary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      background: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-container);
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .inline-msg {
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--error);
+      min-height: 1.25em;
+    }
+
+    .inline-msg.is-positive {
+      color: var(--positive);
+    }
+
+    /* Verdict Panel */
+    .verdict-panel {
+      background: var(--surface-container-low);
+      border: var(--hairline);
+      border-top: var(--brass-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+
+    .verdict-panel.is-empty {
+      background: var(--background);
+      border-style: dashed;
+      border-top: var(--brass-rule);
+    }
+
+    .verdict-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding-bottom: var(--space-sm);
+      border-bottom: var(--hairline);
+    }
+
+    .verdict-title {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .risk-matrix {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .risk-row {
+      background: var(--background);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-sm) var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .risk-row.is-critical { border-left-color: var(--error); }
+    .risk-row.is-safe { border-left-color: var(--positive); }
+
+    .risk-row-head {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      color: var(--on-surface-variant);
+    }
+
+    .draft-order {
+      background: var(--navy-tint);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .draft-order-text {
+      margin: 0;
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      line-height: 1.5;
+    }
+
+    /* Aside Panels & Calculator */
+    .chart-wrap {
+      min-height: 220px;
+      width: 100%;
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    .calc-field {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .calc-field.is-full {
+      grid-column: 1 / -1;
+    }
+
+    .calc-result {
+      background: var(--background);
+      border: var(--hairline);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .calc-result.is-violation {
+      border-left-color: var(--error);
+      background: var(--error-bg);
+    }
+
+    .calc-result.is-ok {
+      border-left-color: var(--positive);
+      background: var(--positive-bg);
+    }
+
+    /* Reference Table */
+    .ref-table-wrap {
+      overflow-x: auto;
+    }
+
+    table.ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--label-size);
+    }
+
+    table.ref-table th {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+      font-weight: 600;
+      text-align: left;
+      padding: var(--space-sm);
+      border-bottom: var(--brass-rule);
+    }
+
+    table.ref-table td {
+      padding: var(--space-sm);
+      border-bottom: var(--hairline);
+      color: var(--on-surface);
+      vertical-align: top;
+    }
+
+    table.ref-table td.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      font-weight: 600;
+    }
+
+    /* Container Queries */
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .qualification-row, .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Footer Sources Note */
+    .sources-note {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .workspace-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        grid-template-columns: 1fr;
+        padding: var(--space-md);
+      }
+      .title-band { padding: var(--space-md); }
+      .case-nav { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .qualification-row, .calc-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-top-row">
+        <span class="kicker-label">Приказ МП РК № 385 · День 12 · Правовая экспертиза</span>
+        <div class="role-switcher" role="group" aria-label="Роль должностного лица">
+          <span class="role-switcher-label">Режим работы:</span>
+          <button type="button" class="role-btn" id="role-director" aria-pressed="true" onclick="setRole('director')">Руководитель организации</button>
+          <button type="button" class="role-btn" id="role-gac" aria-pressed="false" onclick="setRole('gac')">Председатель ГАК</button>
+        </div>
+      </div>
+      <h1>Кабинет директора: Спецшколы, санаторные интернаты и комбинированные организации</h1>
+      <p class="lede">Управленческий симулятор проверки законности приказов и расписаний по Типовым правилам деятельности организаций образования (Приказ № 385), ГОСО № 348, Закону «Об образовании» и Трудовому кодексу РК.</p>
+    </div>
+  </header>
+
+  <main class="page-grid">
+    <!-- Executive KPI Strip -->
+    <section aria-label="Сводные показатели проверки">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Рассмотрено кейсов</span>
+          <span class="figure-value" id="kpi-progress">0 / 5</span>
+          <span class="figure-delta" id="kpi-progress-note">Ожидается правовая оценка</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Индекс правовой точности</span>
+          <span class="figure-value" id="kpi-accuracy">—</span>
+          <span class="figure-delta" id="kpi-accuracy-note">Квалификация + действие + пункт НПА</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Риск предписаний и штрафов</span>
+          <span class="figure-value" id="kpi-risk">Не оценен</span>
+          <span class="figure-delta" id="kpi-risk-note">Финансовый и санитарный контроль</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Прогноз госаттестации (ст. 55-1)</span>
+          <span class="figure-value" id="kpi-attestation">В процессе</span>
+          <span class="figure-delta" id="kpi-attestation-note">Периодичность: 1 раз в 5 лет</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Two-Column Workspace -->
+    <div class="workspace-grid">
+      <!-- Primary Desk -->
+      <section class="desk-main" aria-label="Рабочий стол правовой экспертизы">
+        <nav class="case-nav" aria-label="Навигация по практическим ситуациям" id="case-nav"></nav>
+
+        <article class="leaf-panel card-wrapper" id="case-card">
+          <div class="section-head">
+            <h2 id="case-heading">Ситуация 01</h2>
+            <span class="stamp-tag" id="case-org-tag">Организация образования</span>
+          </div>
+
+          <p class="case-narrative" id="case-narrative"></p>
+
+          <div class="facts-strip" id="case-facts"></div>
+
+          <div class="decision-group">
+            <span class="field-label">Шаг 1. Правовая квалификация ситуации</span>
+            <div class="qualification-row" role="radiogroup" aria-label="Правовая квалификация">
+              <button type="button" class="choice-btn" id="qual-lawful" role="radio" aria-checked="false" onclick="selectQualification('lawful')">
+                <span class="choice-marker" aria-hidden="true"></span>
+                <span><strong>Законно</strong> — решение соответствует Приказу № 385</span>
+              </button>
+              <button type="button" class="choice-btn" id="qual-violation" role="radio" aria-checked="false" onclick="selectQualification('violation')">
+                <span class="choice-marker" aria-hidden="true"></span>
+                <span><strong>Незаконно</strong> — выявлено нарушение норматива</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="decision-group">
+            <span class="field-label">Шаг 2. Выбор управленческого действия</span>
+            <div class="actions-stack" id="action-options" role="radiogroup" aria-label="Управленческое действие"></div>
+          </div>
+
+          <div class="decision-group">
+            <label class="field-label" for="clause-select">Шаг 3. Правовое основание (пункт Приказа № 385 или смежного НПА)</label>
+            <select class="select-control" id="clause-select" onchange="selectClause(this.value)">
+              <option value="">Выберите нормативное основание…</option>
+            </select>
+          </div>
+
+          <div class="btn-row">
+            <div class="btn-group">
+              <button type="button" class="btn-primary" id="submit-decision-btn" onclick="submitDecision()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                Вынести решение
+              </button>
+              <button type="button" class="btn-secondary" id="prev-case-btn" onclick="navigateCase(-1)">← Назад</button>
+              <button type="button" class="btn-secondary" id="next-case-btn" onclick="navigateCase(1)">Далее →</button>
+            </div>
+            <span class="inline-msg" id="form-feedback" aria-live="polite"></span>
+          </div>
+        </article>
+
+        <!-- Instant Legal Evaluation Panel -->
+        <section class="verdict-panel is-empty" id="verdict-panel" aria-live="polite">
+          <div class="verdict-header">
+            <h3 class="verdict-title">Правовое заключение и расчёт рисков</h3>
+            <span class="stamp-tag" id="verdict-badge">Ожидание решения</span>
+          </div>
+          <p class="case-narrative" id="verdict-placeholder">Заполните шаги 1–3 на рабочем столе выше и нажмите «Вынести решение», чтобы получить разбор по Приказу № 385, оценку административных и финансовых рисков и проект формулировки приказа.</p>
+          <div id="verdict-body" hidden></div>
+        </section>
+      </section>
+
+      <!-- Secondary Column: Risk Radar, Norm Verifier & Reference -->
+      <aside class="desk-aside" aria-label="Аналитика рисков и проверка нормативов">
+        <!-- Risk Matrix SVG -->
+        <section class="leaf-panel">
+          <div class="section-head is-compact">
+            <h3>Профиль правового риска по 5 направлениям</h3>
+          </div>
+          <div class="chart-wrap" id="risk-chart-container">
+            <svg id="risk-svg" viewBox="0 0 420 220" width="100%" height="220" role="img" aria-label="Диаграмма уровня правовых рисков по пяти кейсам"></svg>
+          </div>
+        </section>
+
+        <!-- Express Norm Calculator -->
+        <section class="leaf-panel card-wrapper">
+          <div class="section-head is-compact">
+            <h3>Экспресс-проверка нормативов (№ 385 / № 348)</h3>
+          </div>
+          <div class="calc-grid">
+            <div class="calc-field is-full">
+              <label class="field-label" for="calc-org-type">Тип организации образования</label>
+              <select class="select-control" id="calc-org-type" onchange="updateNormCalculator()">
+                <option value="sanatorium">Санаторная школа-интернат (п. 289)</option>
+                <option value="specialized">Специализированная школа (п. 15, 17–18)</option>
+                <option value="city">Общеобразовательная школа — город (ГОСО № 348)</option>
+                <option value="rural">Общеобразовательная школа — село (ГОСО № 348)</option>
+                <option value="mksh">Малокомплектная школа — МКШ (п. 95–97)</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label class="field-label" for="calc-grade">Ступень классов</label>
+              <select class="select-control" id="calc-grade" onchange="updateNormCalculator()">
+                <option value="1-5">1–5 классы</option>
+                <option value="6-11">6–11 (12) классы</option>
+              </select>
+            </div>
+            <div class="calc-field">
+              <label class="field-label" for="calc-lesson">Урок (мин)</label>
+              <input class="input-control" type="number" id="calc-lesson" min="20" max="60" value="45" oninput="updateNormCalculator()">
+            </div>
+            <div class="calc-field">
+              <label class="field-label" for="calc-students">Контингент класса/группы</label>
+              <input class="input-control" type="number" id="calc-students" min="1" max="40" value="22" oninput="updateNormCalculator()">
+            </div>
+            <div class="calc-field">
+              <label class="field-label" for="calc-subgroups">Подгруппы (ин. язык)</label>
+              <select class="select-control" id="calc-subgroups" onchange="updateNormCalculator()">
+                <option value="1">1 группа (без деления)</option>
+                <option value="2">2 подгруппы</option>
+                <option value="3">3 подгруппы</option>
+              </select>
+            </div>
+          </div>
+          <div class="calc-result" id="calc-result" aria-live="polite"></div>
+        </section>
+
+        <!-- Key Statutory Benchmarks Table & Export -->
+        <section class="leaf-panel">
+          <div class="section-head is-compact">
+            <h3>Контрольные нормативы и сроки (День 12)</h3>
+          </div>
+          <div class="ref-table-wrap">
+            <table class="ref-table">
+              <thead>
+                <tr>
+                  <th>Институт</th>
+                  <th>Порог / Срок</th>
+                  <th>НПА</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Санаторный интернат</td>
+                  <td class="num">35 / 40 мин; ≤ 20 чел.</td>
+                  <td>№ 385, п. 289</td>
+                </tr>
+                <tr>
+                  <td>Факультатив в спецшколе</td>
+                  <td class="num">≥ 10 уч-ся</td>
+                  <td>№ 385, п. 15, 90</td>
+                </tr>
+                <tr>
+                  <td>Деление (ин. яз. в спецшколе)</td>
+                  <td class="num">до 3 групп</td>
+                  <td>№ 385, п. 17–18</td>
+                </tr>
+                <tr>
+                  <td>Руководство ШЦДО</td>
+                  <td class="num">Зам. по ВР</td>
+                  <td>№ 385, п. 302</td>
+                </tr>
+                <tr>
+                  <td>Квалиф. экзамены УПК</td>
+                  <td class="num">за 2 нед. до ГИА</td>
+                  <td>№ 385, п. 332</td>
+                </tr>
+                <tr>
+                  <td>Согласительная комиссия</td>
+                  <td class="num">15 раб. дн.</td>
+                  <td>ТК РК, ст. 159</td>
+                </tr>
+                <tr>
+                  <td>Дисциплинарное взыскание</td>
+                  <td class="num">2 раб. дн. / 1 мес.</td>
+                  <td>ТК РК, ст. 65–66</td>
+                </tr>
+                <tr>
+                  <td>Госаттестация школы</td>
+                  <td class="num">1 раз в 5 лет</td>
+                  <td>Закон, ст. 55-1</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="btn-group">
+            <button type="button" class="btn-primary" onclick="exportProtocol()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Скачать протокол (.txt)
+            </button>
+            <button type="button" class="btn-secondary" id="reset-sim-btn" onclick="resetSimulation(this)">Сбросить симуляцию</button>
+          </div>
+          <span class="inline-msg" id="export-feedback" aria-live="polite"></span>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="sources-note">
+      <span>Нормативная база: Приказ МП РК № 385 (Типовые правила деятельности организаций образования), Приказ МП РК № 348 (ГОСО), Закон РК «Об образовании», Трудовой кодекс РК от 23.11.2015 № 414-V.</span>
+      <span>Материалы календарного плана подготовки руководителей (День 12).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CASES = [
+      {
+        id: `case_1`,
+        num: `01`,
+        shortTitle: `Санаторный интернат`,
+        domainLabel: `Санаторный режим`,
+        orgType: `Санаторная школа-интернат (тубпрофиль)`,
+        title: `Уроки по 45 минут в санаторной школе-интернате`,
+        narrative: `В санаторной школе-интернате для тубинфицированных детей заместитель директора по учебно-воспитательной работе утвердил расписание со стандартной продолжительностью уроков 45 минут во всех 1–11 классах и сформировал 5-й класс численностью 22 ребёнка. Своё решение завуч обосновал требованием полного освоения Государственного общеобязательного стандарта образования (ГОСО № 348).`,
+        facts: [
+          { k: `Установленный урок`, v: `45 мин (1–11 кл.)` },
+          { k: `Наполняемость класса`, v: `22 ребёнка` },
+          { k: `Физкультминутки до урока`, v: `Не предусмотрены` }
+        ],
+        correctQual: `violation`,
+        correctActionId: `c1_a2`,
+        correctClauseId: `c1_cl1`,
+        actions: [
+          {
+            id: `c1_a1`,
+            text: `Утвердить расписание завуча: освоение ГОСО едино для всех школ, сокращение уроков приведёт к отставанию от программы.`
+          },
+          {
+            id: `c1_a2`,
+            text: `Отменить расписание завуча: установить продолжительность урока 35 мин в 1–5 классах и 40 мин в 6–11(12) классах, ввести физкультупражнения перед каждым уроком и ограничить класс до 20 детей.`
+          },
+          {
+            id: `c1_a3`,
+            text: `Сократить уроки до 35 минут только в 1–4 классах (как в начальной школе), а с 5 класса оставить 45 минут.`
+          }
+        ],
+        clauses: [
+          {
+            id: `c1_cl1`,
+            label: `п. 289 Приказа МП РК № 385 (Типовые правила деятельности интернатных организаций)`
+          },
+          {
+            id: `c1_cl2`,
+            label: `п. 36 Приказа МП РК № 385 (общая длительность урока до 45 мин и ступенчатый режим 1 кл.)`
+          },
+          {
+            id: `c1_cl3`,
+            label: `п. 28 Приложения 2 к Приказу № 348 (максимальная нагрузка начальной школы до 27 ч)`
+          },
+          {
+            id: `c1_cl4`,
+            label: `п. 242 Приказа МП РК № 385 (организация обучения в школе при больнице 3–20 ч/нед.)`
+          }
+        ],
+        legalAnalysis: `Согласно п. 289 Приказа № 385 в санаторной школе-интернате (приём от 6 лет по направлению комиссии при противотуберкулёзном диспансере) действует специальный охранительно-оздоровительный режим: наполняемость класса и группы не более 20 детей, продолжительность уроков в 1–5 классах — строго 35 минут, в 6–11(12) классах — 40 минут, а перед каждым уроком обязательно проводятся физкультурные упражнения. Общая норма п. 36 (до 45 минут) здесь не применяется.`,
+        riskControl: `Критическое нарушение п. 289 Приказа № 385 и ст. 48 Закона «Об образовании» (охрана здоровья). При государственной аттестации (1 раз в 5 лет по ст. 55-1) влечёт признание организации не прошедшей аттестацию и назначение профилактического контроля с посещением.`,
+        riskFinancial: `Нарушение санитарно-эпидемиологических требований (Приказ № ҚР ДСМ-76) и превышение предельной наполняемости класса (22 вместо ≤ 20 детей) грозит предписанием и административным штрафом со стороны органов СЭК.`,
+        riskLabor: `Если директор вовремя отменит незаконное расписание, дисциплинарное взыскание завучу оформляется по ст. 65–66 ТК РК (запрос объяснения — 2 рабочих дня; издание приказа — не позднее 1 месяца со дня обнаружения проступка).`,
+        draftDirector: `Приказ: В соответствии с п. 289 Типовых правил (Приказ МП РК № 385) и ст. 48 Закона РК «Об образовании» отменить расписание учебных занятий с 45-минутными уроками. Утвердить расписание с длительностью уроков 35 минут в 1–5 классах и 40 минут в 6–11 классах с проведением физкультурных упражнений перед каждым уроком; привести наполняемость 5 класса к нормативу не более 20 обучающихся.`,
+        draftGac: `Акт ГАК: Выявлено нарушение п. 289 Приказа МП РК № 385 и ст. 48 Закона РК «Об образовании» — превышение длительности уроков (45 мин вместо 35/40 мин), отсутствие физкультурных упражнений перед уроками и превышение наполняемости класса (22 чел. при норме ≤ 20). Выдано предписание об устранении в срок до 10 рабочих дней.`
+      },
+      {
+        id: `case_2`,
+        num: `02`,
+        shortTitle: `Факультатив спецшколы`,
+        domainLabel: `Бюджет и нормативы`,
+        orgType: `Специализированная школа для одарённых детей`,
+        title: `Финансирование факультативной группы из 6 учащихся`,
+        narrative: `Директор специализированной школы для одарённых детей издал приказ об открытии факультативной группы по олимпиадной математике с контингентом 6 учащихся с оплатой педагогу за счёт бюджетных средств, выделяемых школе на факультативы и курсы по выбору (из расчёта 4 часа в неделю на каждый класс).`,
+        facts: [
+          { k: `Контингент группы`, v: `6 учащихся` },
+          { k: `Источник оплаты`, v: `Бюджет (4 ч/класс)` },
+          { k: `Минимальный порог`, v: `Не менее 10 чел.` }
+        ],
+        correctQual: `violation`,
+        correctActionId: `c2_a2`,
+        correctClauseId: `c2_cl1`,
+        actions: [
+          {
+            id: `c2_a1`,
+            text: `Сохранить тарификацию группы из 6 человек: для подготовки олимпиадного резерва в спецшколах порог наполняемости не применяется.`
+          },
+          {
+            id: `c2_a2`,
+            text: `Признать бюджетное финансирование факультатива на 6 человек неправомерным: доукомплектовать группу минимум до 10 учащихся либо перевести индивидуальную работу в рамки 0,25 ставки учителя на класс.`
+          },
+          {
+            id: `c2_a3`,
+            text: `Узаконить группу из 6 учащихся решением попечительского совета без изменения источника бюджетного финансирования.`
+          }
+        ],
+        clauses: [
+          {
+            id: `c2_cl1`,
+            label: `п. 15 Приказа МП РК № 385 (специализированные организации: факультативы не менее 10 человек)`
+          },
+          {
+            id: `c2_cl2`,
+            label: `п. 54 Приказа МП РК № 385 (исследовательские группы во дворцах школьников 6–8 человек)`
+          },
+          {
+            id: `c2_cl3`,
+            label: `п. 44 Приказа МП РК № 385 (выделение 4 часов на класс в обычных общеобразовательных школах)`
+          },
+          {
+            id: `c2_cl4`,
+            label: `п. 31 Приложения 4 к Приказу № 348 (вариативный компонент типового учебного плана)`
+          }
+        ],
+        legalAnalysis: `Согласно п. 15 Приказа № 385 специализированным организациям образования действительно выделяется по 4 часа в неделю на класс по каждому профилирующему предмету, а также 0,25 ставки учителя на класс и 1500 часов в год на школу. Однако пункт 15 (как и п. 90 для гимназий и лицеев) устанавливает императивное требование: факультативные занятия и курсы по выбору проводятся в группах при наличии в них не менее 10 человек.`,
+        riskControl: `При проверке тарификации и госаттестации фиксируется нарушение п. 15 Приказа № 385 — несоблюдение порядка комплектования групп вариативного/дополнительного блока.`,
+        riskFinancial: `Высокий риск признания расходов нецелевым (необоснованным) использованием бюджетных средств: выплаченная заработная плата за необоснованно открытую группу подлежит возмещению в бюджет по акту государственного аудита.`,
+        riskLabor: `При отмене незаконной тарификации и изменении учебной нагрузки педагога необходимо соблюдать ст. 10 и ст. 11 ТК РК; при несогласии педагог вправе обратиться в согласительную комиссию (срок рассмотрения — 15 рабочих дней, выдача копии решения — 3 рабочих дня, ст. 159 ТК РК).`,
+        draftDirector: `Приказ: Во исполнение п. 15 Типовых правил (Приказ МП РК № 385) отменить приказ об открытии факультативной группы численностью 6 обучающихся. Перевести подготовку указанных 6 обучающихся в формат индивидуальной внеурочной работы по развитию исследовательской деятельности за счёт норматива 0,25 ставки учителя на класс либо объединить смежные классы до наполняемости не менее 10 человек.`,
+        draftGac: `Акт ГАК: Зафиксировано нарушение п. 15 Приказа МП РК № 385 — бюджетное финансирование факультативной группы с наполняемостью 6 учащихся при обязательном минимуме не менее 10 человек. Направлено уведомление в орган управления образованием для перерасчёта тарификации и возврата необоснованных выплат.`
+      },
+      {
+        id: `case_3`,
+        num: `03`,
+        shortTitle: `3 подгруппы ин. яз.`,
+        domainLabel: `Тарификация спецшколы`,
+        orgType: `Специализированная школа с углублённым английским`,
+        title: `Деление класса из 24 учащихся на 3 подгруппы по английскому языку`,
+        narrative: `В специализированной школе с углублённым изучением английского языка класс из 24 учащихся разделили на 3 подгруппы (по 8 человек). Главный бухгалтер отказался подписывать тарификацию, заявив о нецелевом расходовании бюджетных средств и требуя делить класс только на 2 подгруппы по общему правилу городских школ.`,
+        facts: [
+          { k: `Численность класса`, v: `24 учащихся` },
+          { k: `Фактическое деление`, v: `3 подгруппы (по 8 чел.)` },
+          { k: `Позиция бухгалтерии`, v: `Требует 2 подгруппы` }
+        ],
+        correctQual: `lawful`,
+        correctActionId: `c3_a1`,
+        correctClauseId: `c3_cl1`,
+        actions: [
+          {
+            id: `c3_a1`,
+            text: `Отклонить возражения бухгалтерии, утвердить тарификацию с делением на 3 подгруппы как полностью соответствующую специальной норме для спецшкол.`
+          },
+          {
+            id: `c3_a2`,
+            text: `Поддержать главного бухгалтера и перевести обучение на 2 подгруппы по 12 учащихся во избежание претензий финконтроля.`
+          },
+          {
+            id: `c3_a3`,
+            text: `Разрешить 3 подгруппы только при условии, что третья подгруппа оплачивается родителями на платной основе.`
+          }
+        ],
+        clauses: [
+          {
+            id: `c3_cl1`,
+            label: `п. 17 и п. 18 Приказа МП РК № 385 (деление на 3 группы по иностранным языкам в спецшколах)`
+          },
+          {
+            id: `c3_cl2`,
+            label: `п. 30 / п. 43 Приложений 2–3 к ГОСО № 348 (общее деление класса при 24+ в городе на 2 группы)`
+          },
+          {
+            id: `c3_cl3`,
+            label: `п. 96 Приказа МП РК № 385 (деление на 2 группы в малокомплектных школах при 16+ учащихся)`
+          },
+          {
+            id: `c3_cl4`,
+            label: `п. 135 Приказа МП РК № 385 (деление на подгруппы в вечерних школах при 24+ учащихся)`
+          }
+        ],
+        legalAnalysis: `Решение администрации школы законно. Бухгалтерия ошибочно применила общую норму ГОСО № 348 (деление на 2 группы в городских школах при 24+ учащихся). Специальная норма п. 17 Приказа № 385 для специализированных организаций образования прямо разрешает при изучении иностранных языков и предметов на иностранном языке делить класс на 3 группы (а п. 18 на уровне ОСО — на 2–3 подгруппы по предметам углублённого уровня на иностранном языке).`,
+        riskControl: `При отказе от 3 подгрупп под давлением бухгалтерии школа нарушит собственный рабочий учебный план и специализированную образовательную программу, что снизит показатели качества на госаттестации.`,
+        riskFinancial: `Нецелевого расходования средств нет: 3 подгруппы прямо предусмотрены нормативной базой (п. 17–18 Приказа № 385) и обеспечены финансированием специализированной организации.`,
+        riskLabor: `Необоснованное сокращение подгрупп уменьшит тарифицированную нагрузку учителей (нарушение ст. 8 Закона «О статусе педагога» и условий трудового договора по ст. 10 ТК РК), что спровоцирует индивидуальный трудовой спор в согласительной комиссии (ст. 159 ТК РК).`,
+        draftDirector: `Резолюция / Приказ: Возражения главного бухгалтера отклонить как основанные на неверном применении общей нормы вместо специальной. На основании п. 17 и п. 18 Типовых правил (Приказ МП РК № 385) утвердить тарификацию и учебное расписание по английскому языку с делением класса из 24 обучающихся на 3 подгруппы.`,
+        draftGac: `Акт ГАК: Деление класса из 24 обучающихся на 3 подгруппы при изучении иностранного языка в специализированной организации образования соответствует п. 17–18 Приказа МП РК № 385. Нарушений тарификации и нецелевого расходования бюджетных средств не установлено.`
+      },
+      {
+        id: `case_4`,
+        num: `04`,
+        shortTitle: `Руководство ШЦДО`,
+        domainLabel: `Структура управления`,
+        orgType: `Школа – центр дополнительного образования (ШЦДО)`,
+        title: `Возложение руководства Центром доп. образования на учителя технологии`,
+        narrative: `Директор школы – центра дополнительного образования (ШЦДО) издал приказ о возложении руководства структурным подразделением — Центром дополнительного образования — на учителя технологии с установлением доплаты, мотивируя это загруженностью заместителей директора.`,
+        facts: [
+          { k: `Должность по приказу`, v: `Учитель технологии` },
+          { k: `Обязанности`, v: `Руководство Центром (ШЦДО)` },
+          { k: `Согласование с ВР`, v: `Зам. по ВР отстранён` }
+        ],
+        correctQual: `violation`,
+        correctActionId: `c4_a2`,
+        correctClauseId: `c4_cl1`,
+        actions: [
+          {
+            id: `c4_a1`,
+            text: `Оставить приказ в силе: директор вправе распределять руководство структурными подразделениями на любого педагога.`
+          },
+          {
+            id: `c4_a2`,
+            text: `Отменить приказ: руководство Центром в структуре ШЦДО по правилам возлагается строго на заместителя директора по воспитательной работе.`
+          },
+          {
+            id: `c4_a3`,
+            text: `Возложить руководство Центром на руководителя методического объединения учителей по аналогии с учебно-воспитательным центром (УВЦ).`
+          }
+        ],
+        clauses: [
+          {
+            id: `c4_cl1`,
+            label: `п. 302 и п. 303 Приказа МП РК № 385 (руководство ШЦДО возлагается на заместителя директора по ВР)`
+          },
+          {
+            id: `c4_cl2`,
+            label: `п. 337 Приказа МП РК № 385 (руководство УВЦ осуществляют руководители методических объединений)`
+          },
+          {
+            id: `c4_cl3`,
+            label: `п. 33 Приказа МП РК № 385 (назначение заведующего отделением или центром компетенций в ТиПО)`
+          },
+          {
+            id: `c4_cl4`,
+            label: `п. 43 Приказа МП РК № 385 (формы коллегиального управления организацией образования)`
+          }
+        ],
+        legalAnalysis: `Согласно п. 302 Приказа № 385 (Типовые правила деятельности школ-центров дополнительного образования) Центр объединяет классных руководителей 1–11 классов, педагогов-организаторов, социального педагога, педагогов доп. образования и учащихся, а руководство Центром осуществляет заместитель директора по воспитательной работе. По п. 303 именно зам. директора по ВР составляет план учебно-воспитательной работы, утверждаемый директором.`,
+        riskControl: `Прямое нарушение управленческой структуры ШЦДО (п. 302–303 Приказа № 385). Органы контроля при проверке вынесут предписание о приведении штатной и управленческой документации в соответствие.`,
+        riskFinancial: `Неправомерно установленная доплата за выполнение административно-руководящих функций лицу, не занимающему должность заместителя директора по ВР, может быть квалифицирована как необоснованное расходование ФОТ.`,
+        riskLabor: `В силу ст. 10 и ст. 11 ТК РК акты работодателя не могут противоречить НПА РК. На основании ст. 12 ТК РК (п. 7) изданный с нарушением акт может быть обжалован в территориальное подразделение уполномоченного органа по труду либо в суд.`,
+        draftDirector: `Приказ: Отменить приказ о возложении руководства Центром дополнительного образования на учителя технологии как противоречащий п. 302 Типовых правил (Приказ МП РК № 385). Закрепить руководство Центром за заместителем директора по воспитательной работе с поручением составления годового плана согласно п. 303.`,
+        draftGac: `Акт ГАК: Установлено нарушение п. 302 и п. 303 Приказа МП РК № 385 — руководство структурным подразделением ШЦДО неправомерно передано учителю технологии вместо заместителя директора по воспитательной работе. Требуется отмена незаконного акта работодателя.`
+      },
+      {
+        id: `case_5`,
+        num: `05`,
+        shortTitle: `Экзамены УПК`,
+        domainLabel: `График аттестации`,
+        orgType: `Межшкольный учебно-производственный комбинат (УПК)`,
+        title: `Проведение квалификационных экзаменов УПК одновременно со школьной ГИА`,
+        narrative: `Руководство межшкольного учебно-производственного комбината (УПК) назначило проведение квалификационных экзаменов по рабочим профессиям (специальностям) для учащихся выпускных классов на те же даты, когда в общеобразовательных школах начинается государственная итоговая аттестация (выпускные экзамены).`,
+        facts: [
+          { k: `Уровень учащихся`, v: `Выпускные классы (УПК)` },
+          { k: `Назначенный срок`, v: `Одновременно с ГИА школ` },
+          { k: `Нормативное опережение`, v: `Не менее 2 недель до ГИА` }
+        ],
+        correctQual: `violation`,
+        correctActionId: `c5_a2`,
+        correctClauseId: `c5_cl1`,
+        actions: [
+          {
+            id: `c5_a1`,
+            text: `Утвердить совмещённый график, если даты не совпадают в один и тот же календарный день.`
+          },
+          {
+            id: `c5_a2`,
+            text: `Перенести график экзаменов в межшкольном УПК так, чтобы квалификационные экзамены по профессии полностью завершились не позднее чем за две недели до начала школьной итоговой аттестации.`
+          },
+          {
+            id: `c5_a3`,
+            text: `Провести экзамены УПК после завершения всех выпускных экзаменов в школе перед выдачей аттестатов.`
+          }
+        ],
+        clauses: [
+          {
+            id: `c5_cl1`,
+            label: `п. 332 Приказа МП РК № 385 (завершение квалификационных экзаменов в УПК за 2 недели до школьной итоговой аттестации)`
+          },
+          {
+            id: `c5_cl2`,
+            label: `п. 145 Приказа МП РК № 385 (сроки учебного года с 1 сентября по 25 мая в вечерней школе)`
+          },
+          {
+            id: `c5_cl3`,
+            label: `п. 99 Приказа МП РК № 385 (проведение 10-дневных учебных сессий опорных школ для МКШ)`
+          },
+          {
+            id: `c5_cl4`,
+            label: `п. 8–9 ст. 28 Закона РК «Об образовании» (обязательность итоговой аттестации в форме ГВЭ)`
+          }
+        ],
+        legalAnalysis: `Согласно п. 332 Типовых правил деятельности учебно-производственных комбинатов (Приказ № 385) итоговая аттестация выпускников осуществляется в соответствии с Приказом № 125, при этом квалификационные экзамены по профессии (специальности) в межшкольном Комбинате обязаны завершиться за две недели до начала итоговой аттестации в организациях среднего образования.`,
+        riskControl: `Нарушение императивного срока п. 332 Приказа № 385 и Приказа МОН РК № 125 ставит под угрозу законность выдачи свидетельств о квалификации и расценивается как грубое нарушение организации итоговой аттестации при проверке.`,
+        riskFinancial: `При признании экзаменов проведёнными с нарушением установленного регламента и переносе комиссионной пересдачи возникают дополнительные расходы на работу квалификационных комиссий и сбой графиков отпускного периода педагогов.`,
+        riskLabor: `Наложение экзаменов нарушает режим учебного времени выпускников и график работы мастеров производственного обучения; в рамках ТК РК (ст. 23, ст. 13 исчисление сроков) администрация обязана заблаговременно утвердить корректный график в пределах календарного периода до 2-недельного буфера.`,
+        draftDirector: `Приказ: В соответствии с п. 332 Типовых правил (Приказ МП РК № 385) и Приказом МОН РК № 125 отменить график квалификационных экзаменов, пересекающийся с ГИА школ. Утвердить обновлённое расписание квалификационной комиссии с полным завершением всех экзаменов не позднее чем за 14 календарных дней (2 недели) до начала итоговой аттестации в общеобразовательных школах.`,
+        draftGac: `Акт ГАК: Выявлено нарушение п. 332 Приказа МП РК № 385 — квалификационные экзамены по рабочим профессиям в межшкольном УПК назначены на период начала школьной итоговой аттестации вместо обязательного завершения за 2 недели до её старта. Предписан немедленный перенос сроков.`
+      }
+    ];
+
+    let appState = {
+      role: `director`,
+      activeIndex: 0,
+      drafts: {},
+      submitted: {},
+      calc: {
+        orgType: `sanatorium`,
+        grade: `1-5`,
+        lesson: 45,
+        students: 22,
+        subgroups: `1`
+      }
+    };
+
+    function getOrInitDraft(caseId) {
+      if (!appState.drafts[caseId]) {
+        appState.drafts[caseId] = { qual: ``, actionId: ``, clauseId: `` };
+      }
+      return appState.drafts[caseId];
+    }
+
+    function evaluateCaseResult(caseObj, decision) {
+      if (!decision) return null;
+      const qualOk = decision.qual === caseObj.correctQual;
+      const actionOk = decision.actionId === caseObj.correctActionId;
+      const clauseOk = decision.clauseId === caseObj.correctClauseId;
+      let points = 0;
+      if (qualOk) points += 8;
+      if (actionOk) points += 7;
+      if (clauseOk) points += 5;
+
+      let level = `fail`;
+      if (qualOk && actionOk && clauseOk) {
+        level = `pass`;
+      } else if (qualOk && (actionOk || clauseOk)) {
+        level = `partial`;
+      }
+      return { qualOk, actionOk, clauseOk, points, level };
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Ignore persistence errors silently in standalone mode
+        }
+      }
+    }
+
+    function setRole(role) {
+      appState.role = role === `gac` ? `gac` : `director`;
+      const dirBtn = document.getElementById(`role-director`);
+      const gacBtn = document.getElementById(`role-gac`);
+      if (dirBtn) dirBtn.setAttribute(`aria-pressed`, appState.role === `director` ? `true` : `false`);
+      if (gacBtn) gacBtn.setAttribute(`aria-pressed`, appState.role === `gac` ? `true` : `false`);
+      renderVerdict();
+      persistState();
+    }
+
+    function renderCaseNav() {
+      const nav = document.getElementById(`case-nav`);
+      if (!nav) return;
+      nav.innerHTML = ``;
+      CASES.forEach((c, idx) => {
+        const sub = appState.submitted[c.id];
+        const res = evaluateCaseResult(c, sub);
+        let dotClass = ``;
+        if (res) {
+          dotClass = res.level === `pass` ? `is-pass` : res.level === `partial` ? `is-partial` : `is-fail`;
+        }
+        const btn = document.createElement(`button`);
+        btn.type = `button`;
+        btn.className = `case-tab` + (idx === appState.activeIndex ? ` is-active` : ``);
+        btn.setAttribute(`aria-current`, idx === appState.activeIndex ? `step` : `false`);
+        btn.onclick = function () { goToCase(idx); };
+        btn.innerHTML = `<span class="case-tab-num"><span>Кейс ${c.num}</span><span class="status-dot ${dotClass}" aria-hidden="true"></span></span><span class="case-tab-title">${c.shortTitle}</span>`;
+        nav.appendChild(btn);
+      });
+    }
+
+    function goToCase(idx) {
+      if (idx < 0 || idx >= CASES.length) return;
+      appState.activeIndex = idx;
+      renderAll();
+      persistState();
+    }
+
+    function navigateCase(delta) {
+      const next = appState.activeIndex + delta;
+      if (next >= 0 && next < CASES.length) {
+        goToCase(next);
+      }
+    }
+
+    function renderActiveCase() {
+      const c = CASES[appState.activeIndex];
+      if (!c) return;
+      const draft = getOrInitDraft(c.id);
+
+      const heading = document.getElementById(`case-heading`);
+      const orgTag = document.getElementById(`case-org-tag`);
+      const narrative = document.getElementById(`case-narrative`);
+      const factsEl = document.getElementById(`case-facts`);
+      const qualLawful = document.getElementById(`qual-lawful`);
+      const qualViolation = document.getElementById(`qual-violation`);
+      const actionsWrap = document.getElementById(`action-options`);
+      const clauseSelect = document.getElementById(`clause-select`);
+      const prevBtn = document.getElementById(`prev-case-btn`);
+      const nextBtn = document.getElementById(`next-case-btn`);
+      const feedback = document.getElementById(`form-feedback`);
+
+      if (heading) heading.textContent = `Ситуация ${c.num}. ${c.title}`;
+      if (orgTag) orgTag.textContent = c.orgType;
+      if (narrative) narrative.textContent = c.narrative;
+
+      if (factsEl) {
+        factsEl.innerHTML = c.facts.map((f) => `<div class="fact-item"><span class="fact-k">${f.k}</span><span class="fact-v">${f.v}</span></div>`).join(``);
+      }
+
+      if (qualLawful) {
+        qualLawful.setAttribute(`aria-checked`, draft.qual === `lawful` ? `true` : `false`);
+        const m = qualLawful.querySelector(`.choice-marker`);
+        if (m) m.textContent = draft.qual === `lawful` ? `✓` : ``;
+      }
+      if (qualViolation) {
+        qualViolation.setAttribute(`aria-checked`, draft.qual === `violation` ? `true` : `false`);
+        const m = qualViolation.querySelector(`.choice-marker`);
+        if (m) m.textContent = draft.qual === `violation` ? `✓` : ``;
+      }
+
+      if (actionsWrap) {
+        actionsWrap.innerHTML = ``;
+        c.actions.forEach((act) => {
+          const isChecked = draft.actionId === act.id;
+          const btn = document.createElement(`button`);
+          btn.type = `button`;
+          btn.className = `choice-btn`;
+          btn.setAttribute(`role`, `radio`);
+          btn.setAttribute(`aria-checked`, isChecked ? `true` : `false`);
+          btn.onclick = function () { selectAction(act.id); };
+          btn.innerHTML = `<span class="choice-marker" aria-hidden="true">${isChecked ? `✓` : ``}</span><span>${act.text}</span>`;
+          actionsWrap.appendChild(btn);
+        });
+      }
+
+      if (clauseSelect) {
+        clauseSelect.innerHTML = `<option value="">Выберите нормативное основание…</option>`;
+        c.clauses.forEach((cl) => {
+          const opt = document.createElement(`option`);
+          opt.value = cl.id;
+          opt.textContent = cl.label;
+          if (draft.clauseId === cl.id) opt.selected = true;
+          clauseSelect.appendChild(opt);
+        });
+      }
+
+      if (prevBtn) prevBtn.disabled = appState.activeIndex === 0;
+      if (nextBtn) nextBtn.disabled = appState.activeIndex === CASES.length - 1;
+      if (feedback) {
+        feedback.textContent = ``;
+        feedback.className = `inline-msg`;
+      }
+    }
+
+    function selectQualification(qual) {
+      const c = CASES[appState.activeIndex];
+      const draft = getOrInitDraft(c.id);
+      draft.qual = qual;
+      renderActiveCase();
+      persistState();
+    }
+
+    function selectAction(actionId) {
+      const c = CASES[appState.activeIndex];
+      const draft = getOrInitDraft(c.id);
+      draft.actionId = actionId;
+      renderActiveCase();
+      persistState();
+    }
+
+    function selectClause(clauseId) {
+      const c = CASES[appState.activeIndex];
+      const draft = getOrInitDraft(c.id);
+      draft.clauseId = clauseId;
+      persistState();
+    }
+
+    function submitDecision() {
+      const c = CASES[appState.activeIndex];
+      const draft = getOrInitDraft(c.id);
+      const feedback = document.getElementById(`form-feedback`);
+
+      if (!draft.qual || !draft.actionId || !draft.clauseId) {
+        if (feedback) {
+          feedback.textContent = `Заполните все 3 шага: квалификацию, действие и норму НПА.`;
+          feedback.className = `inline-msg`;
+        }
+        return;
+      }
+
+      appState.submitted[c.id] = {
+        qual: draft.qual,
+        actionId: draft.actionId,
+        clauseId: draft.clauseId
+      };
+
+      if (feedback) {
+        feedback.textContent = `Решение зафиксировано в протоколе.`;
+        feedback.className = `inline-msg is-positive`;
+      }
+
+      renderCaseNav();
+      renderVerdict();
+      renderKPIs();
+      renderRiskChart();
+      persistState();
+    }
+
+    function renderVerdict() {
+      const c = CASES[appState.activeIndex];
+      const sub = appState.submitted[c.id];
+      const panel = document.getElementById(`verdict-panel`);
+      const badge = document.getElementById(`verdict-badge`);
+      const placeholder = document.getElementById(`verdict-placeholder`);
+      const body = document.getElementById(`verdict-body`);
+
+      if (!panel || !badge || !placeholder || !body) return;
+
+      if (!sub) {
+        panel.classList.add(`is-empty`);
+        badge.className = `stamp-tag`;
+        badge.textContent = `Ожидание решения`;
+        placeholder.hidden = false;
+        body.hidden = true;
+        body.innerHTML = ``;
+        return;
+      }
+
+      const res = evaluateCaseResult(c, sub);
+      panel.classList.remove(`is-empty`);
+      placeholder.hidden = true;
+      body.hidden = false;
+
+      if (res.level === `pass`) {
+        badge.className = `stamp-tag is-positive`;
+        badge.textContent = `Решение правомерно · 20 / 20 б.`;
+      } else if (res.level === `partial`) {
+        badge.className = `stamp-tag is-warning`;
+        badge.textContent = `Частично верно · ${res.points} / 20 б.`;
+      } else {
+        badge.className = `stamp-tag is-error`;
+        badge.textContent = `Правовая ошибка · ${res.points} / 20 б.`;
+      }
+
+      const roleText = appState.role === `gac` ? c.draftGac : c.draftDirector;
+      const roleHeading = appState.role === `gac`
+        ? `Формулировка для акта государственной аттестационной комиссии`
+        : `Проект формулировки приказа руководителя организации`;
+
+      const checkParts = [
+        `<span class="stamp-tag ${res.qualOk ? `is-positive` : `is-error`}">Квалификация: ${res.qualOk ? `верно` : `ошибка`}</span>`,
+        `<span class="stamp-tag ${res.actionOk ? `is-positive` : `is-error`}">Управленческое решение: ${res.actionOk ? `верно` : `ошибка`}</span>`,
+        `<span class="stamp-tag ${res.clauseOk ? `is-positive` : `is-error`}">Норма НПА: ${res.clauseOk ? `верно` : `уточните пункт`}</span>`
+      ].join(` `);
+
+      body.innerHTML = `
+        <div class="btn-group">${checkParts}</div>
+        <p class="case-narrative">${c.legalAnalysis}</p>
+        <div class="risk-matrix">
+          <div class="risk-row ${res.level === `pass` ? `is-safe` : `is-critical`}">
+            <span class="risk-row-head">1. Риск госаттестации и предписаний (Закон «Об образовании», ст. 55-1)</span>
+            <span>${c.riskControl}</span>
+          </div>
+          <div class="risk-row ${res.level === `pass` ? `is-safe` : `is-critical`}">
+            <span class="risk-row-head">2. Финансовая и санитарная ответственность</span>
+            <span>${c.riskFinancial}</span>
+          </div>
+          <div class="risk-row">
+            <span class="risk-row-head">3. Трудово-правовые последствия (ТК РК, ст. 12, 65–66, 159)</span>
+            <span>${c.riskLabor}</span>
+          </div>
+        </div>
+        <div class="draft-order">
+          <span class="field-label">${roleHeading}</span>
+          <p class="draft-order-text" id="draft-order-text">${roleText}</p>
+          <div class="btn-group">
+            <button type="button" class="btn-secondary" onclick="copyDraftOrder()">Скопировать формулировку</button>
+            <span class="inline-msg is-positive" id="copy-feedback" aria-live="polite"></span>
+          </div>
+        </div>
+      `;
+    }
+
+    function copyDraftOrder() {
+      const textEl = document.getElementById(`draft-order-text`);
+      const fb = document.getElementById(`copy-feedback`);
+      if (!textEl) return;
+      const text = textEl.textContent || ``;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === `function`) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (fb) fb.textContent = `Текст скопирован в буфер обмена.`;
+        }).catch(() => {
+          if (fb) fb.textContent = `Выделите текст выше для копирования.`;
+        });
+      } else {
+        if (fb) fb.textContent = `Выделите текст выше для копирования.`;
+      }
+    }
+
+    function renderKPIs() {
+      const kpiProg = document.getElementById(`kpi-progress`);
+      const kpiProgNote = document.getElementById(`kpi-progress-note`);
+      const kpiAcc = document.getElementById(`kpi-accuracy`);
+      const kpiAccNote = document.getElementById(`kpi-accuracy-note`);
+      const kpiRisk = document.getElementById(`kpi-risk`);
+      const kpiRiskNote = document.getElementById(`kpi-risk-note`);
+      const kpiAtt = document.getElementById(`kpi-attestation`);
+      const kpiAttNote = document.getElementById(`kpi-attestation-note`);
+
+      const solvedIds = Object.keys(appState.submitted);
+      const count = solvedIds.length;
+
+      let totalPoints = 0;
+      let criticalCount = 0;
+      let partialCount = 0;
+
+      CASES.forEach((c) => {
+        const sub = appState.submitted[c.id];
+        if (!sub) return;
+        const res = evaluateCaseResult(c, sub);
+        totalPoints += res.points;
+        if (res.level === `fail`) criticalCount += 1;
+        if (res.level === `partial`) partialCount += 1;
+      });
+
+      if (kpiProg) kpiProg.textContent = `${count} / 5`;
+      if (kpiProgNote) {
+        kpiProgNote.textContent = count === 5 ? `Все 5 ситуаций проверены` : `Осталось проверить: ${5 - count}`;
+        kpiProgNote.className = `figure-delta` + (count === 5 ? ` is-positive` : ``);
+      }
+
+      if (count === 0) {
+        if (kpiAcc) kpiAcc.textContent = `—`;
+        if (kpiAccNote) { kpiAccNote.textContent = `Квалификация + действие + пункт НПА`; kpiAccNote.className = `figure-delta`; }
+        if (kpiRisk) kpiRisk.textContent = `Не оценен`;
+        if (kpiRiskNote) { kpiRiskNote.textContent = `Финансовый и санитарный контроль`; kpiRiskNote.className = `figure-delta`; }
+        if (kpiAtt) kpiAtt.textContent = `В процессе`;
+        if (kpiAttNote) { kpiAttNote.textContent = `Периодичность: 1 раз в 5 лет`; kpiAttNote.className = `figure-delta`; }
+        return;
+      }
+
+      const pct = Math.round((totalPoints / (count * 20)) * 100);
+      if (kpiAcc) kpiAcc.textContent = `${pct}%`;
+      if (kpiAccNote) {
+        kpiAccNote.textContent = `${totalPoints} из ${count * 20} баллов точности`;
+        kpiAccNote.className = `figure-delta ` + (pct >= 85 ? `is-positive` : pct >= 60 ? `` : `is-error`);
+      }
+
+      if (kpiRisk && kpiRiskNote) {
+        if (criticalCount > 0) {
+          kpiRisk.textContent = `Высокий`;
+          kpiRiskNote.textContent = `Критических ошибок: ${criticalCount}`;
+          kpiRiskNote.className = `figure-delta is-error`;
+        } else if (partialCount > 0) {
+          kpiRisk.textContent = `Умеренный`;
+          kpiRiskNote.textContent = `Неточности в ссылках/действиях: ${partialCount}`;
+          kpiRiskNote.className = `figure-delta`;
+        } else {
+          kpiRisk.textContent = `Минимальный`;
+          kpiRiskNote.textContent = `Предписаний не прогнозируется`;
+          kpiRiskNote.className = `figure-delta is-positive`;
+        }
+      }
+
+      if (kpiAtt && kpiAttNote) {
+        if (criticalCount > 0) {
+          kpiAtt.textContent = `Риск провала`;
+          kpiAttNote.textContent = `Угроза профилактического контроля`;
+          kpiAttNote.className = `figure-delta is-error`;
+        } else if (count < 5) {
+          kpiAtt.textContent = `На проверке`;
+          kpiAttNote.textContent = `Текущие разделы без нарушений`;
+          kpiAttNote.className = `figure-delta is-positive`;
+        } else {
+          kpiAtt.textContent = `Пройдена`;
+          kpiAttNote.textContent = `Полное соответствие Приказу № 385`;
+          kpiAttNote.className = `figure-delta is-positive`;
+        }
+      }
+    }
+
+    function renderRiskChart() {
+      const svg = document.getElementById(`risk-svg`);
+      if (!svg) return;
+
+      const rowHeight = 36;
+      const startY = 24;
+      const labelX = 6;
+      const barX = 165;
+      const maxBarW = 190;
+
+      let markup = `<line x1="${barX}" y1="10" x2="${barX}" y2="205" stroke="var(--outline)" stroke-width="1.5" />`;
+
+      CASES.forEach((c, idx) => {
+        const y = startY + idx * rowHeight;
+        const sub = appState.submitted[c.id];
+        const res = evaluateCaseResult(c, sub);
+
+        let riskPct = 0;
+        let fillToken = `var(--data-context)`;
+        let statusLabel = `—`;
+
+        if (res) {
+          if (res.level === `pass`) {
+            riskPct = 15;
+            fillToken = `var(--data-3)`;
+            statusLabel = `15%`;
+          } else if (res.level === `partial`) {
+            riskPct = 55;
+            fillToken = `var(--data-2)`;
+            statusLabel = `55%`;
+          } else {
+            riskPct = 95;
+            fillToken = `var(--error)`;
+            statusLabel = `95%`;
+          }
+        } else {
+          riskPct = 40;
+          fillToken = `var(--data-context)`;
+          statusLabel = `Ожидает`;
+        }
+
+        const barW = Math.round((riskPct / 100) * maxBarW);
+        markup += `
+          <text x="${labelX}" y="${y + 14}" font-family="Inter, sans-serif" font-size="11.5" font-weight="600" fill="var(--on-surface)">${c.num}. ${c.domainLabel}</text>
+          <rect x="${barX}" y="${y + 2}" width="${maxBarW}" height="16" fill="var(--background)" stroke="var(--outline-variant)" stroke-width="1" />
+          <rect x="${barX}" y="${y + 2}" width="${barW}" height="16" fill="${fillToken}" />
+          <text x="${barX + maxBarW + 8}" y="${y + 14}" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--on-surface-variant)">${statusLabel}</text>
+        `;
+      });
+
+      markup += `<text x="${barX}" y="216" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">0% (Безопасно)</text>`;
+      markup += `<text x="${barX + maxBarW}" y="216" text-anchor="end" font-family="Inter, sans-serif" font-size="10" fill="var(--on-surface-variant)">100% (Риск предписания)</text>`;
+
+      svg.innerHTML = markup;
+    }
+
+    function updateNormCalculator() {
+      const orgEl = document.getElementById(`calc-org-type`);
+      const gradeEl = document.getElementById(`calc-grade`);
+      const lessonEl = document.getElementById(`calc-lesson`);
+      const studentsEl = document.getElementById(`calc-students`);
+      const subEl = document.getElementById(`calc-subgroups`);
+      const resEl = document.getElementById(`calc-result`);
+
+      if (!orgEl || !gradeEl || !lessonEl || !studentsEl || !subEl || !resEl) return;
+
+      const orgType = orgEl.value;
+      const grade = gradeEl.value;
+      const lesson = Math.max(20, Math.min(60, Number(lessonEl.value) || 45));
+      const students = Math.max(1, Math.min(40, Number(studentsEl.value) || 20));
+      const subgroups = Number(subEl.value) || 1;
+
+      appState.calc = { orgType, grade, lesson, students, subgroups: String(subgroups) };
+
+      const issues = [];
+      const okNotes = [];
+
+      if (orgType === `sanatorium`) {
+        const maxLesson = grade === `1-5` ? 35 : 40;
+        if (lesson > maxLesson) {
+          issues.push(`Урок ${lesson} мин превышает санаторный лимит (${maxLesson} мин для ${grade} кл., п. 289 № 385).`);
+        } else {
+          okNotes.push(`Урок ${lesson} мин соответствует п. 289 (предел ${maxLesson} мин).`);
+        }
+        if (students > 20) {
+          issues.push(`Контингент ${students} чел. превышает порог в 20 детей для санаторного интерната (п. 289 № 385).`);
+        } else {
+          okNotes.push(`Наполняемость ${students} чел. в пределах нормы (≤ 20).`);
+        }
+        if (subgroups > 2) {
+          issues.push(`Деление на 3 подгруппы в санаторной школе не предусмотрено.`);
+        }
+      } else if (orgType === `specialized`) {
+        if (lesson > 45) {
+          issues.push(`Длительность урока ${lesson} мин превышает предел 45 мин (п. 36 № 385).`);
+        } else {
+          okNotes.push(`Урок ${lesson} мин в пределах нормы (≤ 45 мин).`);
+        }
+        if (students < 10) {
+          okNotes.push(`При контингенте ${students} чел. (< 10) открытие бюджетного факультатива запрещено (п. 15 № 385).`);
+        } else {
+          okNotes.push(`Контингент ${students} чел. достаточен для факультатива (≥ 10 чел., п. 15).`);
+        }
+        if (subgroups === 3) {
+          okNotes.push(`Деление на 3 подгруппы по ин. языку разрешено в спецшколах (п. 17–18 № 385).`);
+        }
+      } else if (orgType === `city`) {
+        if (lesson > 45) issues.push(`Превышение 45 мин (п. 36 № 385).`);
+        if (subgroups === 3) {
+          issues.push(`В обычных городских школах допускается деление максимум на 2 группы (ГОСО № 348, п. 30/43).`);
+        } else if (subgroups === 2 && students < 24) {
+          issues.push(`Для деления на 2 группы в городе требуется от 24 учащихся (сейчас ${students}; при наличии ООП порог снижается на 3 за каждого ребёнка).`);
+        } else {
+          okNotes.push(`Параметры соответствуют ГОСО № 348 для городских школ.`);
+        }
+      } else if (orgType === `rural`) {
+        if (lesson > 45) issues.push(`Превышение 45 мин (п. 36 № 385).`);
+        if (subgroups === 3) {
+          issues.push(`В сельских школах допускается деление максимум на 2 группы (ГОСО № 348).`);
+        } else if (subgroups === 2 && students < 20) {
+          issues.push(`Для деления на 2 группы на селе требуется от 20 учащихся (сейчас ${students}).`);
+        } else {
+          okNotes.push(`Параметры соответствуют ГОСО № 348 для сельских школ.`);
+        }
+      } else if (orgType === `mksh`) {
+        if (lesson > 45) issues.push(`Превышение 45 мин (п. 36 № 385).`);
+        if (subgroups === 3) {
+          issues.push(`В МКШ допускается деление на 2 группы, а не на 3 (п. 96 № 385).`);
+        } else if (subgroups === 2 && students < 16) {
+          issues.push(`Для деления на 2 группы в МКШ требуется от 16 учащихся (сейчас ${students}, п. 96 № 385).`);
+        } else {
+          okNotes.push(`Параметры соответствуют правилам для МКШ (п. 95–97 № 385).`);
+        }
+      }
+
+      if (issues.length > 0) {
+        resEl.className = `calc-result is-violation`;
+        resEl.innerHTML = `<span class="field-label">Обнаружено несоответствие</span>` + issues.map((i) => `<span>• ${i}</span>`).join(``);
+      } else {
+        resEl.className = `calc-result is-ok`;
+        resEl.innerHTML = `<span class="field-label">Норматив соблюдён</span>` + okNotes.map((n) => `<span>• ${n}</span>`).join(``);
+      }
+
+      persistState();
+    }
+
+    function exportProtocol() {
+      const fb = document.getElementById(`export-feedback`);
+      const roleLabel = appState.role === `gac` ? `Председатель ГАК` : `Руководитель организации образования`;
+      const lines = [
+        `ПРОТОКОЛ ПРАВОВОЙ ЭКСПЕРТИЗЫ УПРАВЛЕНЧЕСКИХ РЕШЕНИЙ (ПРИКАЗ МП РК № 385, ДЕНЬ 12)`,
+        `Должностное лицо: ${roleLabel}`,
+        `Дата формирования: ${new Date().toLocaleDateString(`ru-RU`)}`,
+        `====================================================================`,
+        ``
+      ];
+
+      let total = 0;
+      CASES.forEach((c) => {
+        const sub = appState.submitted[c.id];
+        const res = evaluateCaseResult(c, sub);
+        lines.push(`Кейс ${c.num}: ${c.title} (${c.orgType})`);
+        if (!res) {
+          lines.push(`Статус: не рассмотрен`);
+        } else {
+          total += res.points;
+          lines.push(`Оценка: ${res.points} / 20 баллов (${res.level === `pass` ? `Верно` : res.level === `partial` ? `Частично верно` : `Ошибка`})`);
+          lines.push(`Правовое обоснование: ${c.legalAnalysis}`);
+          lines.push(`Рекомендуемая формулировка: ${appState.role === `gac` ? c.draftGac : c.draftDirector}`);
+        }
+        lines.push(``);
+      });
+
+      lines.push(`ИТОГО БАЛЛОВ: ${total} / 100`);
+      const content = lines.join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `protocol-prikaz-385-day12.txt`
+        });
+        if (fb) {
+          fb.textContent = `Протокол отправлен на скачивание.`;
+          fb.className = `inline-msg is-positive`;
+        }
+      } else {
+        if (fb) {
+          fb.textContent = `Экспорт доступен в среде Notebook.`;
+          fb.className = `inline-msg`;
+        }
+      }
+    }
+
+    function resetSimulation(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Нажмите ещё раз для сброса`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Сбросить симуляцию`;
+      appState.activeIndex = 0;
+      appState.drafts = {};
+      appState.submitted = {};
+      renderAll();
+      const fb = document.getElementById(`export-feedback`);
+      if (fb) {
+        fb.textContent = `Результаты симуляции очищены.`;
+        fb.className = `inline-msg is-positive`;
+      }
+      persistState();
+    }
+
+    function applyCalcInputsFromState() {
+      const orgEl = document.getElementById(`calc-org-type`);
+      const gradeEl = document.getElementById(`calc-grade`);
+      const lessonEl = document.getElementById(`calc-lesson`);
+      const studentsEl = document.getElementById(`calc-students`);
+      const subEl = document.getElementById(`calc-subgroups`);
+
+      if (orgEl && appState.calc.orgType) orgEl.value = appState.calc.orgType;
+      if (gradeEl && appState.calc.grade) gradeEl.value = appState.calc.grade;
+      if (lessonEl && appState.calc.lesson) lessonEl.value = appState.calc.lesson;
+      if (studentsEl && appState.calc.students) studentsEl.value = appState.calc.students;
+      if (subEl && appState.calc.subgroups) subEl.value = appState.calc.subgroups;
+    }
+
+    function renderAll() {
+      const dirBtn = document.getElementById(`role-director`);
+      const gacBtn = document.getElementById(`role-gac`);
+      if (dirBtn) dirBtn.setAttribute(`aria-pressed`, appState.role === `director` ? `true` : `false`);
+      if (gacBtn) gacBtn.setAttribute(`aria-pressed`, appState.role === `gac` ? `true` : `false`);
+
+      renderCaseNav();
+      renderActiveCase();
+      renderVerdict();
+      renderKPIs();
+      renderRiskChart();
+      applyCalcInputsFromState();
+      updateNormCalculator();
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.role === `director` || saved.role === `gac`) appState.role = saved.role;
+            if (typeof saved.activeIndex === `number` && saved.activeIndex >= 0 && saved.activeIndex < CASES.length) {
+              appState.activeIndex = saved.activeIndex;
+            }
+            if (saved.drafts && typeof saved.drafts === `object`) appState.drafts = saved.drafts;
+            if (saved.submitted && typeof saved.submitted === `object`) appState.submitted = saved.submitted;
+            if (saved.calc && typeof saved.calc === `object`) appState.calc = Object.assign(appState.calc, saved.calc);
+          }
+        } catch (err) {
+          // Proceed with default state if load fails
+        }
+      }
+
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>

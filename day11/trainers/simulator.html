@@ -1,0 +1,2346 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="charter">
+  <title>Симулятор первого руководителя: Движение контингента (Закон «Об образовании», Приказ № 385)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* 1. Charter Style Palette */
+      --background: #f7f4ec;
+      --surface-container-low: #fffdf8;
+      --surface-container: #ece5d4;
+      --surface-container-high: #e3dac4;
+
+      --on-surface: #1c1f26;
+      --on-surface-variant: #4f5360;
+
+      --outline: #b08d57;
+      --outline-variant: #d9cfb8;
+
+      --primary: #14213d;
+      --on-primary: #f7f4ec;
+      --primary-container: #e3e6ee;
+      --on-primary-container: #14213d;
+      --secondary: #2d5a4a;
+      --tertiary: #8a6a35;
+      --error: #9b2c2c;
+      --on-error: #f7f4ec;
+
+      --data-1: #14213d;
+      --data-2: #8a6a35;
+      --data-3: #2d5a4a;
+      --data-4: #5b7aa0;
+      --data-context: #c2bba9;
+
+      /* Fonts (with full Cyrillic support) */
+      --font-headline: 'Source Serif 4', Georgia, serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'IBM Plex Mono', 'Inter', monospace;
+
+      /* Shape */
+      --rounded: 0.125rem;
+      --rounded-lg: 0.125rem;
+      --rounded-full: 0.125rem;
+
+      /* Style effects */
+      --brass-rule: 2px solid var(--outline);
+      --hairline: 1px solid var(--outline-variant);
+      --leaf-underline: 0 1px 0 var(--outline-variant);
+      --navy-rule: 1px solid var(--primary);
+
+      /* 2. Shared Tokens */
+      --positive: #2d5a4a;
+      --positive-container: #e4ede9;
+      --warning: #8a6a35;
+      --warning-container: #f4ecda;
+      --error-container: #f6e4e4;
+      --focus: #14213d;
+      --brass-on-navy: color-mix(in srgb, var(--outline) 75%, var(--on-primary));
+      --lede-on-navy: color-mix(in srgb, var(--on-primary) 82%, var(--primary));
+      --primary-hover: color-mix(in srgb, var(--primary) 88%, var(--on-surface));
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Title Band (Charter Treatment #1 & #2) */
+    .title-band {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-bottom: 3px solid var(--outline);
+      padding: var(--space-xl) var(--space-lg) var(--space-lg);
+    }
+    .title-band-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .title-band-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      border-bottom: 1px solid color-mix(in srgb, var(--outline) 45%, transparent);
+      padding-bottom: var(--space-sm);
+    }
+    .title-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--brass-on-navy);
+    }
+    .title-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .title-band h1 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--display-size);
+      line-height: 1.12;
+      letter-spacing: -0.01em;
+      margin: 0;
+      color: var(--on-primary);
+      max-width: 52ch;
+    }
+    .title-band .lede {
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      color: var(--lede-on-navy);
+      margin: 0;
+      max-width: 72ch;
+    }
+
+    /* Main Page Grid */
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+    }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--primary-container);
+    }
+    .btn-on-navy {
+      background-color: transparent;
+      color: var(--on-primary);
+      border: 1px solid var(--brass-on-navy);
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.8125rem;
+    }
+    .btn-on-navy:hover:not(:disabled) {
+      background-color: color-mix(in srgb, var(--on-primary) 12%, transparent);
+    }
+    .btn-on-navy[data-armed="true"] {
+      background-color: var(--error);
+      border-color: var(--on-error);
+      color: var(--on-error);
+    }
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Section Head (Charter Treatment #5) */
+    .section-head {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-md);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+    }
+    .section-head h2 {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: var(--headline-size);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .section-kicker {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+
+    /* KPI Telemetry Row (Charter Treatment #3 & #4) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .figure-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+    }
+    .figure-value {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 1.25rem + 0.8vw, 1.875rem);
+      line-height: 1.15;
+      font-variant-numeric: tabular-nums lining-nums;
+      color: var(--on-surface);
+    }
+    .figure-delta {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--tertiary);
+    }
+    .figure-delta.is-positive { color: var(--positive); }
+    .figure-delta.is-warning { color: var(--warning); }
+    .figure-delta.is-error { color: var(--error); }
+
+    .progress-track {
+      width: 100%;
+      height: 4px;
+      background-color: var(--surface-container);
+      margin-top: var(--space-xs);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background-color: var(--primary);
+      width: 0%;
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Asymmetric Workspace */
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: minmax(270px, 330px) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Case Rail */
+    .case-rail {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .case-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .case-tab {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-left: 3px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .case-tab:hover {
+      background-color: var(--surface-container);
+    }
+    .case-tab.is-active {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      border-left: 4px solid var(--primary);
+    }
+    .case-tab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .case-tab-num {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.05em;
+    }
+    .case-tab.is-active .case-tab-num {
+      color: var(--primary);
+    }
+    .case-tab-title {
+      font-weight: 600;
+      font-size: 0.9375rem;
+      line-height: 1.35;
+      color: var(--on-surface);
+    }
+    .case-tab-meta {
+      font-size: 0.75rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Legal Stamp Tags */
+    .stamp-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      font-family: var(--font-label);
+      font-size: 0.6875rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--tertiary);
+      background-color: transparent;
+      white-space: nowrap;
+    }
+    .stamp-tag.status-ok {
+      border-color: var(--positive);
+      color: var(--positive);
+      background-color: var(--positive-container);
+    }
+    .stamp-tag.status-warn {
+      border-color: var(--warning);
+      color: var(--warning);
+      background-color: var(--warning-container);
+    }
+    .stamp-tag.status-err {
+      border-color: var(--error);
+      color: var(--error);
+      background-color: var(--error-container);
+    }
+    .stamp-tag.status-idle {
+      border-color: var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+
+    /* KoAP Note Card in Rail */
+    .koap-note {
+      background-color: var(--surface-container);
+      border-top: var(--brass-rule);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+    .koap-note h3 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--primary);
+    }
+    .koap-note p {
+      margin: 0 0 var(--space-sm) 0;
+      color: var(--on-surface-variant);
+      line-height: 1.5;
+    }
+    .koap-note ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      color: var(--on-surface);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Decision Desk */
+    .decision-desk {
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      container-type: inline-size;
+    }
+    .desk-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-md);
+    }
+    .desk-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .desk-title {
+      font-family: var(--font-headline);
+      font-weight: 400;
+      font-size: clamp(1.375rem, 1.15rem + 0.7vw, 1.75rem);
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .situation-box {
+      background-color: var(--background);
+      border-left: 3px solid var(--primary);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .situation-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+      font-weight: 600;
+    }
+    .situation-text {
+      margin: 0;
+      max-width: 68ch;
+      color: var(--on-surface);
+    }
+    .situation-question {
+      margin: 0;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    /* Options List */
+    .options-fieldset {
+      border: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .options-legend {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+    .option-card {
+      width: 100%;
+      text-align: left;
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1fr);
+      gap: var(--space-md);
+      align-items: start;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .option-card:hover {
+      background-color: var(--surface-container);
+    }
+    .option-card.is-selected {
+      background-color: var(--primary-container);
+      border-color: var(--primary);
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+    .option-card.is-correct-reveal {
+      border-color: var(--positive);
+      box-shadow: inset 3px 0 0 var(--positive);
+    }
+    .option-card.is-wrong-reveal {
+      border-color: var(--error);
+      box-shadow: inset 3px 0 0 var(--error);
+    }
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.875rem;
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--primary);
+      background-color: var(--background);
+    }
+    .option-card.is-selected .option-letter {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .option-content {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .option-title {
+      font-weight: 600;
+      color: var(--on-surface);
+      line-height: 1.45;
+    }
+    .option-rationale {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      line-height: 1.45;
+    }
+
+    .desk-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      padding-top: var(--space-sm);
+      border-top: var(--hairline);
+    }
+    .desk-actions-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+    .inline-status-msg {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    /* Verdict & Legal Breakdown Panel */
+    .verdict-panel {
+      border-top: var(--brass-rule);
+      padding-top: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      animation: fadeSlideIn var(--dur-short) var(--ease-out);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .verdict-banner {
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--positive);
+      background-color: var(--positive-container);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+    }
+    .verdict-banner.is-warn {
+      border-left-color: var(--warning);
+      background-color: var(--warning-container);
+    }
+    .verdict-banner.is-error {
+      border-left-color: var(--error);
+      background-color: var(--error-container);
+    }
+    .verdict-banner-title {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.125rem;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .verdict-banner-sub {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+    }
+    .verdict-score-badge {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      font-variant-numeric: tabular-nums;
+      padding: var(--space-xs) var(--space-md);
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+    @container (max-width: 680px) {
+      .analysis-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .analysis-block {
+      background-color: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .analysis-block h4 {
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.0625rem;
+      margin: 0;
+      color: var(--primary);
+      border-bottom: var(--hairline);
+      padding-bottom: var(--space-xs);
+    }
+    .analysis-block p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface);
+      line-height: 1.55;
+    }
+
+    /* Risk Bars */
+    .risk-vector-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .risk-vector-item {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .risk-vector-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: var(--space-sm);
+      font-size: 0.8125rem;
+    }
+    .risk-vector-name {
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+    .risk-vector-val {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface-variant);
+    }
+    .risk-bar-track {
+      height: 6px;
+      background-color: var(--surface-container);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+    .risk-bar-fill {
+      height: 100%;
+      background-color: var(--positive);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+    .risk-bar-fill.is-warn { background-color: var(--warning); }
+    .risk-bar-fill.is-error { background-color: var(--error); }
+
+    /* Protocol Checklist */
+    .protocol-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .protocol-item {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr);
+      gap: var(--space-sm);
+      align-items: start;
+      font-size: 0.9375rem;
+    }
+    .protocol-step {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: var(--surface-container);
+      padding: 2px 6px;
+      border-radius: var(--rounded);
+      text-align: center;
+    }
+
+    /* Compare All Options Explorer inside Verdict */
+    .compare-options-box {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .compare-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .compare-pill {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background-color: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+    .compare-pill.is-active {
+      background-color: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .compare-detail {
+      background-color: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Interactive GOSO 348 Calculator Section */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .calc-inputs {
+      background-color: var(--surface-container-low);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .form-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .form-select, .form-number {
+      background-color: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      color: var(--on-surface);
+      min-height: 44px;
+    }
+    .form-select {
+      padding-right: 2rem;
+    }
+    .slider-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 88px;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .form-range {
+      width: 100%;
+      accent-color: var(--primary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      cursor: pointer;
+      font-size: 0.9375rem;
+    }
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding-top: var(--space-xs);
+    }
+
+    .calc-output {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .calc-math-box {
+      background-color: var(--surface-container);
+      border-left: 3px solid var(--outline);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.875rem;
+      line-height: 1.6;
+      color: var(--on-surface);
+    }
+    .calc-alert {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--warning);
+      background-color: var(--warning-container);
+      font-size: 0.875rem;
+      color: var(--on-surface);
+    }
+
+    /* Compliance Ledger Table (Charter Style) */
+    .table-wrap {
+      overflow-x: auto;
+      background-color: var(--surface-container-low);
+      border-top: var(--brass-rule);
+      box-shadow: var(--leaf-underline);
+    }
+    table.ledger-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+    .ledger-table th {
+      background-color: var(--surface-container-high);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface);
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline);
+    }
+    .ledger-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--hairline);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+    .ledger-table .num-col {
+      text-align: right;
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .ledger-table tfoot td {
+      border-top: var(--brass-rule);
+      border-bottom: none;
+      font-weight: 600;
+      background-color: var(--surface-container-low);
+    }
+
+    /* Sources Footer */
+    .sources-footer {
+      border-top: var(--hairline);
+      padding-top: var(--space-md);
+      font-size: 0.8125rem;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .workspace-grid {
+        grid-template-columns: 1fr;
+      }
+      .calc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .title-band {
+        padding: var(--space-lg) var(--space-md);
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .kpi-grid {
+        grid-template-columns: 1fr;
+      }
+      .decision-desk {
+        padding: var(--space-md);
+      }
+      .slider-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="title-band">
+    <div class="title-band-inner">
+      <div class="title-band-top">
+        <span class="title-kicker">День 11 · Кабинет первого руководителя · Правовой практикум</span>
+        <div class="title-actions">
+          <button type="button" class="btn btn-on-navy" id="btn-export-protocol" onclick="exportProtocol()">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            <span>Экспорт протокола</span>
+          </button>
+          <button type="button" class="btn btn-on-navy" id="btn-reset-sim" onclick="handleResetSimulation(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Сбросить решения</span>
+          </button>
+        </div>
+      </div>
+      <h1>Движение контингента: приём в 1 класс, инклюзия, перевод и отчисление</h1>
+      <p class="lede">Принимайте управленческие решения директора школы по 5 сложным правовым кейсам с опорой на Закон РК «Об образовании», Приказ МП РК № 385 и ГОСО № 348 — с мгновенным расчётом рисков административной ответственности по ст. 409 КоАП РК.</p>
+    </div>
+  </header>
+
+  <main class="page-grid">
+
+    <!-- 1. Executive KPI Strip -->
+    <section aria-label="Сводные показатели правовой безопасности">
+      <div class="kpi-grid">
+        <div class="figure-card">
+          <span class="figure-label">Решено кейсов</span>
+          <div class="figure-value" id="kpi-solved">0 / 5</div>
+          <span class="figure-delta" id="kpi-solved-note">Выберите первый кейс</span>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="kpi-progress-bar"></div>
+          </div>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Законность решений</span>
+          <div class="figure-value" id="kpi-accuracy">—</div>
+          <span class="figure-delta" id="kpi-accuracy-note">Нет зафиксированных приказов</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Индекс риска (ст. 409 КоАП РК)</span>
+          <div class="figure-value" id="kpi-risk">0 / 100</div>
+          <span class="figure-delta is-positive" id="kpi-risk-note">Нарушений не зафиксировано</span>
+        </div>
+        <div class="figure-card">
+          <span class="figure-label">Статус школы (ст. 55-1)</span>
+          <div class="figure-value" id="kpi-status">Проверка</div>
+          <span class="figure-delta" id="kpi-status-note">Ожидание решений руководителя</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Main Case Simulator Workspace -->
+    <section aria-label="Интерактивный разбор правовых кейсов">
+      <div class="section-head">
+        <h2>Рабочий стол директора: принятие решений по кейсам</h2>
+        <span class="section-kicker">Приказ МП РК № 385 · Закон «Об образовании»</span>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- Left Rail: 5 Cases Selector -->
+        <aside class="case-rail" aria-label="Список управленческих кейсов">
+          <div class="case-list" id="case-list"></div>
+
+          <div class="koap-note">
+            <h3>Контур риска по ст. 409 КоАП РК</h3>
+            <p>Нарушение законодательства Республики Казахстан в области образования влечёт административную ответственность первого руководителя и организации:</p>
+            <ul>
+              <li>Незаконный отказ в приёме или проведение отбора в 1 класс;</li>
+              <li>Несоблюдение требований ГОСО (в т.ч. по делению классов);</li>
+              <li>Самовольное отчисление несовершеннолетних до 16 лет;</li>
+              <li>Нарушение порядка перевода и учёта контингента (всеобуч).</li>
+            </ul>
+          </div>
+        </aside>
+
+        <!-- Right Panel: Active Case Decision Desk -->
+        <div class="decision-desk" id="decision-desk">
+          <div class="desk-header">
+            <div class="desk-tags" id="desk-tags"></div>
+            <h3 class="desk-title" id="desk-title">Загрузка кейса…</h3>
+          </div>
+
+          <div class="situation-box">
+            <span class="situation-meta" id="situation-meta">Входящее обращение</span>
+            <p class="situation-text" id="situation-text"></p>
+            <p class="situation-question" id="situation-question"></p>
+          </div>
+
+          <fieldset class="options-fieldset">
+            <legend class="options-legend">Выберите управленческое решение директора</legend>
+            <div id="options-container" class="options-fieldset"></div>
+          </fieldset>
+
+          <div class="desk-actions">
+            <div class="desk-actions-left">
+              <button type="button" class="btn btn-primary" id="btn-submit-decision" onclick="submitDecision()" disabled>
+                <i data-lucide="stamp" aria-hidden="true"></i>
+                <span>Подписать решение</span>
+              </button>
+              <span class="inline-status-msg" id="desk-action-msg">Выберите один из четырёх вариантов выше.</span>
+            </div>
+            <button type="button" class="btn btn-secondary" id="btn-next-case" onclick="goToNextCase()">
+              <span>Следующий кейс</span>
+              <i data-lucide="arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <!-- Verdict & Risk Analysis Panel -->
+          <div class="verdict-panel" id="verdict-panel" hidden>
+            <div class="verdict-banner" id="verdict-banner">
+              <div>
+                <h4 class="verdict-banner-title" id="verdict-title"></h4>
+                <p class="verdict-banner-sub" id="verdict-sub"></p>
+              </div>
+              <div class="verdict-score-badge" id="verdict-risk-badge">Риск: 0 / 100</div>
+            </div>
+
+            <div class="analysis-grid">
+              <div class="analysis-block">
+                <h4>Юридическое обоснование (НПА РК)</h4>
+                <p id="verdict-legal-text"></p>
+              </div>
+
+              <div class="analysis-block">
+                <h4>Расчёт рисков ответственности (ст. 409 КоАП РК)</h4>
+                <p id="verdict-koap-text"></p>
+                <div class="risk-vector-list" id="risk-vector-list"></div>
+              </div>
+            </div>
+
+            <div class="analysis-block">
+              <h4>Законный алгоритм действий директора (Чек-лист приказа)</h4>
+              <ul class="protocol-list" id="protocol-list"></ul>
+            </div>
+
+            <div class="compare-options-box">
+              <span class="form-label">Сравнить правовую оценку других вариантов по этому кейсу</span>
+              <div class="compare-pills" id="compare-pills"></div>
+              <div class="compare-detail" id="compare-detail"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Auxiliary Interactive Calculator: GOSO 348 Group Splitting -->
+    <section aria-label="Калькулятор деления класса на подгруппы при инклюзии">
+      <div class="section-head">
+        <h2>Калькулятор деления класса при инклюзии (ГОСО № 348 и Приказ № 385)</h2>
+        <span class="section-kicker">Проверка к кейсу № 3 · Снижение порога на 3 за каждого ребёнка с ООП</span>
+      </div>
+
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="form-field">
+            <label class="form-label" for="calc-school-type">Тип и расположение школы (базовый порог)</label>
+            <select class="form-select" id="calc-school-type" onchange="updateGroupCalculator()">
+              <option value="24">Городская школа (базовый порог — 24 ученика)</option>
+              <option value="20">Сельская школа (базовый порог — 20 учеников)</option>
+              <option value="16">Малокомплектная школа / МКШ (базовый порог — 16 учеников)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="calc-total-num">Фактическая наполняемость класса (учеников)</label>
+            <div class="slider-row">
+              <input type="range" class="form-range" id="calc-total-slider" min="8" max="35" value="22" oninput="syncTotalFromSlider(this.value)">
+              <input type="number" class="form-number" id="calc-total-num" min="8" max="35" value="22" oninput="syncTotalFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="calc-oop-num">Детей с ООП в классе (по заключению ПМПК)</label>
+            <div class="slider-row">
+              <input type="range" class="form-range" id="calc-oop-slider" min="0" max="5" value="1" oninput="syncOopFromSlider(this.value)">
+              <input type="number" class="form-number" id="calc-oop-num" min="0" max="5" value="1" oninput="syncOopFromNumber(this.value)">
+            </div>
+          </div>
+
+          <label class="checkbox-row" for="calc-quarantine">
+            <input type="checkbox" id="calc-quarantine" onchange="updateGroupCalculator()">
+            <span>Режим ЧС / карантина (п. 30 ГОСО № 348: лимит в классе до 15 чел.)</span>
+          </label>
+
+          <div class="preset-row">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset(24, 22, 1, false)">Кейс 3 (Город, 22, 1 ООП)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset(20, 18, 1, false)">Село (18, 1 ООП)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset(24, 21, 0, false)">Без ООП (21 уч.)</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="applyCalcPreset(24, 25, 4, false)">Превышение ООП (4 чел.)</button>
+          </div>
+        </div>
+
+        <div class="calc-output">
+          <div class="figure-card">
+            <span class="figure-label">Правовое решение по делению на 2 группы</span>
+            <div class="figure-value" id="calc-verdict-title">Деление обязательно</div>
+            <span class="figure-delta is-positive" id="calc-verdict-sub">Иностранный язык, казахский язык (в неказахских классах), информатика и ИИ</span>
+          </div>
+
+          <div class="calc-math-box" id="calc-math-box"></div>
+
+          <div class="calc-alert" id="calc-oop-limit-alert" hidden></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Summary Ledger Table -->
+    <section aria-label="Сводная ведомость решений руководителя">
+      <div class="section-head">
+        <h2>Сводный реестр управленческих решений и рисков</h2>
+        <span class="section-kicker">Итоговая матрица ответственности</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="ledger-table">
+          <thead>
+            <tr>
+              <th>№</th>
+              <th>Кейс и предмет спора</th>
+              <th>Выбранное решение</th>
+              <th>Ключевые НПА</th>
+              <th class="num-col">Риск (балл)</th>
+              <th>Статус</th>
+            </tr>
+          </thead>
+          <tbody id="ledger-tbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="4">Средний индекс административного риска по школе (ст. 409 КоАП РК)</td>
+              <td class="num-col" id="ledger-avg-risk">0 / 100</td>
+              <td id="ledger-overall-status">Не завершено</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sources Attribution -->
+    <footer class="sources-footer">
+      <strong>Нормативная база симулятора:</strong>
+      <span>1. Закон Республики Казахстан от 27 июля 2007 года № 319-III «Об образовании» (ст. 14, 26, 30, 31, 47, 55-1, 56).</span>
+      <span>2. Приказ Министра просвещения Республики Казахстан от 31 августа 2022 года № 385 «Об утверждении Типовых правил деятельности организаций дошкольного, начального, основного среднего, общего среднего, технического и профессионального, послесреднего образования, специализированных, специальных, организаций образования для детей-сирот и детей, оставшихся без попечения родителей, организаций дополнительного образования для детей и взрослых» (Приложение 2, п. 9, 10, 11, 15, 16, 137).</span>
+      <span>3. Государственные общеобязательные стандарты дошкольного воспитания и обучения, начального, основного среднего и общего среднего образования, утверждённые приказом Министра просвещения РК от 3 августа 2022 года № 348 (в редакции от 16.09.2026 № 258-НҚ, п. 30, 31, 33, 45).</span>
+      <span>4. Кодекс Республики Казахстан об административных правонарушениях (ст. 409 — Нарушение законодательства Республики Казахстан в области образования).</span>
+    </footer>
+  </main>
+
+  <api-shim></api-shim>
+  <script>
+    const CASES = [
+      {
+        id: `case_1`,
+        num: `01`,
+        category: `Приём в 1 класс`,
+        lawShort: `ст. 31 Закона «Об образовании»`,
+        title: `Собеседование и отбор в «сильный» 1 класс`,
+        tags: [`Закон «Об образовании» ст. 31, 26`, `Приказ МП РК № 385`, `ст. 409 КоАП РК`],
+        meta: `Докладная записка завуча начальной школы · Август`,
+        situation: `Во время комплектования первых классов в общеобразовательную школу завуч начальной школы вносит проект приказа о создании приёмной комиссии. Она предлагает провести входное собеседование и психологическое тестирование будущих первоклассников (6 лет), чтобы отобрать наиболее подготовленных детей в «сильный» 1 «А» класс с углублённой программой, а остальных распределить по уровню готовности.`,
+        question: `Каково законное управленческое решение директора школы с учётом ст. 31 Закона РК «Об образовании»?`,
+        options: [
+          {
+            id: `a`,
+            letter: `А`,
+            title: `Утвердить приказ о проведении входного тестирования и собеседования для формирования профильного 1 «А» класса.`,
+            rationale: `Аргумент завуча: дифференциация по уровню подготовки повысит успеваемость и качество знаний в начальной школе.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 85,
+            vectors: [85, 80, 70, 85],
+            verdictTitle: `Прямое нарушение закона — высокий риск по ст. 409 КоАП РК`,
+            verdictSub: `Проведение любых тестовых или конкурсных процедур при приёме в 1 класс прямо запрещено законом.`,
+            koapAnalysis: `Организация входного отбора в 1 класс квалифицируется как нарушение порядка приёма в организацию образования (ст. 409 КоАП РК). При первой жалобе родителей ДКСО выдаст предписание об отмене приказа, а директор понесёт административную и дисциплинарную ответственность.`,
+            compareNote: `Незаконно (риск 85/100): ст. 31 п. 1 Закона «Об образовании» прямо запрещает тестовые и конкурсные процедуры при зачислении в 1 класс.`
+          },
+          {
+            id: `b`,
+            letter: `Б`,
+            title: `Отклонить проект завуча: зачислить детей с 6 лет без тестирования и собеседований, обеспечив приём всех детей микроучастка.`,
+            rationale: `Опора на прямой запрет тестовых и конкурсных процедур в ст. 31 п. 1 и гарантированный приём по территории обслуживания (ст. 26 п. 2).`,
+            isCorrect: true,
+            riskLevel: `ok`,
+            riskScore: 0,
+            vectors: [0, 0, 0, 0],
+            verdictTitle: `Правомерное управленческое решение`,
+            verdictSub: `Вы полностью защитили права первоклассников и исключили административные риски для школы и руководителя.`,
+            koapAnalysis: `Нарушений ст. 409 КоАП РК нет. Приказ о зачислении соответствует Типовым правилам приёма и выдержит проверку ДКСО, прокуратуры и процедуру госаттестации (ст. 55-1 Закона «Об образовании»).`,
+            compareNote: `Законный выбор (риск 0/100): приём в 1 класс с 6 лет осуществляется строго без тестов и конкурсов.`
+          },
+          {
+            id: `c`,
+            letter: `В`,
+            title: `Провести устную «ознакомительную беседу» без протоколов и рекомендовать слабо подготовленным детям обратиться в другую школу.`,
+            rationale: `Попытка обойти формальный запрет через неформальный отсев при сохранении видимости соблюдения правил.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 95,
+            vectors: [95, 85, 90, 90],
+            verdictTitle: `Критическое нарушение — скрытый отбор и отказ по микроучастку`,
+            verdictSub: `Неформальный отсев с территории обслуживания усугубляет состав правонарушения и провоцирует жалобы в прокуратуру.`,
+            koapAnalysis: `Скрытое собеседование с отказом или «выдавливанием» детей микроучастка нарушает ст. 26 п. 2 и ст. 31 п. 1 Закона «Об образовании», а также конституционный принцип общедоступности среднего образования. Ответственность по ст. 409 КоАП РК дополняется риском прокурорского реагирования.`,
+            compareNote: `Критически опасно (риск 95/100): неформальный отбор и отказ жителям микроучастка — грубейшее нарушение прав ребёнка.`
+          },
+          {
+            id: `d`,
+            letter: `Г`,
+            title: `Зачислить всех без отбора, но 2 сентября провести обязательный тест у психолога и перевести слабых детей в другой класс или филиал.`,
+            rationale: `Формальное соблюдение приёма до 1 сентября с последующей селекцией в начале учебного года.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 75,
+            vectors: [75, 70, 60, 75],
+            verdictTitle: `Нарушение принципов равенства и стандартов начального образования`,
+            verdictSub: `Сегрегация первоклассников по результатам принудительного тестирования противоречит нормам Закона и ГОСО.`,
+            koapAnalysis: `Использование психологической диагностики для сегрегации или перевода детей нарушает ст. 47 Закона «Об образовании» и порядок комплектования классов. В 1 классе по ГОСО № 348 (п. 43) даже балльное оценивание не проводится (оно начинается со 2 класса), тем более недопустима селекция первоклассников.`,
+            compareNote: `Незаконно (риск 75/100): психологическая диагностика возможна только для поддержки адаптации, а не для селекции.`
+          }
+        ],
+        legalBasis: `Согласно п. 1 ст. 31 Закона РК «Об образовании», на обучение в 1 класс принимаются дети с шести лет без применения тестовых или конкурсных процедур. По п. 2 ст. 26 Закона типовые правила приёма обеспечивают приём всех детей (включая детей с ООП), проживающих на территории обслуживания школы. Дополнительно согласно п. 43 ГОСО начального образования (Приказ № 348) оценивание учебных достижений начинается только со 2 класса.`,
+        steps: [
+          `Отклонить проект приказа о создании отборочной комиссии и проведении входного тестирования.`,
+          `Провести приём заявлений в 1 класс строго в соответствии с территорией обслуживания и очерёдностью (без экзаменов, собеседований и тестов).`,
+          `Обеспечить гетерогенное (равномерное) комплектование первых классов и ступенчатый режим адаптации в сентябре (3 урока по 35 минут согласно Типовым правилам № 385).`,
+          `Провести инструктаж для завуча и педагогов о недопустимости неформальных проверок знаний при подаче документов.`
+        ]
+      },
+      {
+        id: `case_2`,
+        num: `02`,
+        category: `Инклюзия и ПМПК`,
+        lawShort: `ст. 31, 26, 14 · № 385 п. 9–10`,
+        title: `Приём 8-летнего ребёнка с ЗПР по микроучастку`,
+        tags: [`Закон «Об образовании» ст. 26, 31, 14`, `Приказ № 385 п. 9–11`, `ст. 409 КоАП РК`],
+        meta: `Заявление родителей в приёмную комиссию · Заключение ПМПК на руках`,
+        situation: `Родители 8-летнего ребёнка с задержкой психического развития (имеется действующее заключение ПМПК) подают заявление о зачислении в 1 класс общеобразовательной школы по месту жительства (микроучастку). Завуч предлагает отказать в приёме по трём причинам: возраст уже 8 лет, в школе нет отдельного специального класса и в штате отсутствует педагог-ассистент (тьютор).`,
+        question: `Как обязан поступить директор школы в рамках Закона «Об образовании» и Приказа МП РК № 385?`,
+        options: [
+          {
+            id: `a`,
+            letter: `А`,
+            title: `Отказать в зачислении и выдать направление в специальную коррекционную школу из-за отсутствия спецкласса и тьютора.`,
+            rationale: `Забота о качестве коррекции: в спецшколе уже есть профильные дефектологи и штатные условия.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 95,
+            vectors: [95, 90, 95, 90],
+            verdictTitle: `Грубое нарушение права на инклюзивное образование`,
+            verdictSub: `Школа не вправе отказать ребёнку микроучастка и принудительно направлять его в спецогранизацию без согласия родителей.`,
+            koapAnalysis: `Незаконный отказ в приёме ребёнка с ООП по территории обслуживания образует состав правонарушения по ст. 409 КоАП РК, влечёт предписание ДКСО, реагирование прокуратуры и жалобу в уполномоченный орган по правам ребёнка.`,
+            compareNote: `Критическое нарушение (риск 95/100): отсутствие тьютора или спецкласса не является основанием для отказа в приёме по микроучастку.`
+          },
+          {
+            id: `b`,
+            letter: `Б`,
+            title: `Зачислить ребёнка в 1 общеобразовательный класс (соблюдая лимит до 3 детей с ООП), адаптировать программу и запустить психолого-педагогическое сопровождение.`,
+            rationale: `Закон разрешает приём детей с ОВ в 1 класс с 6 до 10 лет и обязывает школу создать специальные условия по ПМПК и Приказу № 385.`,
+            isCorrect: true,
+            riskLevel: `ok`,
+            riskScore: 0,
+            vectors: [0, 0, 0, 0],
+            verdictTitle: `Правомерное управленческое решение`,
+            verdictSub: `Реализована обязанность школы по обеспечению доступности и инклюзивности образования на территории обслуживания.`,
+            koapAnalysis: `Нарушений ст. 409 КоАП РК нет. Школа соблюдает ст. 26, 31, 14 Закона «Об образовании» и п. 9–10 Приложения 2 к Приказу № 385, а вопрос введения ставки педагога-ассистента решается через заявку в управление образования.`,
+            compareNote: `Законный выбор (риск 0/100): 8-летний ребёнок с ООП принимается в 1 класс (при норме 6–10 лет) с адаптацией программы.`
+          },
+          {
+            id: `c`,
+            letter: `В`,
+            title: `Принять ребёнка в контингент, но приказом директора перевести на надомное обучение, пока отдел образования не выделит ставку тьютора.`,
+            rationale: `Ребёнок будет числиться в школе, но не возникнет трудностей в классе без ассистента.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 70,
+            vectors: [70, 65, 75, 70],
+            verdictTitle: `Незаконное ограничение доступа к очному обучению`,
+            verdictSub: `Надомное обучение назначается только по заключению врачебно-консультативной комиссии (ВКК), а не из-за нехватки кадров.`,
+            koapAnalysis: `Согласно п. 11 Приложения 2 к Приказу № 385, индивидуальное обучение на дому организуется строго для граждан, которые по заключению ВКК по состоянию здоровья длительно не могут посещать школу. Перевод без ВКК и воли родителей нарушает права ребёнка (ст. 409 КоАП РК).`,
+            compareNote: `Незаконно (риск 70/100): основанием для обучения на дому является справка ВКК о состоянии здоровья, а не отсутствие тьютора.`
+          },
+          {
+            id: `d`,
+            letter: `Г`,
+            title: `Принять ребёнка с условием зачисления сразу во 2 или 3 класс по возрасту (8 лет), чтобы не нарушать возрастную норму 1 класса.`,
+            rationale: `Попытка выровнять возрастной состав класса, исключив 8-летнего ученика из 1 класса.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 75,
+            vectors: [75, 80, 50, 75],
+            verdictTitle: `Нарушение права на освоение программы начального образования`,
+            verdictSub: `Закон прямо допускает приём детей с ограниченными возможностями с 6 до 10 лет именно в 1 класс.`,
+            koapAnalysis: `Статья 31 п. 1 Закона «Об образовании» устанавливает особый возрастной диапазон (6–10 лет) для детей с ОВ. Зачисление во 2–3 класс без освоения программы 1 класса нарушает ГОСО (ст. 56) и влечёт ответственность по ст. 409 КоАП РК.`,
+            compareNote: `Незаконно (риск 75/100): дети с ОВ имеют законное право поступать в школу в возрасте 6–10 лет.`
+          }
+        ],
+        legalBasis: `По п. 1 ст. 31 Закона РК «Об образовании» дети с ограниченными возможностями могут приниматься в организации образования с 6 до 10 лет, а обучение строится с учётом оценки особых образовательных потребностей. По п. 2 ст. 26 школа обязана принять всех детей с ООП по микроучастку, а по ст. 14 — адаптировать образовательные программы. Согласно п. 9 Приложения 2 к Приказу МП РК № 385 обучение детей с ООП ведётся в общем классе (не более 3 детей с ООП в классе) по типовой, сокращённой или индивидуальной программе с психолого-педагогическим сопровождением (Приказ № 92). Перевод в спецшколу возможен только с согласия родителей на основании заключения ПМПК (п. 10 Приказа № 385).`,
+        steps: [
+          `Издать приказ о зачислении 8-летнего ребёнка в 1 общеобразовательный класс, проконтролировав, чтобы в данном классе было не более 3 детей с ООП (п. 9 Приказа № 385).`,
+          `Созвать службу психолого-педагогического сопровождения (Приказ № 92) для оценки особых образовательных потребностей и утверждения индивидуальной/сокращённой учебной программы.`,
+          `При наличии рекомендации ПМПК о педагоге-ассистенте незамедлительно направить официальную бюджетную заявку в управление/отдел образования.`,
+          `Ознакомить родителей с форматом сопровождения; при желании родителей рассмотреть перевод в спецкласс/спецогранизацию разъяснить, что это возможно только по их письменному согласию.`
+        ]
+      },
+      {
+        id: `case_3`,
+        num: `03`,
+        category: `ГОСО и финансы`,
+        lawShort: `ГОСО № 348 п. 31, 45 · ст. 56`,
+        title: `Деление 7 класса (22 уч., 1 с ООП) на подгруппы по английскому`,
+        tags: [`ГОСО № 348 п. 33, 45`, `Закон «Об образовании» ст. 56`, `ст. 409 КоАП РК`],
+        meta: `Служебная записка главного бухгалтера · Тарификация на учебный год`,
+        situation: `В 7 классе городской общеобразовательной школы числится 22 ученика, среди которых обучается 1 ребёнок с особыми образовательными потребностями (ООП). Главный бухгалтер отказывается визировать тарификацию на деление класса на 2 подгруппы по английскому языку, указывая, что по общему правилу в городе порог деления составляет 24 ученика, а 22 меньше 24.`,
+        question: `Какое правомерное решение должен принять директор школы и как обосновать расчёт бухгалтерии?`,
+        options: [
+          {
+            id: `a`,
+            letter: `А`,
+            title: `Принять позицию бухгалтерии и вести английский язык в одной группе из 22 учеников до прихода ещё двух учащихся.`,
+            rationale: `Осторожность в расходовании фонда оплаты труда и исключение вопросов со стороны финконтроля.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 80,
+            vectors: [80, 90, 60, 70],
+            verdictTitle: `Нарушение требований ГОСО № 348`,
+            verdictSub: `Экономия ФОТ за счёт игнорирования инклюзивного снижения порога напрямую нарушает обязательный стандарт образования.`,
+            koapAnalysis: `Статья 56 Закона «Об образовании» делает ГОСО обязательными для всех школ. Неделение класса на группы при достижении порога 24 − 3 = 21 является нарушением требований ГОСО, за которое по ст. 409 КоАП РК отвечает руководитель школы (особенно при госаттестации по ст. 55-1).`,
+            compareNote: `Незаконно (риск 80/100): при наличии 1 ребёнка с ООП порог в городе снижается с 24 до 21 ученика (22 ≥ 21).`
+          },
+          {
+            id: `b`,
+            letter: `Б`,
+            title: `Отклонить отказ бухгалтерии: применить норму ГОСО № 348 об уменьшении порога на 3 за каждого ребёнка с ООП (24 − 3 = 21) и разделить класс на 2 группы.`,
+            rationale: `Фактическая численность (22 ученика) превышает сниженный инклюзивный порог (21 ученик), поэтому деление обязательно.`,
+            isCorrect: true,
+            riskLevel: `ok`,
+            riskScore: 0,
+            vectors: [0, 0, 0, 0],
+            verdictTitle: `Правомерное управленческое решение`,
+            verdictSub: `Обеспечено точное исполнение ГОСО № 348 в части инклюзивного деления классов и защищена тарификация школы.`,
+            koapAnalysis: `Рисков по ст. 409 КоАП РК и финконтролю нет: приказ о делении и тарификация прямо опираются на императивную норму ГОСО (Приказ МП РК № 348 в ред. от 16.09.2026 № 258-НҚ) и заключение ПМПК.`,
+            compareNote: `Законный выбор (риск 0/100): расчёт 24 − (1 × 3) = 21 ученик, при 22 учениках деление обязательно.`
+          },
+          {
+            id: `c`,
+            letter: `В`,
+            title: `Разделить на 2 группы только уроки казахского языка, а по иностранному языку оставить 1 группу, так как инклюзивная льгота касается лишь госязыка.`,
+            rationale: `Компромиссное сокращение учебной нагрузки и расходов ФОТ наполовину.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 75,
+            vectors: [75, 80, 50, 65],
+            verdictTitle: `Неверное толкование нормы ГОСО № 348`,
+            verdictSub: `Уменьшение наполняемости на 3 за каждого ребёнка с ООП применяется ко всем предметам из перечня деления.`,
+            koapAnalysis: `ГОСО № 348 прямо указывает, что инклюзивное уменьшение порога на 3 человека распространяется на все перечисленные предметы деления: казахский язык и литературу (в неказахских классах), иностранный язык, информатику и ИИ, а также русский язык (в нерусских классах). Нарушение влечёт ответственность по ст. 409 КоАП РК.`,
+            compareNote: `Незаконно (риск 75/100): норма об уменьшении на 3 человека действует и для иностранного языка, и для информатики с ИИ.`
+          },
+          {
+            id: `d`,
+            letter: `Г`,
+            title: `Отложить деление класса и направить официальный запрос в ПМПК и маслихат для получения индивидуального разрешения на деление.`,
+            rationale: `Перестраховка через получение дополнительного согласования от внешних органов.`,
+            isCorrect: false,
+            riskLevel: `warn`,
+            riskScore: 45,
+            vectors: [45, 50, 20, 35],
+            verdictTitle: `Процедурный сбой и неоправданная потеря учебных часов`,
+            verdictSub: `Норма ГОСО № 348 является нормой прямого действия и не требует разрешений от ПМПК или маслихата.`,
+            koapAnalysis: `Пока школа ждёт ответов от инстанций, учебный процесс по иностранному языку идёт с нарушением ГОСО и недовыполнением тарифицированных часов подгруппы. Задержка исполнения стандарта создаёт средний риск предписания ДКСО и претензий родителей (ст. 409 КоАП РК).`,
+            compareNote: `Ошибка управления (риск 45/100): ни ПМПК, ни маслихат не выдают разрешений на применение ГОСО — директор действует сам.`
+          }
+        ],
+        legalBasis: `Согласно ГОСО (Приказ МП РК № 348 от 03.08.2022, в ред. № 258-НҚ от 16.09.2026) деление класса на две группы по иностранному языку, казахскому языку и литературе (в классах с неказахским языком обучения), информатике и искусственному интеллекту осуществляется в городских школах при 24 и более обучающихся (в сельских — 20 и более). Однако п. 31 (для начального) и п. 45 (для основного среднего образования) ГОСО № 348 устанавливают: в рамках инклюзивного образования деление класса на группы осуществляется при уменьшении общего количества обучающихся на три (3) в расчёте на каждого ребёнка с ООП. Расчёт: 24 − (1 × 3) = 21 ученик. Так как в 7 классе 22 ученика (22 ≥ 21), деление обязательно. Согласно ст. 56 Закона «Об образовании» требования ГОСО обязательны для всех организаций образования.`,
+        steps: [
+          `Приобщить копию заключения ПМПК на обучающегося с ООП как финансово-правовое основание для снижения порога деления класса.`,
+          `Издать приказ директора о делении 7 класса на 2 подгруппы по английскому языку (а также по казахскому языку в неказахских классах и информатике/ИИ) с указанием формулы расчёта (24 − 3 = 21; факт — 22).`,
+          `Утвердить скорректированную тарификацию педагогов и довести приказ до главного бухгалтера для исполнения.`,
+          `Проверить остальные классы школы через калькулятор инклюзивного деления ГОСО № 348 ниже на странице.`
+        ]
+      },
+      {
+        id: `case_4`,
+        num: `04`,
+        category: `Перевод и всеобуч`,
+        lawShort: `ст. 30–31, 47 · Приказ № 385`,
+        title: `Требование выдать личное дело без подтверждения принимающей школы`,
+        tags: [`Закон «Об образовании» ст. 30, 31, 47`, `Приказ № 385`, `ст. 409 КоАП РК`],
+        meta: `Устное обращение родителя ученика 6 класса в канцелярию`,
+        situation: `Отец ученика 6 класса пришёл в школу и потребовал немедленно отдать ему на руки личное дело ребёнка, заявив, что переводит сына в другую школу города. Предоставлять открепительный талон (справку-подтверждение о приёме/резервировании места) от принимающей школы или подавать заявку по регламенту перевода он отказывается, ссылаясь на то, что «это личные документы семьи».`,
+        question: `Имеет ли право директор выдать личное дело «в никуда» без подтверждения принимающей школы и как правильно организовать процедуру?`,
+        options: [
+          {
+            id: `a`,
+            letter: `А`,
+            title: `Отдать личное дело на руки в день обращения и сразу отчислить ребёнка из контингента без подтверждения от новой школы.`,
+            rationale: `Избежание конфликта с родителем и удовлетворение требования как «владельца документов».`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 75,
+            vectors: [75, 70, 80, 60],
+            verdictTitle: `Нарушение регламента перевода и контроля всеобуча`,
+            verdictSub: `Выбытие несовершеннолетнего без подтверждения дальнейшего места учёбы создаёт риск выпадения ребёнка из обязательного среднего образования.`,
+            koapAnalysis: `При потере контроля за движением контингента (отсутствии подтверждения зачисления в НОБД / открепительного талона) в случае непоступления ребёнка в другую школу ответственность за нарушение порядка учёта и перевода учащихся ложится на отчислившую школу по ст. 409 КоАП РК.`,
+            compareNote: `Нарушение (риск 75/100): нельзя снимать несовершеннолетнего с учёта и отдавать личное дело «в пустоту» без талона/подтверждения.`
+          },
+          {
+            id: `b`,
+            letter: `Б`,
+            title: `Разъяснить порядок: не препятствовать переводу, но выдать личное дело и оформить приказ о выбытии только после получения открепительного талона / подтверждения от принимающей школы (или подтверждения выезда за рубеж).`,
+            rationale: `Баланс права на перевод (ст. 47) и государственной гарантии обязательного среднего образования (всеобуч, учёт в НОБД).`,
+            isCorrect: true,
+            riskLevel: `ok`,
+            riskScore: 0,
+            vectors: [0, 0, 0, 0],
+            verdictTitle: `Правомерное управленческое решение`,
+            verdictSub: `Соблюдены одновременно право семьи на выбор школы и обязанность государства по непрерывному учёту каждого несовершеннолетнего.`,
+            koapAnalysis: `Рисков по ст. 409 КоАП РК нет. Школа не отказывает в переводе, а строго выполняет процедурный регламент выдачи документов строгой отчётности и ведения базы контингента.`,
+            compareNote: `Законный выбор (риск 0/100): перевод оформляется при наличии справки-подтверждения (открепительного талона) от принимающей школы.`
+          },
+          {
+            id: `c`,
+            letter: `В`,
+            title: `Категорически запретить перевод ребёнка до окончания текущей учебной четверти, чтобы не нарушать отчётность школы.`,
+            rationale: `Сохранение стабильности контингента и показателей успеваемости класса до конца четверти.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 85,
+            vectors: [85, 75, 70, 85],
+            verdictTitle: `Незаконное ограничение права на перевод`,
+            verdictSub: `Закон «Об образовании» не привязывает право на перевод обучающегося к окончанию четверти или учебного года.`,
+            koapAnalysis: `По п. 3 ст. 47 Закона «Об образовании» обучающийся имеет право на перевод из одного учебного заведения в другое в любое время учебного года. Необоснованный запрет и удержание документов при наличии подтверждения влекут жалобу в ДКСО и штраф по ст. 409 КоАП РК.`,
+            compareNote: `Незаконно (риск 85/100): перевод возможен в течение всего учебного года, запрещать его до конца четверти нельзя.`
+          },
+          {
+            id: `d`,
+            letter: `Г`,
+            title: `Выдать оригинал личного дела на руки, но ещё месяц оставлять ученика в электронном журнале и НОБД, пока отец не принесёт справку.`,
+            rationale: `Попытка «подстраховаться» в базе данных, пойдя на уступку родителю.`,
+            isCorrect: false,
+            riskLevel: `warn`,
+            riskScore: 65,
+            vectors: [65, 70, 50, 60],
+            verdictTitle: `Искажение контингента и конфликт учёта в НОБД`,
+            verdictSub: `Фактическое отсутствие ученика при его формальном нахождении в списках создаёт риск двойного учёта и финнарушений.`,
+            koapAnalysis: `Если ребёнок всё же поступит в другую школу (которая не сможет зачислить его в НОБД из-за активной записи, либо возникнет дублирование финансирования подушевого норматива), школа получит претензии по недостоверности учёта контингента и нарушение по ст. 409 КоАП РК.`,
+            compareNote: `Ошибка учёта (риск 65/100): нельзя выдавать личное дело без приказа о выбытии и одновременно держать ребёнка в списках.`
+          }
+        ],
+        legalBasis: `Право обучающегося на перевод в другую организацию образования закреплено в пп. 6 п. 3 ст. 47 Закона РК «Об образовании», однако среднее образование является обязательным (ст. 30–31 Закона), а порядок движения контингента и оказания госуслуги перевода между школами требует прослеживаемости места обучения каждого ребёнка (через открепительный талон / талон прибытия / электронную систему или документы о выезде на ПМЖ за пределы РК). Личное дело передаётся строго на основании заявления родителя и подтверждения принимающей организации (или при документальном подтверждении переезда за границу).`,
+        steps: [
+          `Письменно и корректно разъяснить родителю, что школа не препятствует переводу в любое время года, но обязана соблюдать процедуру сохранности контингента.`,
+          `Предложить родителю подать заявление в принимающую школу (лично или через электронную госуслугу) и получить талон/справку-подтверждение о готовности принять ученика.`,
+          `После поступления талона (или подтверждения в системе) в тот же день издать приказ о выбытии, отметить выбытие в НОБД/алфавитной книге и выдать личное дело под расписку.`,
+          `Если родитель заявляет о выезде за границу — запросить подтверждающие документы о выезде на ПМЖ (или обучение за рубежом) согласно регламенту.`
+        ]
+      },
+      {
+        id: `case_5`,
+        num: `05`,
+        category: `Защита прав сироты`,
+        lawShort: `ст. 31 п. 3 · № 385 п. 15–16, 137`,
+        title: `Требование педсовета немедленно отчислить 15-летнего сироту`,
+        tags: [`Закон «Об образовании» ст. 31 п. 3`, `Приказ № 385 п. 15, 16, 137`, `Опека и КДН`],
+        meta: `Протокол внеочередного педсовета · 9 класс, обучающийся 15 лет (сирота)`,
+        situation: `Педагогический совет школы единогласно проголосовал за немедленное отчисление из 9 класса 15-летнего подростка, имеющего статус ребёнка-сироты, за систематические пропуски уроков без уважительной причины и неоднократные случаи хулиганства. Председатель педсовета передал директору протокол с требованием сегодня же подписать приказ об отчислении.`,
+        question: `Каков единственный законный процессуальный порядок действий директора школы в этой ситуации?`,
+        options: [
+          {
+            id: `a`,
+            letter: `А`,
+            title: `Выполнить решение педсовета и сегодня же издать приказ директора об отчислении подростка за нарушение Устава.`,
+            rationale: `Опора на коллегиальное решение педагогического совета школы и дисциплинарную практику.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 100,
+            vectors: [100, 95, 100, 100],
+            verdictTitle: `Максимально критическое нарушение закона (превышение полномочий)`,
+            verdictSub: `Ни педсовет, ни директор не имеют права исключать ребёнка до 16 лет — тем более ребёнка-сироту без согласия органов опеки.`,
+            koapAnalysis: `Максимальный риск по ст. 409 КоАП РК! Приказ будет немедленно опротестован прокуратурой и отменён судом, органы опеки и КДН инициируют служебную проверку в отношении директора за грубейшее нарушение прав ребёнка-сироты и обязательности основного среднего образования.`,
+            compareNote: `Критически незаконно (риск 100/100): директор и педсовет не полномочны отчислять учащихся до 16 лет.`
+          },
+          {
+            id: `b`,
+            letter: `Б`,
+            title: `Отклонить требование педсовета; задокументировать факты, провести профилактику с опекуном/КДН и только при исключительных основаниях получить согласие органов опеки и внести вопрос в орган госуправления школой (управление/отдел образования).`,
+            rationale: `Соблюдение ст. 31 п. 3 Закона «Об образовании» и п. 15–16 Приложения 2 к Приказу № 385: решение принимает орган госуправления с согласия опеки и с устройством ребёнка акиматом.`,
+            isCorrect: true,
+            riskLevel: `ok`,
+            riskScore: 0,
+            vectors: [0, 0, 0, 0],
+            verdictTitle: `Правомерное управленческое решение`,
+            verdictSub: `Директор пресёк незаконный приказ, защитил права ребёнка-сироты и запустил строго процессуальный механизм с участием опеки и КДН.`,
+            koapAnalysis: `Рисков по ст. 409 КоАП РК нет. Директор действовал строго в пределах своей компетенции, защитил школу от прокурорского протеста и обеспечил законное сопровождение трудного подростка.`,
+            compareNote: `Законный выбор (риск 0/100): соблюдены полномочия органа госуправления, обязательное согласие опеки и гарантия продолжения учёбы.`
+          },
+          {
+            id: `c`,
+            letter: `В`,
+            title: `Издать приказ директора о переводе 15-летнего подростка в вечернюю школу с понедельника без обращения в КДН и опеку.`,
+            rationale: `Подросток достиг 15 лет, поэтому школа якобы может перевести его в вечернюю форму обучения самостоятельно.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 85,
+            vectors: [85, 80, 90, 85],
+            verdictTitle: `Нарушение порядка приёма в вечернюю школу и прав опеки`,
+            verdictSub: `Приём лиц от 15 лет в вечернюю школу допускается только по решению комиссии по защите прав несовершеннолетних (КДН) при акимате.`,
+            koapAnalysis: `Согласно п. 137–138 Приложения 2 к Приказу № 385, подростки с 15 лет принимаются в вечернюю школу исключительно при наличии решения комиссии по защите прав несовершеннолетних при акиматах и заявления законного представителя. Самовольный перевод директором незаконен (ст. 409 КоАП РК).`,
+            compareNote: `Незаконно (риск 85/100): для перевода в вечернюю школу в 15 лет обязательно решение КДН при акимате и участие опеки.`
+          },
+          {
+            id: `d`,
+            letter: `Г`,
+            title: `Отстранить подростка от очных уроков до конца 9 класса, разрешив ему сдать экзамены в форме экстерната по решению педсовета.`,
+            rationale: `Изоляция трудного ученика от класса при формальном сохранении его в списках до выпуска.`,
+            isCorrect: false,
+            riskLevel: `error`,
+            riskScore: 80,
+            vectors: [80, 85, 85, 80],
+            verdictTitle: `Скрытое отчисление и незаконное назначение экстерната`,
+            verdictSub: `Экстернат не может использоваться как дисциплинарное наказание, а разрешение на него выдаёт только местный исполнительный орган.`,
+            koapAnalysis: `Запрет посещать уроки является фактическим отчислением без соблюдения процедуры ст. 31 п. 3. Кроме того, по Приказу № 385 (п. 48) экстернат разрешается местным исполнительным органом при наличии предусмотренных оснований. Нарушение образует состав по ст. 409 КоАП РК.`,
+            compareNote: `Незаконно (риск 80/100): отстранение от занятий и самовольный экстернат — это незаконное лишение права на образование.`
+          }
+        ],
+        legalBasis: `Согласно п. 3 ст. 31 Закона РК «Об образовании» и п. 15–16 Приложения 2 к Приказу МП РК № 385, исключение детей до 16-летнего возраста допускается лишь в исключительных случаях (противоправные действия, грубое и неоднократное нарушение устава) исключительно по решению органа государственного управления организацией образования (управления/отдела образования). При этом решение об исключении детей-сирот и детей, оставшихся без попечения родителей, принимается только с согласия органов опеки и попечительства (а состоящих на учёте службы пробации — с её согласия). Получение общего среднего образования исключённым несовершеннолетним продолжается по решению местного исполнительного органа (акимат, КДН; вечерняя школа с 15 лет — только по решению КДН согласно п. 137).`,
+        steps: [
+          `Наложить вето на требование педсовета: письменно указать в протоколе на отсутствие у школы полномочий по отчислению детей до 16 лет.`,
+          `Зафиксировать акты пропусков и нарушений Устава, организовать работу Совета профилактики, психолога и привлечь законного представителя (опекуна / администрацию центра поддержки).`,
+          `При продолжении противоправного поведения направить материалы в Комиссию по делам несовершеннолетних и защите их прав (КДН) при акимате и органы полиции (по фактам хулиганства).`,
+          `Если ставится вопрос об исключении или смене формы обучения (например, вечерняя школа с 15 лет по п. 137 № 385) — получить обязательное письменное согласие органа опеки и попечительства и направить пакет в орган госуправления школой для вынесения решения с одновременным определением места дальнейшего обучения местным исполнительным органом.`
+        ]
+      }
+    ];
+
+    let appState = {
+      activeCaseId: `case_1`,
+      decisions: {},       // { case_1: { selectedOptionId: 'b', locked: true }, ... }
+      draftSelections: {}, // { case_1: 'b' }
+      compareOption: {},   // { case_1: 'a' }
+      calc: {
+        schoolBase: 24,
+        totalStudents: 22,
+        oopCount: 1,
+        quarantine: false
+      }
+    };
+
+    function getCaseById(id) {
+      return CASES.find(function (c) { return c.id === id; }) || CASES[0];
+    }
+
+    function getOptionById(caseObj, optId) {
+      return caseObj.options.find(function (o) { return o.id === optId; }) || null;
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback in sandbox
+        }
+      }
+    }
+
+    function selectCase(caseId) {
+      appState.activeCaseId = caseId;
+      renderAll();
+      persistState();
+    }
+
+    function selectOption(optionId) {
+      const caseObj = getCaseById(appState.activeCaseId);
+      appState.draftSelections[caseObj.id] = optionId;
+      renderDecisionDesk();
+      persistState();
+    }
+
+    function submitDecision() {
+      const caseObj = getCaseById(appState.activeCaseId);
+      const chosenId = appState.draftSelections[caseObj.id];
+      if (!chosenId) return;
+
+      appState.decisions[caseObj.id] = {
+        selectedOptionId: chosenId
+      };
+      // Default comparison tab to another option so user sees contrast
+      const firstOther = caseObj.options.find(function (o) { return o.id !== chosenId; });
+      if (firstOther && !appState.compareOption[caseObj.id]) {
+        appState.compareOption[caseObj.id] = firstOther.id;
+      }
+      renderAll();
+      persistState();
+    }
+
+    function selectCompareOption(optId) {
+      appState.compareOption[appState.activeCaseId] = optId;
+      renderCompareBox(getCaseById(appState.activeCaseId));
+      persistState();
+    }
+
+    function goToNextCase() {
+      const idx = CASES.findIndex(function (c) { return c.id === appState.activeCaseId; });
+      const nextIdx = (idx + 1) % CASES.length;
+      selectCase(CASES[nextIdx].id);
+    }
+
+    function handleResetSimulation(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        const span = btn.querySelector(`span`);
+        if (span) span.textContent = `Нажмите ещё раз для сброса`;
+        setTimeout(function () {
+          if (btn.dataset.armed === `true`) {
+            btn.dataset.armed = `false`;
+            if (span) span.textContent = `Сбросить решения`;
+          }
+        }, 4000);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      const span = btn.querySelector(`span`);
+      if (span) span.textContent = `Сбросить решения`;
+
+      appState.decisions = {};
+      appState.draftSelections = {};
+      appState.compareOption = {};
+      appState.activeCaseId = `case_1`;
+      renderAll();
+      persistState();
+    }
+
+    function exportProtocol() {
+      const lines = [
+        `ПРОТОКОЛ СИМУЛЯЦИИ УПРАВЛЕНЧЕСКИХ РЕШЕНИЙ ДИРЕКТОРА ШКОЛЫ`,
+        `Тема: Движение контингента (Приказ МП РК № 385, Закон РК «Об образовании», ГОСО № 348)`,
+        `Дата формирования: ` + new Date().toLocaleDateString(`ru-RU`),
+        `------------------------------------------------------------------------`,
+        ``
+      ];
+
+      let totalRisk = 0;
+      let solvedCount = 0;
+      let correctCount = 0;
+
+      CASES.forEach(function (c) {
+        const dec = appState.decisions[c.id];
+        lines.push(`КЕЙС ` + c.num + `: ` + c.title);
+        lines.push(`Нормативная опора: ` + c.tags.join(`, `));
+        if (dec) {
+          const opt = getOptionById(c, dec.selectedOptionId);
+          solvedCount += 1;
+          if (opt) {
+            totalRisk += opt.riskScore;
+            if (opt.isCorrect) correctCount += 1;
+            lines.push(`Выбранное решение [` + opt.letter + `]: ` + opt.title);
+            lines.push(`Статус: ` + opt.verdictTitle + ` (Риск по ст. 409 КоАП РК: ` + opt.riskScore + `/100)`);
+            lines.push(`Комментарий: ` + opt.koapAnalysis);
+          }
+        } else {
+          lines.push(`Статус: Решение ещё не принято.`);
+        }
+        lines.push(``);
+      });
+
+      const avgRisk = solvedCount > 0 ? Math.round(totalRisk / solvedCount) : 0;
+      lines.push(`------------------------------------------------------------------------`);
+      lines.push(`ИТОГИ: Решено кейсов: ` + solvedCount + ` из 5 | Правомерных: ` + correctCount + ` | Средний риск: ` + avgRisk + `/100`);
+
+      const content = lines.join(`\n`);
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `protokol_dvizhenie_kontingenta.txt`
+        });
+      }
+    }
+
+    /* Render KPI Telemetry */
+    function renderKpis() {
+      const solvedIds = Object.keys(appState.decisions).filter(function (id) {
+        return Boolean(appState.decisions[id]);
+      });
+      const solvedCount = solvedIds.length;
+
+      let correctCount = 0;
+      let riskSum = 0;
+      let maxCaseRisk = 0;
+
+      solvedIds.forEach(function (id) {
+        const c = getCaseById(id);
+        const opt = getOptionById(c, appState.decisions[id].selectedOptionId);
+        if (opt) {
+          if (opt.isCorrect) correctCount += 1;
+          riskSum += opt.riskScore;
+          if (opt.riskScore > maxCaseRisk) maxCaseRisk = opt.riskScore;
+        }
+      });
+
+      const avgRisk = solvedCount > 0 ? Math.round(riskSum / solvedCount) : 0;
+      const accuracy = solvedCount > 0 ? Math.round((correctCount / solvedCount) * 100) : null;
+
+      const elSolved = document.getElementById(`kpi-solved`);
+      const elSolvedNote = document.getElementById(`kpi-solved-note`);
+      const elProgressBar = document.getElementById(`kpi-progress-bar`);
+      if (elSolved) elSolved.textContent = solvedCount + ` / ` + CASES.length;
+      if (elProgressBar) elProgressBar.style.width = ((solvedCount / CASES.length) * 100) + `%`;
+      if (elSolvedNote) {
+        elSolvedNote.textContent = solvedCount === CASES.length
+          ? `Все 5 кейсов рассмотрены`
+          : `Осталось кейсов: ` + (CASES.length - solvedCount);
+      }
+
+      const elAcc = document.getElementById(`kpi-accuracy`);
+      const elAccNote = document.getElementById(`kpi-accuracy-note`);
+      if (elAcc) elAcc.textContent = accuracy === null ? `—` : accuracy + `%`;
+      if (elAccNote) {
+        if (accuracy === null) {
+          elAccNote.textContent = `Нет зафиксированных приказов`;
+          elAccNote.className = `figure-delta`;
+        } else {
+          elAccNote.textContent = `Правомерных: ` + correctCount + ` из ` + solvedCount;
+          elAccNote.className = accuracy === 100 ? `figure-delta is-positive` : (accuracy >= 60 ? `figure-delta is-warning` : `figure-delta is-error`);
+        }
+      }
+
+      const elRisk = document.getElementById(`kpi-risk`);
+      const elRiskNote = document.getElementById(`kpi-risk-note`);
+      if (elRisk) elRisk.textContent = avgRisk + ` / 100`;
+      if (elRiskNote) {
+        if (solvedCount === 0) {
+          elRiskNote.textContent = `Нарушений не зафиксировано`;
+          elRiskNote.className = `figure-delta is-positive`;
+        } else if (avgRisk === 0) {
+          elRiskNote.textContent = `Минимальный риск (все приказы законны)`;
+          elRiskNote.className = `figure-delta is-positive`;
+        } else if (avgRisk <= 45) {
+          elRiskNote.textContent = `Умеренный риск (есть процедурные ошибки)`;
+          elRiskNote.className = `figure-delta is-warning`;
+        } else {
+          elRiskNote.textContent = `Высокий риск штрафа по ст. 409 КоАП РК`;
+          elRiskNote.className = `figure-delta is-error`;
+        }
+      }
+
+      const elStatus = document.getElementById(`kpi-status`);
+      const elStatusNote = document.getElementById(`kpi-status-note`);
+      if (elStatus && elStatusNote) {
+        if (solvedCount === 0) {
+          elStatus.textContent = `Практикум`;
+          elStatusNote.textContent = `Примите решение в кейсе № 01`;
+          elStatusNote.className = `figure-delta`;
+        } else if (maxCaseRisk === 0 && solvedCount === CASES.length) {
+          elStatus.textContent = `Соответствует`;
+          elStatusNote.textContent = `Готова к госаттестации и проверке ДКСО`;
+          elStatusNote.className = `figure-delta is-positive`;
+        } else if (maxCaseRisk === 0) {
+          elStatus.textContent = `В норме`;
+          elStatusNote.textContent = `Продолжайте разбор оставшихся кейсов`;
+          elStatusNote.className = `figure-delta is-positive`;
+        } else if (maxCaseRisk <= 50) {
+          elStatus.textContent = `Замечания`;
+          elStatusNote.textContent = `Требуется корректировка процедур`;
+          elStatusNote.className = `figure-delta is-warning`;
+        } else {
+          elStatus.textContent = `Риск ДКСО`;
+          elStatusNote.textContent = `Угроза предписания и отмены актов`;
+          elStatusNote.className = `figure-delta is-error`;
+        }
+      }
+    }
+
+    /* Render Left Case Rail */
+    function renderCaseRail() {
+      const container = document.getElementById(`case-list`);
+      if (!container) return;
+
+      container.innerHTML = CASES.map(function (c) {
+        const isActive = c.id === appState.activeCaseId;
+        const dec = appState.decisions[c.id];
+        let badgeHtml = `<span class="stamp-tag status-idle">Не решён</span>`;
+
+        if (dec) {
+          const opt = getOptionById(c, dec.selectedOptionId);
+          if (opt) {
+            if (opt.riskLevel === `ok`) {
+              badgeHtml = `<span class="stamp-tag status-ok">Законно</span>`;
+            } else if (opt.riskLevel === `warn`) {
+              badgeHtml = `<span class="stamp-tag status-warn">Риск ` + opt.riskScore + `</span>`;
+            } else {
+              badgeHtml = `<span class="stamp-tag status-err">Риск ` + opt.riskScore + `</span>`;
+            }
+          }
+        }
+
+        return `
+          <button type="button"
+                  class="case-tab ` + (isActive ? `is-active` : ``) + `"
+                  onclick="selectCase('` + c.id + `')"
+                  aria-current="` + (isActive ? `step` : `false`) + `">
+            <div class="case-tab-top">
+              <span class="case-tab-num">КЕЙС ` + c.num + ` · ` + c.category + `</span>
+              ` + badgeHtml + `
+            </div>
+            <div class="case-tab-title">` + c.title + `</div>
+            <div class="case-tab-meta">` + c.lawShort + `</div>
+          </button>
+        `;
+      }).join(``);
+    }
+
+    /* Render Main Decision Desk */
+    function renderDecisionDesk() {
+      const c = getCaseById(appState.activeCaseId);
+      const dec = appState.decisions[c.id];
+      const draftId = appState.draftSelections[c.id] || (dec ? dec.selectedOptionId : null);
+
+      const elTags = document.getElementById(`desk-tags`);
+      const elTitle = document.getElementById(`desk-title`);
+      const elMeta = document.getElementById(`situation-meta`);
+      const elSitText = document.getElementById(`situation-text`);
+      const elSitQ = document.getElementById(`situation-question`);
+      const elOpts = document.getElementById(`options-container`);
+      const btnSubmit = document.getElementById(`btn-submit-decision`);
+      const elMsg = document.getElementById(`desk-action-msg`);
+      const btnNext = document.getElementById(`btn-next-case`);
+
+      if (elTags) {
+        elTags.innerHTML = `<span class="stamp-tag">Кейс ` + c.num + ` из 05</span>` +
+          c.tags.map(function (t) { return `<span class="stamp-tag">` + t + `</span>`; }).join(``);
+      }
+      if (elTitle) elTitle.textContent = c.title;
+      if (elMeta) elMeta.textContent = c.meta;
+      if (elSitText) elSitText.textContent = c.situation;
+      if (elSitQ) elSitQ.textContent = c.question;
+
+      if (elOpts) {
+        elOpts.innerHTML = c.options.map(function (o) {
+          const isSelected = draftId === o.id;
+          let revealClass = ``;
+          if (dec && dec.selectedOptionId === o.id) {
+            revealClass = o.isCorrect ? `is-correct-reveal` : `is-wrong-reveal`;
+          }
+          return `
+            <button type="button"
+                    class="option-card ` + (isSelected ? `is-selected ` : ``) + revealClass + `"
+                    onclick="selectOption('` + o.id + `')"
+                    aria-pressed="` + (isSelected ? `true` : `false`) + `">
+              <span class="option-letter">` + o.letter + `</span>
+              <span class="option-content">
+                <span class="option-title">` + o.title + `</span>
+                <span class="option-rationale">` + o.rationale + `</span>
+              </span>
+            </button>
+          `;
+        }).join(``);
+      }
+
+      if (btnSubmit) {
+        btnSubmit.disabled = !draftId;
+        const span = btnSubmit.querySelector(`span`);
+        if (span) {
+          span.textContent = dec ? `Обновить решение` : `Подписать решение`;
+        }
+      }
+
+      if (elMsg) {
+        if (!draftId) {
+          elMsg.textContent = `Выберите один из четырёх вариантов выше.`;
+        } else if (dec && dec.selectedOptionId === draftId) {
+          elMsg.textContent = `Решение зафиксировано. Вы можете выбрать другой вариант для сравнения рисков.`;
+        } else {
+          elMsg.textContent = `Вариант выбран. Нажмите «` + (dec ? `Обновить решение` : `Подписать решение`) + `» для юридического разбора.`;
+        }
+      }
+
+      if (btnNext) {
+        const idx = CASES.findIndex(function (item) { return item.id === c.id; });
+        const nextSpan = btnNext.querySelector(`span`);
+        if (nextSpan) {
+          nextSpan.textContent = idx === CASES.length - 1 ? `Вернуться к кейсу 01` : `Следующий кейс`;
+        }
+      }
+
+      renderVerdictPanel(c, dec);
+    }
+
+    function renderVerdictPanel(c, dec) {
+      const panel = document.getElementById(`verdict-panel`);
+      if (!panel) return;
+
+      if (!dec) {
+        panel.hidden = true;
+        return;
+      }
+
+      const opt = getOptionById(c, dec.selectedOptionId);
+      if (!opt) {
+        panel.hidden = true;
+        return;
+      }
+
+      panel.hidden = false;
+
+      const banner = document.getElementById(`verdict-banner`);
+      const vTitle = document.getElementById(`verdict-title`);
+      const vSub = document.getElementById(`verdict-sub`);
+      const vBadge = document.getElementById(`verdict-risk-badge`);
+      const vLegal = document.getElementById(`verdict-legal-text`);
+      const vKoap = document.getElementById(`verdict-koap-text`);
+      const vVectors = document.getElementById(`risk-vector-list`);
+      const vProtocol = document.getElementById(`protocol-list`);
+
+      if (banner) {
+        banner.className = `verdict-banner` +
+          (opt.riskLevel === `warn` ? ` is-warn` : (opt.riskLevel === `error` ? ` is-error` : ``));
+      }
+      if (vTitle) vTitle.textContent = `Вариант ` + opt.letter + `: ` + opt.verdictTitle;
+      if (vSub) vSub.textContent = opt.verdictSub;
+      if (vBadge) vBadge.textContent = `Риск КоАП: ` + opt.riskScore + ` / 100`;
+      if (vLegal) vLegal.textContent = c.legalBasis;
+      if (vKoap) vKoap.textContent = opt.koapAnalysis;
+
+      const vectorLabels = [
+        `Риск штрафа по ст. 409 КоАП РК`,
+        `Предписание ДКСО / госаттестация (ст. 55-1)`,
+        `Реагирование прокуратуры / опеки / КДН`,
+        `Отмена приказа судом / ответственность директора`
+      ];
+
+      if (vVectors) {
+        vVectors.innerHTML = vectorLabels.map(function (label, idx) {
+          const val = opt.vectors[idx] || 0;
+          const barClass = val === 0 ? `` : (val <= 50 ? `is-warn` : `is-error`);
+          return `
+            <div class="risk-vector-item">
+              <div class="risk-vector-head">
+                <span class="risk-vector-name">` + label + `</span>
+                <span class="risk-vector-val">` + val + `%</span>
+              </div>
+              <div class="risk-bar-track">
+                <div class="risk-bar-fill ` + barClass + `" style="width: ` + val + `%;"></div>
+              </div>
+            </div>
+          `;
+        }).join(``);
+      }
+
+      if (vProtocol) {
+        vProtocol.innerHTML = c.steps.map(function (step, i) {
+          const stepNum = `0` + (i + 1);
+          return `
+            <li class="protocol-item">
+              <span class="protocol-step">` + stepNum + `</span>
+              <span>` + step + `</span>
+            </li>
+          `;
+        }).join(``);
+      }
+
+      renderCompareBox(c);
+    }
+
+    function renderCompareBox(c) {
+      const pillsEl = document.getElementById(`compare-pills`);
+      const detailEl = document.getElementById(`compare-detail`);
+      if (!pillsEl || !detailEl) return;
+
+      const activeCompareId = appState.compareOption[c.id] || c.options[0].id;
+      const compareOpt = getOptionById(c, activeCompareId) || c.options[0];
+
+      pillsEl.innerHTML = c.options.map(function (o) {
+        const isActive = o.id === compareOpt.id;
+        return `
+          <button type="button"
+                  class="compare-pill ` + (isActive ? `is-active` : ``) + `"
+                  onclick="selectCompareOption('` + o.id + `')">
+            Вариант ` + o.letter + ` (` + (o.isCorrect ? `Законно` : `Риск ` + o.riskScore) + `)
+          </button>
+        `;
+      }).join(``);
+
+      detailEl.textContent = `Вариант ` + compareOpt.letter + `: ` + compareOpt.compareNote;
+    }
+
+    /* Render Compliance Ledger Table */
+    function renderLedgerTable() {
+      const tbody = document.getElementById(`ledger-tbody`);
+      const avgRiskEl = document.getElementById(`ledger-avg-risk`);
+      const overallEl = document.getElementById(`ledger-overall-status`);
+      if (!tbody) return;
+
+      let solvedCount = 0;
+      let riskSum = 0;
+      let correctCount = 0;
+
+      tbody.innerHTML = CASES.map(function (c) {
+        const dec = appState.decisions[c.id];
+        if (!dec) {
+          return `
+            <tr>
+              <td class="num-col">` + c.num + `</td>
+              <td><strong>` + c.title + `</strong></td>
+              <td>Решение не принято</td>
+              <td>` + c.lawShort + `</td>
+              <td class="num-col">—</td>
+              <td><span class="stamp-tag status-idle">Ожидает</span></td>
+            </tr>
+          `;
+        }
+
+        const opt = getOptionById(c, dec.selectedOptionId);
+        solvedCount += 1;
+        if (opt) {
+          riskSum += opt.riskScore;
+          if (opt.isCorrect) correctCount += 1;
+        }
+        const statusClass = !opt ? `status-idle` : (opt.riskLevel === `ok` ? `status-ok` : (opt.riskLevel === `warn` ? `status-warn` : `status-err`));
+        const statusText = !opt ? `—` : (opt.isCorrect ? `Правомерно` : `Риск КоАП`);
+
+        return `
+          <tr>
+            <td class="num-col">` + c.num + `</td>
+            <td><strong>` + c.title + `</strong></td>
+            <td>[` + (opt ? opt.letter : ``) + `] ` + (opt ? opt.title : ``) + `</td>
+            <td>` + c.lawShort + `</td>
+            <td class="num-col">` + (opt ? opt.riskScore : 0) + ` / 100</td>
+            <td><span class="stamp-tag ` + statusClass + `">` + statusText + `</span></td>
+          </tr>
+        `;
+      }).join(``);
+
+      const avgRisk = solvedCount > 0 ? Math.round(riskSum / solvedCount) : 0;
+      if (avgRiskEl) avgRiskEl.textContent = solvedCount > 0 ? (avgRisk + ` / 100`) : `—`;
+      if (overallEl) {
+        if (solvedCount < CASES.length) {
+          overallEl.textContent = `Решено ` + solvedCount + ` из ` + CASES.length;
+        } else if (correctCount === CASES.length) {
+          overallEl.textContent = `Все решения законны (100%)`;
+        } else {
+          overallEl.textContent = `Выявлены риски (` + (CASES.length - correctCount) + ` кейс.)`;
+        }
+      }
+    }
+
+    /* Inclusive Class-Splitting Calculator (GOSO 348) */
+    function syncTotalFromSlider(val) {
+      const numEl = document.getElementById(`calc-total-num`);
+      if (numEl) numEl.value = val;
+      updateGroupCalculator();
+    }
+    function syncTotalFromNumber(val) {
+      let clamped = parseInt(val, 10);
+      if (isNaN(clamped)) clamped = 8;
+      if (clamped < 8) clamped = 8;
+      if (clamped > 35) clamped = 35;
+      const sliderEl = document.getElementById(`calc-total-slider`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateGroupCalculator();
+    }
+
+    function syncOopFromSlider(val) {
+      const numEl = document.getElementById(`calc-oop-num`);
+      if (numEl) numEl.value = val;
+      updateGroupCalculator();
+    }
+    function syncOopFromNumber(val) {
+      let clamped = parseInt(val, 10);
+      if (isNaN(clamped)) clamped = 0;
+      if (clamped < 0) clamped = 0;
+      if (clamped > 5) clamped = 5;
+      const sliderEl = document.getElementById(`calc-oop-slider`);
+      if (sliderEl) sliderEl.value = clamped;
+      updateGroupCalculator();
+    }
+
+    function applyCalcPreset(base, total, oop, quarantine) {
+      const typeEl = document.getElementById(`calc-school-type`);
+      const totalSlider = document.getElementById(`calc-total-slider`);
+      const totalNum = document.getElementById(`calc-total-num`);
+      const oopSlider = document.getElementById(`calc-oop-slider`);
+      const oopNum = document.getElementById(`calc-oop-num`);
+      const qEl = document.getElementById(`calc-quarantine`);
+
+      if (typeEl) typeEl.value = String(base);
+      if (totalSlider) totalSlider.value = String(total);
+      if (totalNum) totalNum.value = String(total);
+      if (oopSlider) oopSlider.value = String(oop);
+      if (oopNum) oopNum.value = String(oop);
+      if (qEl) qEl.checked = Boolean(quarantine);
+
+      updateGroupCalculator();
+    }
+
+    function updateGroupCalculator() {
+      const typeEl = document.getElementById(`calc-school-type`);
+      const totalEl = document.getElementById(`calc-total-num`);
+      const oopEl = document.getElementById(`calc-oop-num`);
+      const qEl = document.getElementById(`calc-quarantine`);
+
+      const base = typeEl ? parseInt(typeEl.value, 10) : 24;
+      let total = totalEl ? parseInt(totalEl.value, 10) : 22;
+      let oop = oopEl ? parseInt(oopEl.value, 10) : 1;
+      const quarantine = qEl ? qEl.checked : false;
+
+      if (isNaN(total) || total < 8) total = 8;
+      if (total > 35) total = 35;
+      if (isNaN(oop) || oop < 0) oop = 0;
+      if (oop > 5) oop = 5;
+
+      appState.calc = {
+        schoolBase: base,
+        totalStudents: total,
+        oopCount: oop,
+        quarantine: quarantine
+      };
+
+      const effectiveThreshold = Math.max(1, base - (oop * 3));
+      const shouldSplitStandard = total >= effectiveThreshold;
+
+      const verdictTitleEl = document.getElementById(`calc-verdict-title`);
+      const verdictSubEl = document.getElementById(`calc-verdict-sub`);
+      const mathBoxEl = document.getElementById(`calc-math-box`);
+      const alertEl = document.getElementById(`calc-oop-limit-alert`);
+
+      if (verdictTitleEl && verdictSubEl) {
+        if (quarantine) {
+          if (total > 15) {
+            verdictTitleEl.textContent = `Деление по ВСЕМ предметам обязательно`;
+            verdictSubEl.textContent = `Пункт 30 ГОСО № 348 (в ред. № 258-НҚ): при карантине/ЧС наполнение класса не более 15 обучающихся`;
+            verdictSubEl.className = `figure-delta is-positive`;
+          } else {
+            verdictTitleEl.textContent = `Лимит карантина соблюдён (≤ 15 уч.)`;
+            verdictSubEl.textContent = `По языкам и ИИ действует порог инклюзии (` + effectiveThreshold + ` уч.): ` + (shouldSplitStandard ? `делить на 2 группы` : `1 группа`);
+            verdictSubEl.className = shouldSplitStandard ? `figure-delta is-positive` : `figure-delta is-warning`;
+          }
+        } else if (shouldSplitStandard) {
+          verdictTitleEl.textContent = `Деление на 2 группы ОБЯЗАТЕЛЬНО`;
+          verdictSubEl.textContent = `Фактическая численность (` + total + ` уч.) достигла расчётного порога (` + effectiveThreshold + ` уч.)`;
+          verdictSubEl.className = `figure-delta is-positive`;
+        } else {
+          verdictTitleEl.textContent = `Деление на подгруппы не требуется`;
+          verdictSubEl.textContent = `До порога деления (` + effectiveThreshold + ` уч.) не хватает ` + (effectiveThreshold - total) + ` уч.`;
+          verdictSubEl.className = `figure-delta is-warning`;
+        }
+      }
+
+      if (mathBoxEl) {
+        mathBoxEl.innerHTML =
+          `Базовый порог школы: ` + base + ` уч.<br>` +
+          `Снижение за инклюзию (ГОСО № 348, п. 31 / 45): ` + oop + ` ООП × 3 = −` + (oop * 3) + ` уч.<br>` +
+          `Расчётный порог деления: ` + base + ` − ` + (oop * 3) + ` = <strong>` + effectiveThreshold + ` уч.</strong><br>` +
+          `Сравнение с фактом: <strong>` + total + ` ` + (shouldSplitStandard ? `≥` : `&lt;`) + ` ` + effectiveThreshold + `</strong>`;
+      }
+
+      if (alertEl) {
+        if (oop > 3) {
+          alertEl.hidden = false;
+          alertEl.textContent = `Внимание (п. 9 Приложения 2 к Приказу МП РК № 385): в одном общем классе должно обучаться не более 3 детей с особыми образовательными потребностями! При наличии ` + oop + ` детей с ООП необходимо распределить их по параллельным классам или открыть специальный класс.`;
+        } else {
+          alertEl.hidden = true;
+        }
+      }
+
+      persistState();
+    }
+
+    function syncCalculatorControlsFromState() {
+      const c = appState.calc || { schoolBase: 24, totalStudents: 22, oopCount: 1, quarantine: false };
+      const typeEl = document.getElementById(`calc-school-type`);
+      const totalSlider = document.getElementById(`calc-total-slider`);
+      const totalNum = document.getElementById(`calc-total-num`);
+      const oopSlider = document.getElementById(`calc-oop-slider`);
+      const oopNum = document.getElementById(`calc-oop-num`);
+      const qEl = document.getElementById(`calc-quarantine`);
+
+      if (typeEl) typeEl.value = String(c.schoolBase || 24);
+      if (totalSlider) totalSlider.value = String(c.totalStudents || 22);
+      if (totalNum) totalNum.value = String(c.totalStudents || 22);
+      if (oopSlider) oopSlider.value = String(c.oopCount ?? 1);
+      if (oopNum) oopNum.value = String(c.oopCount ?? 1);
+      if (qEl) qEl.checked = Boolean(c.quarantine);
+    }
+
+    function renderAll() {
+      renderKpis();
+      renderCaseRail();
+      renderDecisionDesk();
+      renderLedgerTable();
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    }
+
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            if (saved.activeCaseId) appState.activeCaseId = saved.activeCaseId;
+            if (saved.decisions && typeof saved.decisions === `object`) appState.decisions = saved.decisions;
+            if (saved.draftSelections && typeof saved.draftSelections === `object`) appState.draftSelections = saved.draftSelections;
+            if (saved.compareOption && typeof saved.compareOption === `object`) appState.compareOption = saved.compareOption;
+            if (saved.calc && typeof saved.calc === `object`) appState.calc = saved.calc;
+          }
+        } catch (err) {
+          // Proceed with clean defaults
+        }
+      }
+
+      syncCalculatorControlsFromState();
+      updateGroupCalculator();
+      renderAll();
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
